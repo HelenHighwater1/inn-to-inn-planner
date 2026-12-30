@@ -13,6 +13,10 @@ const DETOUR_PAD_DEG = 0.25;
 // the from/to towns must sit within this distance of the polyline's ends
 const TRAILHEAD_KM = 3;
 
+// equirectangular distance in km; accurate to well under 1% over a few km
+const groundKm = (a: { lat: number; lon: number }, b: { lat: number; lon: number }) =>
+  Math.hypot(a.lat - b.lat, (a.lon - b.lon) * Math.cos((a.lat * Math.PI) / 180)) * 111.32;
+
 for (const trek of TREK_LIST) {
   const trailData = trek.trail as TrailPoint[];
   const poiData = trek.pois as Poi[];
@@ -47,6 +51,10 @@ for (const trek of TREK_LIST) {
       expect(to, trek.to).toBeDefined();
       expect(kmAt(from!.trailIdx)).toBeLessThan(TRAILHEAD_KM);
       expect(total - kmAt(to!.trailIdx)).toBeLessThan(TRAILHEAD_KM);
+      // trailIdx can be stale if trail.json was rebuilt without pois.json, so
+      // also check the line's actual end points against the towns on the map
+      expect(groundKm(trailData[0], from!)).toBeLessThan(TRAILHEAD_KM);
+      expect(groundKm(trailData[trailData.length - 1], to!)).toBeLessThan(TRAILHEAD_KM);
     });
 
     it('has valid coordinates and elevations', () => {

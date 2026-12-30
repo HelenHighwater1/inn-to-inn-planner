@@ -32,7 +32,7 @@ const bbox = `${Math.min(...lats) - pad},${Math.min(...lons) - pad},${Math.max(.
 // Tag values per kind. The query and classify() both use these sets, and the
 // query regexes are anchored: unanchored, `pub` matched `public_bookcase`.
 const LODGING = ['hotel', 'guest_house', 'hostel', 'bed_and_breakfast', 'alpine_hut', 'camp_site', 'caravan_site', 'chalet'];
-const FOOD = ['restaurant', 'cafe', 'pub', 'bar', 'fast_food'];
+const FOOD = ['restaurant', 'cafe', 'pub', 'bar', 'fast_food', 'bistro'];
 const PLACES = ['city', 'town', 'village', 'hamlet'];
 const anyOf = values => `^(${values.join('|')})$`;
 const QUERY = `[out:json][timeout:120];(
