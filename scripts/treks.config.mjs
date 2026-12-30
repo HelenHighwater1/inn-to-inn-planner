@@ -1,11 +1,14 @@
 // Per-trek pipeline config shared by fetch-trail.mjs and fetch-pois.mjs.
 // `start` is a coordinate near the desired km-0 trailhead: the assembled
-// polyline begins at whichever graph terminal is closest to it.
+// polyline begins at whichever graph terminal is closest to it. `relationId`
+// may be a route or a superroute; nested stage relations are followed.
 
 export const TREKS = {
   speyside: {
     relationId: 1026251, // Speyside Way main line — Buckie to Newtonmore
     start: { lat: 57.677, lon: -2.968 }, // Buckie
+    // child relations to leave off the main line though OSM tags them as main members
+    excludeRelations: [1754431], // Tomintoul Spur: a side branch, member role ""
     trailOut: 'src/data/speyside/trail.json',
     poisOut: 'src/data/speyside/pois.json',
     rawRel: 'data/raw/speyside-rel.json',

@@ -29,13 +29,19 @@ mkdirSync(join(ROOT, 'data', 'raw'), { recursive: true });
 const lats = TRAIL.map(p => p.lat), lons = TRAIL.map(p => p.lon);
 const pad = 0.04; // ~4km
 const bbox = `${Math.min(...lats) - pad},${Math.min(...lons) - pad},${Math.max(...lats) + pad},${Math.max(...lons) + pad}`;
+// Tag values per kind. The query and classify() both use these sets, and the
+// query regexes are anchored: unanchored, `pub` matched `public_bookcase`.
+const LODGING = ['hotel', 'guest_house', 'hostel', 'bed_and_breakfast', 'alpine_hut', 'camp_site', 'caravan_site', 'chalet'];
+const FOOD = ['restaurant', 'cafe', 'pub', 'bar', 'fast_food'];
+const PLACES = ['city', 'town', 'village', 'hamlet'];
+const anyOf = values => `^(${values.join('|')})$`;
 const QUERY = `[out:json][timeout:120];(
-  nwr["tourism"~"hotel|guest_house|hostel|bed_and_breakfast|alpine_hut|camp_site|caravan_site|chalet"](${bbox});
-  nwr["amenity"~"restaurant|cafe|pub|bar|fast_food|bistro"](${bbox});
+  nwr["tourism"~"${anyOf(LODGING)}"](${bbox});
+  nwr["amenity"~"${anyOf(FOOD)}"](${bbox});
   nwr["craft"="distillery"](${bbox});
   nwr["man_made"="distillery"](${bbox});
   nwr["distillery"](${bbox});
-  nwr["place"~"city|town|village|hamlet"](${bbox});
+  nwr["place"~"${anyOf(PLACES)}"](${bbox});
 );out center tags;`;
 
 async function loadRaw() {
@@ -100,10 +106,22 @@ function classify(e) {
     const subtype = !t.product || t.product === 'whisky' ? 'whisky distillery' : `${t.product} distillery`;
     return { kind: 'distillery', subtype };
   }
-  if (t.tourism) return { kind: 'accommodation', subtype: t.tourism };
-  if (t.amenity) return { kind: 'food', subtype: t.amenity };
-  if (t.place) return { kind: 'town', subtype: t.place };
+  // classify by the tag value that matched, not by which key is present: a visitor
+  // centre with a café is tourism=information + amenity=cafe, i.e. food
+  if (LODGING.includes(t.tourism)) return { kind: 'accommodation', subtype: t.tourism };
+  if (FOOD.includes(t.amenity)) return { kind: 'food', subtype: t.amenity };
+  if (PLACES.includes(t.place)) return { kind: 'town', subtype: t.place };
   return null;
+}
+
+// OSM `website` is free text: bare domains get https://, other schemes (javascript:,
+// mailto:, ...) are dropped so the app only ever links to web pages
+function webUrl(v) {
+  if (!v) return undefined;
+  const s = v.trim();
+  if (/^https?:\/\//i.test(s)) return s;
+  if (/^[\w-]+(\.[\w-]+)+(\/|$)/.test(s)) return `https://${s}`;
+  return undefined;
 }
 
 const raw = await loadRaw();
@@ -140,7 +158,7 @@ for (const e of raw.elements) {
       ? fb
       : `https://www.facebook.com/${fb.replace(/^@/, '')}`
     : undefined;
-  const website = t.website ?? t['contact:website'] ?? t.url ?? t['contact:url'] ?? facebook;
+  const website = webUrl(t.website ?? t['contact:website'] ?? t.url ?? t['contact:url'] ?? facebook);
   const phone = t.phone ?? t['contact:phone'];
   // "popular" proxy for distilleries: visitor tagging or a web/wikipedia/wikidata presence
   const popular =
@@ -258,7 +276,7 @@ async function enrichFromWikidata(list) {
     const c = p.wikidata ? wd[p.wikidata] : null;
     if (!c) continue;
     if (!p.website && c.site) {
-      p.website = c.site;
+      p.website = webUrl(c.site);
       sites++;
     }
     if (c.image) {
