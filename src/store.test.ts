@@ -165,6 +165,16 @@ describe('selection and focus', () => {
     expect(S().focusStop).toEqual({ id: 'x', seq: prev + 1 });
     expect(S().showPois.accommodation).toBe(true);
   });
+
+  it('openStop also shows a chosen hotel that sits under "Other lodging" on the Camino', () => {
+    S().setTrek('camino-ingles');
+    const stop = S().stops[1];
+    const hotel = POIS.find(p => p.kind === 'accommodation' && p.subtype === 'hotel')!;
+    S().setLodging(stop.id, hotel.id);
+    expect(S().showPois.otherLodging).toBe(false); // off by default: albergues lead
+    S().openStop(stop.id);
+    expect(S().showPois).toMatchObject({ accommodation: true, otherLodging: true });
+  });
 });
 
 describe('lodging and units', () => {

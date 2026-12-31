@@ -108,6 +108,11 @@ for (const trek of TREK_LIST) {
       }
     });
 
+    it('has lodging under its primary lodging filter, when it has one', () => {
+      const primary = trek.primaryLodging?.subtypes ?? [];
+      if (primary.length) expect(poiData.some(p => p.kind === 'accommodation' && primary.includes(p.subtype))).toBe(true);
+    });
+
     it('lists no self-catering lets as lodging', () => {
       for (const p of poiData.filter(p => p.kind === 'accommodation'))
         expect(['chalet', 'apartment'], `${p.id} ${p.name}`).not.toContain(p.subtype);

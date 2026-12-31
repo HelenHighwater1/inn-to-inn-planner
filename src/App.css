@@ -484,6 +484,14 @@ aside {
   background: var(--heather);
 }
 
+.swatch-lodging-other {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--heather);
+  background: var(--panel);
+}
+
 .swatch-food {
   width: 8px;
   height: 8px;

@@ -1,4 +1,8 @@
 {
+  "exclude": {
+    "xunta-H-OR-000722": "the register places this Cenlle (Ourense) albergue in central Santiago",
+    "xunta-H-CO-002221": "registered under a person's name 45 m from Albergue Acuario, which it probably is; not shown twice"
+  },
   "add": [
     {
       "name": "Miño",
