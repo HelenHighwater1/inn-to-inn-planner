@@ -51,7 +51,8 @@ function TrekPicker() {
     };
     document.addEventListener('mousedown', onDown);
     document.addEventListener('keydown', onKey);
-    ref.current?.querySelector<HTMLButtonElement>('.trek-opt[aria-current="true"], .trek-opt')?.focus();
+    const current = ref.current?.querySelector<HTMLButtonElement>('.trek-opt[aria-current="true"]');
+    (current ?? ref.current?.querySelector<HTMLButtonElement>('.trek-opt'))?.focus();
     return () => {
       document.removeEventListener('mousedown', onDown);
       document.removeEventListener('keydown', onKey);
@@ -166,11 +167,17 @@ function TrekPicker() {
 /** The boot logo, which takes a short step each time the trek changes. */
 function BrandLogo() {
   const trek = usePlanner(s => s.trek);
-  const [firstTrek] = useState(trek);
+  // step on every trek change, but not on page load
+  const [prevTrek, setPrevTrek] = useState(trek);
+  const [changed, setChanged] = useState(false);
+  if (trek !== prevTrek) {
+    setPrevTrek(trek);
+    setChanged(true);
+  }
   return (
     <img
       key={trek} // a new element replays the step animation
-      className={`brand-logo${trek === firstTrek ? '' : ' step'}`}
+      className={`brand-logo${changed ? ' step' : ''}`}
       src="/brand/muddy-boot.png"
       alt=""
       width="62"
