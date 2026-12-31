@@ -1,0 +1,34 @@
+{
+  "id": "camino-ingles",
+  "name": "Camino Inglés",
+  "country": ["ES"],
+  "language": "gl",
+  "units": "metric",
+  "from": "Ferrol",
+  "to": "Santiago de Compostela",
+  "direction": { "forward": "To Santiago", "reverse": "From Santiago" },
+  "reversible": false,
+  "defaultStops": ["Ferrol", "Neda", "Miño", "Bruma", "Sigüeiro", "Santiago de Compostela"],
+  "routes": [
+    {
+      "id": "ferrol",
+      "name": "From Ferrol",
+      "relation": 1102966,
+      "start": { "lat": 43.482, "lon": -8.242 }
+    },
+    {
+      "id": "coruna",
+      "name": "From A Coruña",
+      "relation": 1102966,
+      "role": "alternative",
+      "start": { "lat": 43.3712, "lon": -8.3955 },
+      "continueOn": "ferrol",
+      "from": "A Coruña",
+      "defaultStops": ["A Coruña", "Bruma", "Sigüeiro", "Santiago de Compostela"]
+    }
+  ],
+  "lodging": ["hotel", "guest_house", "hostel", "bed_and_breakfast", "apartment", "camp_site"],
+  "placeTypes": ["city", "town", "village"],
+  "poiMaxDistM": { "food": 500 },
+  "poiKinds": ["accommodation", "food", "town"]
+}

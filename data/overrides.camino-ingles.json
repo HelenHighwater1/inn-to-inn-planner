@@ -1,0 +1,18 @@
+{
+  "add": [
+    {
+      "name": "Miño",
+      "kind": "town",
+      "subtype": "town",
+      "lat": 43.3503,
+      "lon": -8.2079
+    },
+    {
+      "name": "Bruma",
+      "kind": "town",
+      "subtype": "village",
+      "lat": 43.1513,
+      "lon": -8.3642
+    }
+  ]
+}
