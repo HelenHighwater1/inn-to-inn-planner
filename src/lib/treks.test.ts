@@ -24,6 +24,16 @@ describe('loadTrekData', () => {
   });
 });
 
+describe('openPois', () => {
+  it('hides a temporarily closed POI until its closedUntil date, then shows it again', async () => {
+    const { openPois } = await import('./treks');
+    const pois = [{ id: 'open' }, { id: 'closed', closedUntil: '2027-02-05' }];
+    expect(openPois(pois, new Date(2027, 1, 4, 23, 59)).map(p => p.id)).toEqual(['open']);
+    expect(openPois(pois, new Date(2027, 1, 5, 0, 1)).map(p => p.id)).toEqual(['open', 'closed']);
+    expect(openPois(pois, new Date(2027, 11, 1)).map(p => p.id)).toEqual(['open', 'closed']);
+  });
+});
+
 describe('a trek config without generated data', () => {
   it('rejects with a message naming the fetch scripts instead of crashing', async () => {
     vi.resetModules();

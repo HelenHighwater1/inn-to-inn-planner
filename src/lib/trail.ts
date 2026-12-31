@@ -30,6 +30,7 @@ export interface Poi {
   popular?: boolean; // distilleries: visitor tagging / web presence proxy
   beds?: number; // albergues: places in the official register
   publicAlbergue?: boolean; // part of Galicia's public Xacobeo albergue network
+  closedUntil?: string; // YYYY-MM-DD: temporarily closed, hidden until this date (set by an override)
   detour?: { distM: number; coords: [number, number][] }; // foot-routed spur from the best trail junction
 }
 

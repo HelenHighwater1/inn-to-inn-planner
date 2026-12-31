@@ -81,7 +81,7 @@ export function loadTrekData(id: TrekId): Promise<Trek> {
         new Error(`trek "${id}" has no generated data; run scripts/fetch-trail.mjs and fetch-pois.mjs ${id}`),
       );
     p = Promise.all([network(), pois()]).then(([network, pois]) => {
-      const trek = { ...TREKS[id], network, pois };
+      const trek = { ...TREKS[id], network, pois: openPois(pois) };
       ready.set(id, trek);
       return trek;
     });
@@ -90,6 +90,13 @@ export function loadTrekData(id: TrekId): Promise<Trek> {
     loaded.set(id, p);
   }
   return p;
+}
+
+/** POIs open on `today` (local date): a temporarily closed one comes back on its closedUntil date. */
+export function openPois<P extends { closedUntil?: string }>(pois: P[], today = new Date()): P[] {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const day = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+  return pois.filter(p => !p.closedUntil || p.closedUntil <= day);
 }
 
 /** A trek whose data has already loaded. */
