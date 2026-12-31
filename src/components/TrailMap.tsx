@@ -239,7 +239,8 @@ export function TrailMap() {
       body.appendChild(a);
     }
     el.appendChild(body);
-    const card = googleCard(poi);
+    // a card that fails leaves only the link, which needs no more than the usual width
+    const card = googleCard(poi, () => popup.setMaxWidth('280px'));
     if (card) el.appendChild(card);
 
     const st = usePlanner.getState();
@@ -278,7 +279,7 @@ export function TrailMap() {
     }
 
     popupRef.current?.remove();
-    const popup = new Popup({ closeButton: true, maxWidth: card ? '320px' : '280px', className: 'poi-popup-wrap' })
+    const popup = new Popup({ closeButton: true, maxWidth: card?.classList.contains('google-card') ? '320px' : '280px', className: 'poi-popup-wrap' })
       .setLngLat([poi.lon, poi.lat])
       .setDOMContent(el)
       .addTo(map);

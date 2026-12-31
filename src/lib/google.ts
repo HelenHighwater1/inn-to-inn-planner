@@ -41,13 +41,32 @@ function loadPlaces(key: string): Promise<void> {
   return places;
 }
 
+/** A plain link to the place on Google Maps, for popups without the card. */
+function mapsLink(name: string | null, placeId: string): HTMLAnchorElement {
+  const link = document.createElement('a');
+  const query = new URLSearchParams({ api: '1', query: name ?? 'place', query_place_id: placeId });
+  link.href = `https://www.google.com/maps/search/?${query}`;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.className = 'poi-link';
+  link.textContent = 'Open in Google Maps';
+  return link;
+}
+
 /**
  * The Google card for a POI: photos, rating, type and opening hours with Google's
- * attribution, plus a link to the place on Google Maps. Null when the POI has no
- * place ID or the site has no key. Each card shown is one billed UI Kit request.
+ * attribution; the card has its own "Open in Maps" button. Without a key, or when
+ * the card fails, a link to the place on Google Maps stands in for it. Null when
+ * the POI has no place ID. Each card shown is one billed UI Kit request.
+ * `onFallBack` runs when a card that was shown gives way to the link.
  */
-export function googleCard(poi: { name: string | null; googlePlaceId?: string }): HTMLElement | null {
-  if (!poi.googlePlaceId || !KEY) return null;
+export function googleCard(
+  poi: { name: string | null; googlePlaceId?: string },
+  onFallBack?: () => void,
+): HTMLElement | null {
+  if (!poi.googlePlaceId) return null;
+  const link = mapsLink(poi.name, poi.googlePlaceId);
+  if (!KEY) return link;
   const wrap = document.createElement('div');
   wrap.className = 'google-card';
 
@@ -64,18 +83,14 @@ export function googleCard(poi: { name: string | null; googlePlaceId?: string })
     document.createElement('gmp-place-opening-hours'),
     document.createElement('gmp-place-attribution'),
   );
-  // a stale place ID or a refused key: drop the card, keep the rest of the popup
-  for (const e of ['gmp-error', 'gmp-requesterror']) details.addEventListener(e, () => wrap.remove());
+  // a stale place ID, a refused key or no library: the link replaces the card
+  const fallBack = () => {
+    wrap.replaceChildren(link);
+    onFallBack?.();
+  };
+  for (const e of ['gmp-error', 'gmp-requesterror']) details.addEventListener(e, fallBack);
 
-  const link = document.createElement('a');
-  const query = new URLSearchParams({ api: '1', query: poi.name ?? 'place', query_place_id: poi.googlePlaceId });
-  link.href = `https://www.google.com/maps/search/?${query}`;
-  link.target = '_blank';
-  link.rel = 'noopener';
-  link.className = 'poi-link';
-  link.textContent = 'Open in Google Maps';
-
-  wrap.append(details, link);
-  loadPlaces(KEY).catch(() => wrap.remove());
+  wrap.append(details);
+  loadPlaces(KEY).catch(fallBack);
   return wrap;
 }
