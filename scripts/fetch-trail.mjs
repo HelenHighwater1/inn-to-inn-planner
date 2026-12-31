@@ -2,7 +2,8 @@
 // Steps: for each route and config-listed variant, select its main-line ways
 // from the relation hierarchy and assemble them -> cut routes into segments at
 // variant and joining-route junctions (osm-route.mjs buildNetwork) -> densify
-// each segment to ~100m -> attach elevation (OpenTopoData) -> smooth -> write
+// each segment to ~100m -> attach elevation (OpenTopoData, sampled every 100m and
+// cached in data/raw/elevation-cache.json) -> smooth -> write
 // network.json: { segments: { id: [{lat,lon,ele,cumDistKm}] }, routes, variants }.
 // Uses cached files in data/raw/ when present; pass --refetch to update them.
 //
@@ -184,32 +185,73 @@ function densify(pts, maxStepKm = 0.1) {
   return out;
 }
 
-async function attachElevation(pts) {
+// Elevation is looked up at stations every ELE_STEP_KM along each segment (not
+// at every OSM vertex) and interpolated onto the vertices by distance. Lookups
+// are cached in data/raw/elevation-cache.json, keyed by the rounded coordinate
+// that was queried, so a rerun on unchanged geometry makes no API calls.
+const ELE_STEP_KM = 0.1;
+const ELE_CACHE = join(RAW, 'elevation-cache.json');
+const eleKey = p => `${p.lat.toFixed(5)},${p.lon.toFixed(5)}`;
+
+function stations(pts, stepKm) {
+  const cum = [0];
+  for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + dist(pts[i - 1], pts[i]));
+  const total = cum.at(-1);
+  const n = Math.max(1, Math.round(total / stepKm));
+  const out = [];
+  for (let k = 0, j = 0; k <= n; k++) {
+    const d = (total * k) / n;
+    while (j < pts.length - 2 && cum[j + 1] < d) j++;
+    const t = cum[j + 1] > cum[j] ? (d - cum[j]) / (cum[j + 1] - cum[j]) : 0;
+    const a = pts[j], b = pts[j + 1] ?? a;
+    out.push({ d, lat: a.lat + (b.lat - a.lat) * t, lon: a.lon + (b.lon - a.lon) * t });
+  }
+  return { cum, out };
+}
+
+async function lookupElevations(keys, cache) {
+  const missing = [...new Set(keys)].filter(k => !(k in cache));
+  console.log(`elevation: ${keys.length} stations, ${missing.length} not cached`);
   const ds = 'eudem25m,mapzen';
   const batch = 100;
-  for (let i = 0; i < pts.length; i += batch) {
-    const chunk = pts.slice(i, i + batch);
-    const locs = chunk.map(p => `${p.lat.toFixed(6)},${p.lon.toFixed(6)}`).join('|');
-    const url = `https://api.opentopodata.org/v1/${ds}?locations=${encodeURIComponent(locs)}&interpolation=bilinear`;
+  for (let i = 0; i < missing.length; i += batch) {
+    const chunk = missing.slice(i, i + batch);
+    const url = `https://api.opentopodata.org/v1/${ds}?locations=${encodeURIComponent(chunk.join('|'))}&interpolation=bilinear`;
     const res = await fetch(url);
     const json = await res.json();
     if (json.status !== 'OK') throw new Error(`OpenTopoData error: ${json.error || res.status}`);
-    json.results.forEach((r, k) => { chunk[k].ele = r.elevation; });
-    if (i + batch < pts.length) await new Promise(r => setTimeout(r, 1100)); // ~1 req/s courtesy
-    process.stdout.write(`\relevation ${Math.min(i + batch, pts.length)}/${pts.length}`);
+    json.results.forEach((r, k) => { cache[chunk[k]] = r.elevation; });
+    writeFileSync(ELE_CACHE, JSON.stringify(cache)); // keep progress if a later batch fails
+    if (i + batch < missing.length) await new Promise(r => setTimeout(r, 1100)); // ~1 req/s courtesy
+    process.stdout.write(`\relevation ${Math.min(i + batch, missing.length)}/${missing.length}`);
   }
-  console.log();
-  const nulls = pts.filter(p => p.ele == null);
-  if (nulls.length) {
-    console.warn(`${nulls.length} points missing elevation — interpolating`);
-    for (let i = 0; i < pts.length; i++) {
-      if (pts[i].ele == null) {
-        const prev = [...pts.slice(0, i)].reverse().find(p => p.ele != null);
-        const next = pts.slice(i + 1).find(p => p.ele != null);
-        pts[i].ele = prev?.ele ?? next?.ele ?? 0;
+  if (missing.length) console.log();
+}
+
+async function attachElevation(segs) {
+  const cache = existsSync(ELE_CACHE) ? JSON.parse(readFileSync(ELE_CACHE, 'utf8')) : {};
+  const plans = segs.map(pts => stations(pts, ELE_STEP_KM));
+  await lookupElevations(plans.flatMap(p => p.out.map(eleKey)), cache);
+  segs.forEach((pts, s) => {
+    const { cum, out } = plans[s];
+    const ele = out.map(st => cache[eleKey(st)]);
+    // fill stations the dataset had no value for from their neighbours
+    const nulls = ele.filter(e => e == null).length;
+    if (nulls) console.warn(`${nulls} stations missing elevation — interpolating`);
+    for (let i = 0; i < ele.length; i++) {
+      if (ele[i] == null) {
+        const prev = ele.slice(0, i).findLast(e => e != null);
+        const next = ele.slice(i + 1).find(e => e != null);
+        ele[i] = prev ?? next ?? 0;
       }
     }
-  }
+    for (let i = 0, j = 0; i < pts.length; i++) {
+      while (j < out.length - 2 && out[j + 1].d < cum[i]) j++;
+      const a = out[j], b = out[j + 1] ?? a;
+      const t = b.d > a.d ? Math.min(1, Math.max(0, (cum[i] - a.d) / (b.d - a.d))) : 0;
+      pts[i].ele = ele[j] + ((ele[j + 1] ?? ele[j]) - ele[j]) * t;
+    }
+  });
 }
 
 function smooth(pts, window = 5) {
@@ -245,9 +287,9 @@ const variants = VARIANTS.map(v => {
 });
 const net = buildNetwork(routes, variants);
 
-// densify every segment, then fetch elevation for all of them in one pass
+// densify every segment, then attach elevation to all of them in one pass
 const segs = Object.fromEntries(Object.entries(net.segments).map(([id, pts]) => [id, densify(pts, 0.1)]));
-await attachElevation(Object.values(segs).flat());
+await attachElevation(Object.values(segs));
 
 const segments = {};
 for (const [id, pts] of Object.entries(segs)) {
