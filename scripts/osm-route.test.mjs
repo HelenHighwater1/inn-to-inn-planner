@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildNetwork, mainLineWayIds } from './osm-route.mjs';
+import { buildNetwork, mainLineWayIds, nearestComponent } from './osm-route.mjs';
 
 const rel = (id, members) => ({
   type: 'relation',
@@ -34,6 +34,32 @@ describe('mainLineWayIds', () => {
     const partial = hierarchy.filter(r => ![8, 9, 22].includes(r.id));
     expect(mainLineWayIds(partial, 1, [22])).toEqual([101, 102, 104, 105, 106]);
     expect(() => mainLineWayIds(partial, 1)).toThrow(/relation 22 is missing/);
+  });
+
+  it('takes only ways with the given role, still following main-line stages', () => {
+    // the Camino Inglés maps its A Coruña start as `alternative` ways of the main relation
+    const tree = [
+      rel(1, [['way', 1], ['way', 2, 'alternative'], ['relation', 2], ['relation', 9, 'alternative']]),
+      rel(2, [['way', 3, 'alternative'], ['way', 4]]),
+      rel(9, [['way', 5, 'alternative']]),
+    ];
+    expect(mainLineWayIds(tree, 1, [], 'alternative')).toEqual([2, 3]);
+    expect(mainLineWayIds(tree, 1)).toEqual([1, 4]);
+  });
+});
+
+describe('nearestComponent', () => {
+  const way = (id, nodes, lat) => ({ id, nodes, geometry: nodes.map((_, i) => ({ lat, lon: i * 0.01 })) });
+
+  it('keeps the connected stretch passing nearest the start, including ways beyond its first', () => {
+    const ways = [
+      way(1, [1, 2], 43.0),
+      way(2, [2, 3], 43.0), // joins way 1 at node 2
+      way(3, [7, 8], 43.4), // a separate stretch farther from the start
+      way(4, [3, 4], 43.0),
+    ];
+    expect(nearestComponent(ways, { lat: 43.38, lon: 0 }).map(w => w.id)).toEqual([3]);
+    expect(nearestComponent(ways, { lat: 43.05, lon: 0 }).map(w => w.id)).toEqual([1, 2, 4]);
   });
 });
 

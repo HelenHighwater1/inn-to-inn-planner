@@ -11,7 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildNetwork, mainLineWayIds } from './osm-route.mjs';
+import { buildNetwork, mainLineWayIds, nearestComponent } from './osm-route.mjs';
 import { trekArg } from './treks.config.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -75,15 +75,18 @@ async function loadRaw() {
 
 // keep only main-line ways (see osm-route.mjs); a way missing from the cached
 // ways means the two cache files are out of step or the config changed
-function mainLineWays(rel, waysData, relId, exclude) {
-  const ids = mainLineWayIds(rel.elements, relId, exclude);
+// `role` builds the line from ways with that member role instead (see the
+// route config), keeping only the stretch nearest the route's start
+function mainLineWays(rel, waysData, relId, exclude, role, start) {
+  const ids = mainLineWayIds(rel.elements, relId, exclude, role);
   const byId = new Map(waysData.elements.filter(e => e.type === 'way').map(w => [w.id, w]));
   const missing = ids.filter(id => !byId.has(id));
   if (missing.length)
     console.warn(`main-line ways missing from ${TREK.rawWays}: ${missing.join(', ')} — rerun with --refetch`);
-  const kept = ids.filter(id => byId.has(id));
-  console.log(`relation ${relId}: ${kept.length} of ${byId.size} fetched ways`);
-  return { elements: kept.map(id => byId.get(id)) };
+  let kept = ids.filter(id => byId.has(id)).map(id => byId.get(id));
+  if (role) kept = nearestComponent(kept, start);
+  console.log(`relation ${relId}${role ? ` (${role})` : ''}: ${kept.length} of ${byId.size} fetched ways`);
+  return { elements: kept };
 }
 
 // Walk the endpoint graph of member ways. The ways are unordered in the relation
@@ -220,8 +223,8 @@ function smooth(pts, window = 5) {
 
 const { rel, ways } = await loadRaw();
 
-function polyline(label, relId, exclude, start) {
-  const pts = assemble(mainLineWays(rel, ways, relId, exclude), start);
+function polyline(label, relId, exclude, start, role) {
+  const pts = assemble(mainLineWays(rel, ways, relId, exclude, role, start), start);
   const km = pts.slice(1).reduce((s, p, i) => s + dist(pts[i], p), 0);
   const maxJump = Math.max(...pts.slice(1).map((p, i) => dist(pts[i], p)));
   console.log(`${label}: ${pts.length} pts, ${km.toFixed(1)} km, max gap ${(maxJump * 1000).toFixed(0)} m`);
@@ -233,12 +236,12 @@ const routes = TREK.routes.map(r => ({
   id: r.id,
   name: r.name,
   continueOn: r.continueOn,
-  pts: polyline(`route ${r.id}`, r.relation, r.excludeRelations, r.start),
+  pts: polyline(`route ${r.id}`, r.relation, r.excludeRelations, r.start, r.role),
 }));
 const variants = VARIANTS.map(v => {
   const route = v.route ?? TREK.routes[0].id;
   const start = TREK.routes.find(r => r.id === route)?.start;
-  return { id: v.id, name: v.name, route, pts: polyline(`variant ${v.id}`, v.relation, v.excludeRelations, start) };
+  return { id: v.id, name: v.name, route, pts: polyline(`variant ${v.id}`, v.relation, v.excludeRelations, start, v.role) };
 });
 const net = buildNetwork(routes, variants);
 

@@ -20,6 +20,7 @@ export interface TrekConfig {
     relation: number; // OSM route or superroute
     start: { lat: number; lon: number };
     excludeRelations?: number[]; // child relations OSM mis-tags as main line
+    role?: string; // build from the relation's ways with this role, e.g. "alternative"
     continueOn?: string; // route this one joins at its end and follows to the finish
     from?: string; // defaults to the trek's from/to/defaultStops
     to?: string;
@@ -32,6 +33,7 @@ export interface TrekConfig {
     route?: string; // defaults to the first route
     relation: number;
     excludeRelations?: number[];
+    role?: string;
   }[];
   lodging: string[]; // tourism=* values that count as lodging
   poiKinds: Poi['kind'][]; // which POI layers the trail has
@@ -62,10 +64,14 @@ const ready = new Map<TrekId, Trek>();
 export function loadTrekData(id: TrekId): Promise<Trek> {
   let p = loaded.get(id);
   if (!p) {
-    p = Promise.all([
-      networkLoaders[`../data/${id}/network.json`](),
-      poiLoaders[`../data/${id}/pois.json`](),
-    ]).then(([network, pois]) => {
+    const network = networkLoaders[`../data/${id}/network.json`];
+    const pois = poiLoaders[`../data/${id}/pois.json`];
+    // a new trail's config can land before its data is generated
+    if (!network || !pois)
+      return Promise.reject(
+        new Error(`trek "${id}" has no generated data; run scripts/fetch-trail.mjs and fetch-pois.mjs ${id}`),
+      );
+    p = Promise.all([network(), pois()]).then(([network, pois]) => {
       const trek = { ...TREKS[id], network, pois };
       ready.set(id, trek);
       return trek;
