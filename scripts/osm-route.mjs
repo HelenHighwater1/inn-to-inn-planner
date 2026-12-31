@@ -35,3 +35,110 @@ export function mainLineWayIds(relations, rootId, excludeIds = []) {
   walk(rootId);
   return ways;
 }
+
+// ---- network: routes, variants, and shared sections as segments ----
+
+// a variant or joining route must meet its route within this distance
+const MAX_JOIN_M = 250;
+
+const metres = (a, b) => {
+  const R = 6371000, r = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+};
+
+function nearestVertex(pts, p) {
+  let best = { i: 0, dM: Infinity };
+  pts.forEach((q, i) => {
+    const d = metres(p, q);
+    if (d < best.dM) best = { i, dM: d };
+  });
+  return best;
+}
+
+/**
+ * Cut assembled polylines into a segment network (see the trail variants design).
+ *
+ * routes:   [{ id, name, pts, continueOn? }] — pts run from the route's start to
+ *           its end; `continueOn` names a route this one joins at its end and
+ *           follows to that route's end (e.g. the Primitivo at Melide)
+ * variants: [{ id, name, route, pts }] — an alternative between two points of
+ *           its route's main line, in either direction
+ *
+ * Every route is cut at the vertices where variants and joining routes meet it,
+ * so adjacent segments share their junction vertex. Returns
+ * { segments: { id: pts }, routes: [{ id, name, path }], variants: [{ id, name,
+ * route, replaces, path }] }, where paths list segment ids in walking order.
+ */
+export function buildNetwork(routes, variants = []) {
+  const byId = new Map(routes.map(r => [r.id, { ...r, pts: [...r.pts], cuts: new Set() }]));
+  const ids = [...byId.keys(), ...variants.map(v => v.id)];
+  const dup = ids.find((id, i) => ids.indexOf(id) !== i);
+  if (dup) throw new Error(`route and variant ids must be unique: "${dup}"`);
+
+  const attach = (route, p, what) => {
+    const hit = nearestVertex(route.pts, p);
+    if (hit.dM > MAX_JOIN_M)
+      throw new Error(`${what} is ${Math.round(hit.dM)} m from route "${route.id}" (max ${MAX_JOIN_M} m)`);
+    return hit.i;
+  };
+
+  const joins = [];
+  for (const r of byId.values()) {
+    if (!r.continueOn) continue;
+    const q = byId.get(r.continueOn);
+    if (!q) throw new Error(`route "${r.id}" continues on unknown route "${r.continueOn}"`);
+    const k = attach(q, r.pts.at(-1), `the end of route "${r.id}"`);
+    if (metres(r.pts.at(-1), q.pts[k]) > 0.5) r.pts.push(q.pts[k]);
+    q.cuts.add(k);
+    joins.push({ route: r.id, onto: q.id, at: k });
+  }
+
+  const vinfo = variants.map(v => {
+    const route = byId.get(v.route);
+    if (!route) throw new Error(`variant "${v.id}" names unknown route "${v.route}"`);
+    let pts = [...v.pts];
+    let a = attach(route, pts[0], `the start of variant "${v.id}"`);
+    let b = attach(route, pts.at(-1), `the end of variant "${v.id}"`);
+    if (a > b) {
+      pts.reverse();
+      [a, b] = [b, a];
+    }
+    if (a === b) throw new Error(`variant "${v.id}" starts and ends at the same point of "${v.route}"`);
+    // make the variant start and end exactly on the route's junction vertices
+    if (metres(pts[0], route.pts[a]) > 0.5) pts.unshift(route.pts[a]);
+    if (metres(pts.at(-1), route.pts[b]) > 0.5) pts.push(route.pts[b]);
+    route.cuts.add(a).add(b);
+    return { ...v, pts, from: a, to: b };
+  });
+
+  const segments = {};
+  const pieces = new Map(); // route id -> [{ id, start, end }]
+  for (const r of byId.values()) {
+    const cuts = [...r.cuts].filter(i => i > 0 && i < r.pts.length - 1).sort((x, y) => x - y);
+    const bounds = [0, ...cuts, r.pts.length - 1];
+    const list = bounds.slice(1).map((end, n) => ({
+      id: cuts.length ? `${r.id}-${n + 1}` : r.id,
+      start: bounds[n],
+      end,
+    }));
+    for (const p of list) segments[p.id] = r.pts.slice(p.start, p.end + 1);
+    pieces.set(r.id, list);
+  }
+
+  const outRoutes = [...byId.values()].map(r => {
+    const path = pieces.get(r.id).map(p => p.id);
+    const join = joins.find(j => j.route === r.id);
+    if (join) path.push(...pieces.get(join.onto).filter(p => p.start >= join.at).map(p => p.id));
+    return { id: r.id, name: r.name, path };
+  });
+
+  const outVariants = vinfo.map(v => {
+    segments[v.id] = v.pts;
+    const replaces = pieces.get(v.route).filter(p => p.start >= v.from && p.end <= v.to).map(p => p.id);
+    return { id: v.id, name: v.name, route: v.route, replaces, path: [v.id] };
+  });
+
+  return { segments, routes: outRoutes, variants: outVariants };
+}

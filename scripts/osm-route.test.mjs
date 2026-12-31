@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mainLineWayIds } from './osm-route.mjs';
+import { buildNetwork, mainLineWayIds } from './osm-route.mjs';
 
 const rel = (id, members) => ({
   type: 'relation',
@@ -34,5 +34,56 @@ describe('mainLineWayIds', () => {
     const partial = hierarchy.filter(r => ![8, 9, 22].includes(r.id));
     expect(mainLineWayIds(partial, 1, [22])).toEqual([101, 102, 104, 105, 106]);
     expect(() => mainLineWayIds(partial, 1)).toThrow(/relation 22 is missing/);
+  });
+});
+
+// points ~111 m apart along a meridian, or along a parallel from a given point
+const line = (n, lat0 = 0, lon0 = 0, dLat = 0.001, dLon = 0) =>
+  Array.from({ length: n }, (_, i) => ({ lat: lat0 + i * dLat, lon: lon0 + i * dLon }));
+
+describe('buildNetwork', () => {
+  it('keeps a route with no variants as one segment named after it', () => {
+    const net = buildNetwork([{ id: 'main', name: 'Main', pts: line(10) }]);
+    expect(Object.keys(net.segments)).toEqual(['main']);
+    expect(net.routes).toEqual([{ id: 'main', name: 'Main', path: ['main'] }]);
+  });
+
+  it('cuts the route where a variant leaves and rejoins, even if mapped backwards', () => {
+    const main = line(11); // indices 0..10
+    // a detour east from index 7 back to index 3, i.e. drawn against the route
+    const detour = [main[7], { lat: 0.006, lon: 0.002 }, { lat: 0.004, lon: 0.002 }, main[3]];
+    const net = buildNetwork(
+      [{ id: 'main', name: 'Main', pts: main }],
+      [{ id: 'high', name: 'High route', route: 'main', pts: detour }],
+    );
+    expect(net.routes[0].path).toEqual(['main-1', 'main-2', 'main-3']);
+    expect(net.segments['main-1']).toHaveLength(4); // 0..3, junction vertex shared
+    expect(net.segments['main-2'][0]).toEqual(main[3]);
+    expect(net.segments['main-2'].at(-1)).toEqual(main[7]);
+    expect(net.variants).toEqual([
+      { id: 'high', name: 'High route', route: 'main', replaces: ['main-2'], path: ['high'] },
+    ]);
+    // oriented along the route: starts at the junction at index 3
+    expect(net.segments.high[0]).toEqual(main[3]);
+    expect(net.segments.high.at(-1)).toEqual(main[7]);
+  });
+
+  it('runs a joining route onto the shared section of the route it meets', () => {
+    const frances = line(11);
+    const primitivo = line(5, 0.005, -0.004, 0, 0.001); // ends at (0.005, 0) = frances[5]
+    const net = buildNetwork([
+      { id: 'frances', name: 'Francés', pts: frances },
+      { id: 'primitivo', name: 'Primitivo', pts: primitivo, continueOn: 'frances' },
+    ]);
+    expect(net.routes.find(r => r.id === 'frances').path).toEqual(['frances-1', 'frances-2']);
+    expect(net.routes.find(r => r.id === 'primitivo').path).toEqual(['primitivo', 'frances-2']);
+    expect(net.segments['frances-2'][0]).toEqual(frances[5]);
+  });
+
+  it('refuses a variant that does not meet its route', () => {
+    const far = line(3, 0.5, 0.5);
+    expect(() =>
+      buildNetwork([{ id: 'main', name: 'Main', pts: line(10) }], [{ id: 'x', name: 'X', route: 'main', pts: far }]),
+    ).toThrow(/from route "main"/);
   });
 });

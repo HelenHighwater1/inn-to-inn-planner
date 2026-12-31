@@ -1,5 +1,6 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { usePlanner } from './store';
+import { registerTrek, type Trek } from './lib/treks';
 import { lunchPois, POIS, TRAIL, type Stop } from './lib/trail';
 
 const S = () => usePlanner.getState();
@@ -8,10 +9,11 @@ const b64encode = (o: object) =>
   btoa(JSON.stringify(o)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
 
 /** Fresh store module evaluated against the current location.hash/localStorage. */
-const reloadStore = async () => {
+const reloadStore = async (extra?: Trek) => {
   vi.resetModules();
   // fresh modules start with no trek data, as on a page load: load it first, as main.tsx does
-  const { TREK_LIST, loadTrekData } = await import('./lib/treks');
+  const { TREK_LIST, loadTrekData, registerTrek: register } = await import('./lib/treks');
+  if (extra) register(extra);
   await Promise.all(TREK_LIST.map(t => loadTrekData(t.id)));
   return (await import('./store')).usePlanner;
 };
@@ -524,5 +526,105 @@ describe('reset', () => {
 describe('trail data sanity used by store', () => {
   it('has enough points for stop ids used in tests', () => {
     expect(TRAIL.length).toBeGreaterThan(1000);
+  });
+});
+
+describe('route variants', () => {
+  // a fixture trek: main line a -> b -> c (10 km each, points 1 km apart going
+  // north), and a "high" variant that swaps out b for a 12 km detour to the east
+  const km = 0.009; // degrees of latitude per km
+  const pts = (n: number, lat0: number, lon = 0) =>
+    Array.from({ length: n + 1 }, (_, i) => ({ lat: lat0 + i * km, lon, ele: 0, cumDistKm: i }));
+  const high = [
+    { lat: 10 * km, lon: 0, ele: 0, cumDistKm: 0 },
+    ...pts(10, 10.5 * km, 0.05).slice(0, 10).map((p, i) => ({ ...p, cumDistKm: i + 1 })),
+    { lat: 20 * km, lon: 0, ele: 0, cumDistKm: 12 },
+  ];
+  const town = (id: string, name: string, seg: string, segIdx: number, lat: number, lon = 0) => ({
+    id,
+    name,
+    kind: 'town' as const,
+    subtype: 'village',
+    lat,
+    lon,
+    seg,
+    segIdx,
+    distToTrailM: 0,
+  });
+
+  const fixture: Trek = {
+      id: 'fixture',
+      name: 'Fixture Way',
+      country: ['GB'],
+      language: 'en',
+      units: 'metric',
+      from: 'Start',
+      to: 'End',
+      direction: { forward: 'North', reverse: 'South' },
+      defaultStops: ['Start', 'Junction', 'Middle', 'End'],
+      routes: [{ id: 'main', name: 'Fixture Way', relation: 1, start: { lat: 0, lon: 0 } }],
+      variants: [{ id: 'high', name: 'High Route', relation: 2 }],
+      lodging: ['hotel'],
+      poiKinds: ['town', 'accommodation', 'food'],
+      network: {
+        segments: { a: pts(10, 0), b: pts(10, 10 * km), c: pts(10, 20 * km), high },
+        routes: [{ id: 'main', name: 'Fixture Way', path: ['a', 'b', 'c'] }],
+        variants: [{ id: 'high', name: 'High Route', route: 'main', replaces: ['b'], path: ['high'] }],
+      },
+      pois: [
+        town('start', 'Start', 'a', 0, 0),
+        town('junction', 'Junction', 'a', 10, 10 * km),
+        town('middle', 'Middle', 'b', 5, 15 * km),
+        town('hill', 'Hill Village', 'high', 6, 15.5 * km, 0.05),
+        town('end', 'End', 'c', 10, 30 * km),
+      ],
+  };
+
+  beforeAll(() => registerTrek(fixture));
+
+  afterAll(() => {
+    S().setTrek('speyside');
+  });
+
+  it('keeps stops on shared segments and moves a swapped-out stop onto the variant', () => {
+    S().setTrek('fixture');
+    S().reset();
+    expect(S().stops.map(s => [s.name, s.trailIdx])).toEqual([
+      ['Start', 0],
+      ['Junction', 10],
+      ['Middle', 15],
+      ['End', 30],
+    ]);
+    const endId = S().stops[3].id;
+    S().setRestDays(S().stops[1].id, 1); // a rest day at the junction
+
+    S().toggleVariant('high');
+    expect(S().variants).toEqual(['high']);
+    // the variant's 12 points replace b's 11, so End moves from index 30 to 31;
+    // Middle sat halfway along b, and the town nearest halfway along the variant is Hill Village
+    expect(S().stops.map(s => [s.name, s.trailIdx])).toEqual([
+      ['Start', 0],
+      ['Junction', 10],
+      ['Hill Village', 16],
+      ['End', 31],
+    ]);
+    expect(S().stops[3].id).not.toBe(endId);
+    expect(S().restAt[S().stops[1].id]).toBe(1);
+
+    S().toggleVariant('high');
+    expect(S().variants).toEqual([]);
+    expect(S().stops.map(s => s.name)).toEqual(['Start', 'Junction', 'Middle', 'End']);
+    expect(S().stops.at(-1)!.trailIdx).toBe(30);
+  });
+
+  it('round-trips the chosen variants through the share link', async () => {
+    S().setTrek('fixture');
+    S().reset();
+    S().toggleVariant('high');
+    vi.advanceTimersByTime(300);
+    const fresh = (await reloadStore(fixture)).getState();
+    expect(fresh.trek).toBe('fixture');
+    expect(fresh.variants).toEqual(['high']);
+    expect(fresh.stops.map(s => s.name)).toEqual(['Start', 'Junction', 'Hill Village', 'End']);
   });
 });

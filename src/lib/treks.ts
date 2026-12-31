@@ -1,4 +1,5 @@
-import type { Poi, TrailPoint } from './trail';
+import type { Network, NetworkPoi } from './network';
+import type { Poi } from './trail';
 
 /** One trail's config file, treks/<id>.json (also read by the fetch scripts). */
 export interface TrekConfig {
@@ -10,13 +11,27 @@ export interface TrekConfig {
   from: string; // start of the forward direction
   to: string; // end of the forward direction
   direction: { forward: string; reverse: string }; // direction-toggle labels
-  defaultStops: string[]; // names resolved against the trek's candidate stops
+  reversible?: boolean; // false hides the direction toggle (e.g. the Camino, walked to Santiago)
+  defaultStops: string[]; // the first route's default stops, resolved against candidate stops
+  // pick the trek, then one of its routes (the first is the default)
   routes: {
     id: string;
     name: string;
     relation: number; // OSM route or superroute
     start: { lat: number; lon: number };
     excludeRelations?: number[]; // child relations OSM mis-tags as main line
+    continueOn?: string; // route this one joins at its end and follows to the finish
+    from?: string; // defaults to the trek's from/to/defaultStops
+    to?: string;
+    defaultStops?: string[];
+  }[];
+  // the only variants the app offers; other OSM alternatives stay out of the data
+  variants?: {
+    id: string;
+    name: string;
+    route?: string; // defaults to the first route
+    relation: number;
+    excludeRelations?: number[];
   }[];
   lodging: string[]; // tourism=* values that count as lodging
   poiKinds: Poi['kind'][]; // which POI layers the trail has
@@ -26,15 +41,15 @@ export type TrekId = string;
 
 /** A trek's config plus its generated data, available once loadTrekData() resolves. */
 export interface Trek extends TrekConfig {
-  trail: TrailPoint[];
-  pois: Poi[];
+  network: Network;
+  pois: NetworkPoi[];
 }
 
 // configs are small and bundled; each trek's trail and POI data is its own
 // chunk, fetched the first time the trek is opened
 const configs = import.meta.glob<TrekConfig>('../../treks/*.json', { eager: true, import: 'default' });
-const trailLoaders = import.meta.glob<TrailPoint[]>('../data/*/trail.json', { import: 'default' });
-const poiLoaders = import.meta.glob<Poi[]>('../data/*/pois.json', { import: 'default' });
+const networkLoaders = import.meta.glob<Network>('../data/*/network.json', { import: 'default' });
+const poiLoaders = import.meta.glob<NetworkPoi[]>('../data/*/pois.json', { import: 'default' });
 
 export const TREKS: Record<TrekId, TrekConfig> = Object.fromEntries(
   Object.values(configs).map(cfg => [cfg.id, cfg]),
@@ -48,10 +63,10 @@ export function loadTrekData(id: TrekId): Promise<Trek> {
   let p = loaded.get(id);
   if (!p) {
     p = Promise.all([
-      trailLoaders[`../data/${id}/trail.json`](),
+      networkLoaders[`../data/${id}/network.json`](),
       poiLoaders[`../data/${id}/pois.json`](),
-    ]).then(([trail, pois]) => {
-      const trek = { ...TREKS[id], trail, pois };
+    ]).then(([network, pois]) => {
+      const trek = { ...TREKS[id], network, pois };
       ready.set(id, trek);
       return trek;
     });
@@ -70,6 +85,28 @@ export function trekData(id: TrekId): Trek {
 }
 
 export const isTrekLoaded = (id: TrekId) => ready.has(id);
+
+/** Add a trek with its data in hand (tests use it for fixture networks). */
+export function registerTrek(trek: Trek): void {
+  TREKS[trek.id] = trek;
+  ready.set(trek.id, trek);
+  loaded.set(trek.id, Promise.resolve(trek));
+}
+
+export type Route = TrekConfig['routes'][number];
+export const routeOf = (trek: TrekConfig, routeId?: string): Route =>
+  trek.routes.find(r => r.id === routeId) ?? trek.routes[0];
+/** Start, end, and default stops of a route: its own, else the trek's. */
+export const routeEnds = (trek: TrekConfig, routeId?: string) => {
+  const r = routeOf(trek, routeId);
+  const main = r === trek.routes[0];
+  return {
+    from: r.from ?? trek.from,
+    to: r.to ?? trek.to,
+    defaultStops: r.defaultStops ?? (main ? trek.defaultStops : []),
+  };
+};
+export const isReversible = (trek: TrekConfig) => trek.reversible !== false;
 
 export const DEFAULT_TREK: TrekId = 'speyside';
 // the default trek first, then the rest by name

@@ -703,6 +703,65 @@ aside {
   display: none;
 }
 
+/* route variants offered on this route: toggle chips under the stats */
+.variant-opts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.variant-opts-label {
+  margin-right: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.variant-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px dashed var(--heather);
+  background: var(--card);
+  color: var(--heather-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+
+.variant-opt.on {
+  border-style: solid;
+  background: var(--heather-tint);
+}
+
+.variant-opt:focus-visible {
+  outline: 2px solid var(--heather);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .variant-opt:hover {
+    background: var(--heather-bg);
+  }
+}
+
+.variant-delta {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.meta.via {
+  color: var(--heather-text);
+}
+
 /* ---------- day cards ---------- */
 .day-cards {
   flex-grow: 1;
