@@ -19,6 +19,16 @@
       "lat": 57.3746518,
       "lon": -3.3512146,
       "website": "https://oldmanseofcraggan.co.uk/"
+    },
+    {
+      "id": "n6258651615",
+      "name": "Aviemore Glamping",
+      "kind": "accommodation",
+      "subtype": "hostel",
+      "lat": 57.196003,
+      "lon": -3.830098,
+      "website": "http://www.aviemoreglamping.com/",
+      "reason": "tagged tourism=chalet, but these are Eriskay Guesthouse pods sold by the night with no minimum stay"
     }
   ]
 }

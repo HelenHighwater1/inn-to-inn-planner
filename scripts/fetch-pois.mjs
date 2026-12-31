@@ -136,6 +136,8 @@ console.log(`${raw.elements.length} raw OSM elements`);
 const OVERRIDES = join(ROOT, TREK.overrides);
 const overrides = normalizeOverrides(existsSync(OVERRIDES) ? JSON.parse(readFileSync(OVERRIDES, 'utf8')) : {});
 const fetched = new Set(); // every POI id the query returned, for spotting stale overrides
+// a hand-added POI may reuse its OSM id (one the rules leave out); it wins over that OSM record
+const addedIds = new Set(overrides.add.map(manualId));
 
 // collapse a distillery's base name so its site polygon, entrance node, and
 // visitor-centre POIs ("Cardhu Distillery Bar", "Speyburn") merge into one
@@ -157,7 +159,7 @@ for (const e of raw.elements) {
   if (lat == null || lon == null) continue;
   const id = `${e.type[0]}${e.id}`;
   fetched.add(id);
-  if (overrides.exclude[id]) continue;
+  if (overrides.exclude[id] || addedIds.has(id)) continue;
   const key = `${c.kind}:${nameOf(e.tags ?? {}) ?? `${e.type}${e.id}`}`;
   if (c.kind === 'town' && seen.has(key)) continue; // dedupe town labels
   seen.add(key);

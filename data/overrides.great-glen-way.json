@@ -1,0 +1,14 @@
+{
+  "add": [
+    {
+      "id": "n11107170205",
+      "name": "Rossal House Apartments",
+      "kind": "accommodation",
+      "subtype": "guest_house",
+      "lat": 57.461181,
+      "lon": -4.230275,
+      "website": "https://www.rossalhouseapartments.co.uk/",
+      "reason": "named Apartments, but its site offers single nights: \"staying for one night, a relaxing weekend break or an extended visit\""
+    }
+  ]
+}

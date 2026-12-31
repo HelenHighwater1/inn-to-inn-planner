@@ -13,6 +13,17 @@
       "subtype": "village",
       "lat": 43.1513,
       "lon": -8.3642
+    },
+    {
+      "id": "n12096727539",
+      "name": "Oxford Suites Ciudad de A Coruña",
+      "kind": "accommodation",
+      "subtype": "hotel",
+      "lat": 43.371352,
+      "lon": -8.402818,
+      "phone": "+34 881 96 92 75",
+      "website": "https://www.hoteloxfordsc.com",
+      "reason": "tagged tourism=apartment, but it is a 10-room hostal sold by the night"
     }
   ]
 }

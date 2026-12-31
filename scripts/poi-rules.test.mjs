@@ -46,6 +46,25 @@ describe('poiRules', () => {
     expect(poiRules(camino).classify({ tourism: 'guest_house', name: 'Albergue Río Eume' }).subtype).toBe('albergue');
   });
 
+  it('leaves out whole-house and self-catering lets, whatever they are tagged', () => {
+    expect(() => poiRules({ ...scottish, id: 'x', lodging: ['hotel', 'chalet'] })).toThrow(/self-catering/);
+    expect(() => poiRules({ ...camino, id: 'x', lodging: ['apartment'] })).toThrow(/self-catering/);
+    const s = poiRules(scottish);
+    for (const name of ['Speyside Self Catering', 'Dorran Holiday Cottage', 'Rossal House Apartments', 'Ancarraig Lodges'])
+      expect(s.classify({ tourism: 'guest_house', name }), name).toBeNull();
+    // a cottage that sells B&B rooms, or a single lodge, is not a let
+    expect(s.classify({ tourism: 'guest_house', name: 'Rose Cottage B&B' }).subtype).toBe('guest_house');
+    expect(s.classify({ tourism: 'hotel', name: 'Grant Arms Lodge' }).subtype).toBe('hotel');
+    expect(poiRules(camino).classify({ tourism: 'guest_house', name: 'Hotel apartamento Calle Pardiñas' }).subtype).toBe('guest_house');
+  });
+
+  it('labels a Spanish hostal as a hotel, not a guest house or hostel', () => {
+    const c = poiRules(camino);
+    expect(c.classify({ tourism: 'guest_house', name: 'Hostal Norte' }).subtype).toBe('hotel');
+    expect(c.classify({ tourism: 'hostel', name: 'Hostal Airas Nunes' }).subtype).toBe('hotel');
+    expect(c.classify({ tourism: 'hostel', name: 'Hostel Sigüeiro' }).subtype).toBe('hostel');
+  });
+
   it('names a POI in the trail language, falling back to the plain name tag', () => {
     const c = poiRules(camino);
     expect(c.nameOf({ name: 'A Coruña', 'name:es': 'La Coruña', 'name:gl': 'A Coruña' })).toBe('A Coruña');

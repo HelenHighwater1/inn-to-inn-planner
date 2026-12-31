@@ -4,6 +4,11 @@
 
 export const FOOD = ['restaurant', 'cafe', 'pub', 'bar', 'fast_food', 'bistro'];
 const HOSTEL_WORDS = /\b(hostel|bunkhouse|backpackers|albergue|bothy)\b/i;
+// Lodging means places that sell a single night. Whole-house and self-catering lets
+// (tourism=chalet/apartment, or named like one under another tag) are left out on
+// every trail; one that really sells single nights goes back in as an override.
+const SELF_CATERING = ['chalet', 'apartment'];
+const HOLIDAY_LET_WORDS = /\b(self[- ]?catering|holiday (cottage|home|let|lodge)s?|apartments|apartamentos|lodges)\b/i;
 const DEFAULT_PLACES = ['city', 'town', 'village', 'hamlet'];
 const MAX_DIST_M = 2500;
 // distilleries get a wider net: they're detour destinations, not just on-trail stops
@@ -11,6 +16,9 @@ const DEFAULT_MAX_DIST_M = { distillery: 5000 };
 
 export function poiRules(trek) {
   const lodging = trek.lodging;
+  const selfCatering = lodging.filter(t => SELF_CATERING.includes(t));
+  if (selfCatering.length)
+    throw new Error(`${trek.id}: lodging lists self-catering tourism=${selfCatering.join(',')}; add one-night exceptions as overrides instead`);
   const kinds = new Set(trek.poiKinds);
   // place=* values shown as towns; a trail with many hamlets can drop them
   const places = trek.placeTypes ?? DEFAULT_PLACES;
@@ -28,7 +36,10 @@ export function poiRules(trek) {
     if (lodging.includes(t.tourism)) {
       // pilgrim albergues are tagged hostel or guest_house; their name says what they are
       const name = nameOf(t) ?? '';
+      if (HOLIDAY_LET_WORDS.test(name)) return null;
       if (/\balbergue\b/i.test(name)) return { kind: 'accommodation', subtype: 'albergue' };
+      // a Spanish hostal is a small hotel that sells nightly rooms, not a guest house or hostel
+      if (/^hostal\b/i.test(name)) return { kind: 'accommodation', subtype: 'hotel' };
       // a dorm-style place mapped as a guest house is a hostel to a walker
       if (t.tourism === 'guest_house' && HOSTEL_WORDS.test(name)) return { kind: 'accommodation', subtype: 'hostel' };
       return { kind: 'accommodation', subtype: t.tourism };
