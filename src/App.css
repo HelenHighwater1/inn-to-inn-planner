@@ -116,8 +116,9 @@ header {
   display: flex;
   align-items: center;
   gap: 8px;
+  width: max-content;
+  max-width: min(560px, calc(100vw - 160px)); /* the picker sits ~130px from the left */
   padding: 6px 6px 6px 12px;
-  white-space: nowrap;
   font-weight: 500;
   color: var(--amber-text);
   background: var(--amber-bg);
@@ -127,6 +128,7 @@ header {
 }
 
 .trek-error button {
+  flex-shrink: 0; /* the message wraps; the buttons stay whole and on screen */
   padding: 3px 9px;
   border: 1px solid var(--amber-border);
   border-radius: 7px;
@@ -1212,6 +1214,16 @@ aside {
 
   .brand-sub-rest {
     display: none;
+  }
+
+  /* span the screen under the header so the buttons stay visible */
+  .trek-error {
+    position: fixed;
+    top: 66px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
   }
 
   .header-controls {

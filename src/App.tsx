@@ -73,7 +73,7 @@ function TrekPicker() {
       </button>
       {trekError && !open && (
         <span className="trek-error" role="alert">
-          Couldn't open the {TREKS[trekError].name}. Check your connection.
+          <span>Couldn't open the {TREKS[trekError].name}. Check your connection.</span>
           <button onClick={() => setTrek(trekError)}>Try again</button>
           <button aria-label="Dismiss" onClick={() => setTrek(trek)}>
             ×
