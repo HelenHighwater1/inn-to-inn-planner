@@ -8,6 +8,7 @@ import './App.css';
 function TrekPicker() {
   const trek = usePlanner(s => s.trek);
   const setTrek = usePlanner(s => s.setTrek);
+  const trekError = usePlanner(s => s.trekError);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -70,6 +71,15 @@ function TrekPicker() {
           <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
+      {trekError && !open && (
+        <span className="trek-error" role="alert">
+          <span>Couldn't open the {TREKS[trekError].name}. Check your connection.</span>
+          <button onClick={() => setTrek(trekError)}>Try again</button>
+          <button aria-label="Dismiss" onClick={() => setTrek(trek)}>
+            ×
+          </button>
+        </span>
+      )}
       {open && (
         <span
           className="trek-menu"
