@@ -682,6 +682,23 @@ aside {
   color: var(--forest);
 }
 
+/* Google's Places UI Kit card: Google draws its inside, we only frame it */
+.google-card {
+  margin: 2px 0 6px;
+}
+
+.poi-popup-wrap .maplibregl-popup-content {
+  overflow-y: auto;
+}
+
+.google-card gmp-place-details {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color-scheme: light;
+}
+
 .poi-add {
   display: block;
   min-height: 34px;

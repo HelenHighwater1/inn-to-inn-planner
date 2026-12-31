@@ -33,7 +33,14 @@ Trail and POI data are pre-generated into `src/data/<trek>/` so the app is fully
 node scripts/fetch-trail.mjs <trek>   # OSM relations -> src/data/<trek>/network.json
 node scripts/fetch-pois.mjs <trek>    # Overpass POIs near trail -> src/data/<trek>/pois.json
 node scripts/fetch-xunta-albergues.mjs # Galicia's albergue register -> data/raw/xunta-albergues.json (needs unzip)
+node scripts/google-place-ids.mjs <trek> # Google place IDs -> data/raw/<trek>-google-ids.json; then rerun fetch-pois
 ```
+
+### Google place cards
+
+Popups for lodging, food and distilleries that match a Google place show Google's [Places UI Kit](https://developers.google.com/maps/documentation/javascript/places-ui-kit/overview) card (photos, rating, type, opening hours, Google attribution) and an "Open in Google Maps" link. Google's terms allow storing only place IDs, so `google-place-ids.mjs` saves just the ID of each POI's Google match (same name within 150 m), or `null` when none matched, and `fetch-pois` copies the IDs onto the POIs as `googlePlaceId`. It needs `GOOGLE_PLACES_API_KEY`, a pipeline key with Places API (New) and no website restriction (not the site's key). Each lookup is one Text Search Pro request; IDs already looked up are skipped, so a run stopped by a daily SearchText cap continues where it stopped.
+
+The card loads only when the site is built with a browser key in `VITE_GOOGLE_MAPS_API_KEY` (in Vercel: Project Settings → Environment Variables, then redeploy). Without it, popups stay as they were and nothing loads from Google. The key needs Maps JavaScript API and Places UI Kit enabled and allowed (Places API (New) isn't used by it), a website restriction to the site's address, and a daily cap on Places UI Kit queries. Each card shown is one Places UI Kit Query, the only SKU it bills; the card's own calls to the Places API don't count against that API's quotas. Linked from the map: `public/terms.html` and `public/privacy.html`.
 
 Each POI fetch also writes `data/review/<trek>.md`: what changed against the previous `pois.json` (added, removed, and changed POIs with OSM links, including walking routes and distance to the trail), websites or photos that look like gambling spam (a lapsed domain), and overrides that no longer match anything. Read it before committing new data. Photo lookups from Wikidata and Wikipedia retry when the APIs throttle them, and the fetch stops with an error rather than writing data with photos silently missing; rerun it later. Vetting decisions live in `data/overrides.<trek>.json` and apply on every fetch: `exclude` drops a POI, `keep` keeps one beyond the distance catchment, `edit` patches fields (`null` removes one, e.g. a hijacked website; to move a POI, exclude it and add it instead), and `add` adds POIs OSM lacks. Entries are keyed by POI id, such as `n123`, with a reason.
 
