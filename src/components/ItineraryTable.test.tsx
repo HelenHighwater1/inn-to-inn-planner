@@ -205,6 +205,10 @@ describe('elevation profile after a variant switch', () => {
   const trek: Trek = {
     id: 'ridge-fixture',
     name: 'Ridge Way',
+    region: 'Fixtures',
+    tagline: 'A test trail',
+    emblem: 'thistle',
+    accent: '#2E4B3C',
     country: ['GB'],
     language: 'en',
     units: 'metric',

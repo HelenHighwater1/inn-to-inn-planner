@@ -1,6 +1,10 @@
 {
   "id": "great-glen-way",
   "name": "Great Glen Way",
+  "region": "Scotland",
+  "tagline": "Lochs, castles, and a monster or two",
+  "emblem": "thistle",
+  "accent": "#7A2E4E",
   "country": ["GB"],
   "language": "en",
   "units": "imperial",

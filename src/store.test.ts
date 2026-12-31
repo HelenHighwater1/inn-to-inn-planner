@@ -602,6 +602,10 @@ describe('route variants', () => {
   const fixture: Trek = {
       id: 'fixture',
       name: 'Fixture Way',
+      region: 'Fixtures',
+      tagline: 'A test trail',
+      emblem: 'thistle',
+      accent: '#2E4B3C',
       country: ['GB'],
       language: 'en',
       units: 'metric',

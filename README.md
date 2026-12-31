@@ -6,13 +6,13 @@ Built with React, TypeScript, Vite, and [MapLibre GL](https://maplibre.org/). Al
 
 ## Features
 
-- Trek picker in the header switches between trails; each trek keeps its own saved itinerary
+- Trek picker in the header, grouped by region with each trek's emblem and tagline, switches between trails (and a trail's starts, as chips); each trek keeps its own saved itinerary
 - Interactive map of the full trail with a custom muted MapLibre style
 - Add stops from a town or inn popup on the map (or the + Add picker); drag numbered pins to adjust them
 - Per-day itinerary cards with distance, elevation gain, and lunch-stop counts
 - POI layers for towns, lodging, food, and distilleries — enriched with website links, images (OSM / Wikimedia / Wikipedia / site metadata), and contact info
 - Pick lodging and lunch straight from map popups: a hotel within ~3 km of a stop becomes that stop's lodging (replacing any earlier pick, with a nights stepper) instead of adding a new stop — includes hand-added off-trail options (`add` in `data/overrides.<trek>.json`); a food spot in the middle 50% of a day can be chosen as that day's lunch
-- Trails with several routes get a route picker; config-listed variants (e.g. a high-level alternative) show as chips with their distance difference and as dashed lines on the map with a "Walk this way" popup
+- Trails with several routes get route chips in the trek picker; config-listed variants (e.g. a high-level alternative) show as chips with their distance difference and as dashed lines on the map with a "Walk this way" popup
 - Miles/feet ↔ km/meters unit toggle
 - Itinerary state persists in the URL hash (shareable links carry the trek id)
 
@@ -27,7 +27,7 @@ npm run lint     # oxlint
 
 ## Data pipeline
 
-Trail and POI data are pre-generated into `src/data/<trek>/` so the app is fully static; each trail's data is a separate file the app fetches only when that trail is opened. Each trail is configured in one file, `treks/<trek>.json`: its display names and direction labels, default stops, OSM route relations (and child relations to exclude), countries, POI name language (`gl` keeps Galician names such as A Coruña, falling back to the plain `name` tag), default units, lodging tags, and POI layers. Optional `placeTypes` limits which `place=*` values show as towns (the Camino drops hamlets), and `poiMaxDistM` tightens how far off-trail a kind of POI may be, such as `{ "food": 500 }`. Lodging whose name says "Albergue" is labelled albergue. The app and the fetch scripts both read it; adding a trail means adding a config file and running the scripts. A trail's `routes` are separate starts the user picks between (a route can join another with `continueOn`, and `role` builds it from the relation's ways with that member role, such as the Camino Inglés's A Coruña start mapped as `alternative`), and its `variants` are the only alternatives the app offers; other OSM alternatives stay out of the data. Set `reversible: false` to hide the direction toggle. Raw API responses are cached in `data/raw/` — re-run with `--refetch` to update them.
+Trail and POI data are pre-generated into `src/data/<trek>/` so the app is fully static; each trail's data is a separate file the app fetches only when that trail is opened. Each trail is configured in one file, `treks/<trek>.json`: its display names and direction labels, its trek-picker look (`region` section header, one-line `tagline`, `emblem` naming an SVG in `treks/emblems/`, and an `accent` hex color for the trail line and picker), default stops, OSM route relations (and child relations to exclude), countries, POI name language (`gl` keeps Galician names such as A Coruña, falling back to the plain `name` tag), default units, lodging tags, and POI layers. Optional `placeTypes` limits which `place=*` values show as towns (the Camino drops hamlets), and `poiMaxDistM` tightens how far off-trail a kind of POI may be, such as `{ "food": 500 }`. Lodging whose name says "Albergue" is labelled albergue. The app and the fetch scripts both read it; adding a trail means adding a config file and running the scripts. A trail's `routes` are separate starts the user picks between (a route can join another with `continueOn`, and `role` builds it from the relation's ways with that member role, such as the Camino Inglés's A Coruña start mapped as `alternative`), and its `variants` are the only alternatives the app offers; other OSM alternatives stay out of the data. Set `reversible: false` to hide the direction toggle. Raw API responses are cached in `data/raw/` — re-run with `--refetch` to update them.
 
 ```sh
 node scripts/fetch-trail.mjs <trek>   # OSM relations -> src/data/<trek>/network.json

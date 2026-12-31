@@ -33,3 +33,15 @@ describe('a trek config without generated data', () => {
     await expect(loadTrekData('new-trail')).rejects.toThrow(/no generated data.*fetch-trail/);
   });
 });
+
+describe('trek configs', () => {
+  it('give every trek a picker region, tagline, accent color, and an emblem file that exists', async () => {
+    const { emblemUrl, TREK_LIST } = await import('./treks');
+    for (const t of TREK_LIST) {
+      expect(t.region, t.id).toBeTruthy();
+      expect(t.tagline, t.id).toBeTruthy();
+      expect(t.accent, t.id).toMatch(/^#[0-9a-f]{6}$/i);
+      expect(emblemUrl(t), `${t.id}: treks/emblems/${t.emblem}.svg`).toBeTruthy();
+    }
+  });
+});
