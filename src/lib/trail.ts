@@ -6,7 +6,7 @@ import {
   type ResolvedPath,
   type Variant,
 } from './network';
-import { routeOf, trekData, type Trek, type TrekId } from './treks';
+import { openPois, routeOf, trekData, type Trek, type TrekId } from './treks';
 
 export interface TrailPoint {
   lat: number;
@@ -30,6 +30,7 @@ export interface Poi {
   popular?: boolean; // distilleries: visitor tagging / web presence proxy
   beds?: number; // albergues: places in the official register
   publicAlbergue?: boolean; // part of Galicia's public Xacobeo albergue network
+  closedUntil?: string; // YYYY-MM-DD: temporarily closed, hidden until this date (set by an override)
   detour?: { distM: number; coords: [number, number][] }; // foot-routed spur from the best trail junction
 }
 
@@ -122,7 +123,8 @@ export function setActiveTrek(id: TrekId, route?: string, variants: string[] = [
   const applied = chosen.filter(v => active!.network.variants.find(x => x.id === v)?.path.every(s => s in path.offsets));
   plan = { route: routeId, variants: applied, path };
   TRAIL = path.trail;
-  POIS = poisOnPath(active.pois, path);
+  // dated each time a trek is opened, so a tab left open sees lodging reopen
+  POIS = poisOnPath(openPois(active.pois), path);
   TRAIL_KM = TRAIL[TRAIL.length - 1].cumDistKm;
   CANDIDATE_STOPS = candidateStops(POIS);
 }

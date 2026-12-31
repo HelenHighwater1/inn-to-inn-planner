@@ -1,7 +1,15 @@
 {
   "exclude": {
     "xunta-H-OR-000722": "the register places this Cenlle (Ourense) albergue in central Santiago",
-    "xunta-H-CO-002221": "registered under a person's name 45 m from Albergue Acuario, which it probably is; not shown twice"
+    "xunta-H-CO-002221": "registered under a person's name 45 m from Albergue Acuario, which it probably is; not shown twice",
+    "n13032232001": "Ferrol's public albergue: closed since 19 Oct 2026 with no reopening date (Xunta 'Peche temporal' notice); remove this entry when it reopens",
+    "xunta-public-albergue-de-ferrol": "the Xunta register's copy of Ferrol's public albergue (n13032232001), closed with it"
+  },
+  "edit": {
+    "w372117602": {
+      "closedUntil": "2027-02-05",
+      "reason": "Casa da Pescadería, Betanzos: closed 5 Oct 2026 to 5 Feb 2027 (Xunta 'Peche temporal' notice); the app shows it again from that date"
+    }
   },
   "add": [
     {

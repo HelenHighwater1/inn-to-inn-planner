@@ -5,11 +5,12 @@
 //   exclude: { id: reason }        drop a POI OSM still has (closed, wrong, duplicate)
 //   keep:    { id: reason }        keep a POI the distance catchment would drop
 //   edit:    { id: { field: value, reason } }  patch fields after enrichment; null removes one.
+//            closedUntil: "YYYY-MM-DD" hides a temporarily closed POI in the app until that date.
 //            Not lat/lon: to move a POI, exclude it and add it at the right place.
 //   add:     [ { name, kind, subtype, lat, lon, website?, phone?, imageUrl?, id? } ]
 //            POIs OSM lacks; ids default to "m-<name>"
 
-const FIELDS = ['name', 'kind', 'subtype', 'website', 'phone', 'imageUrl', 'popular', 'beds', 'publicAlbergue'];
+const FIELDS = ['name', 'kind', 'subtype', 'website', 'phone', 'imageUrl', 'popular', 'beds', 'publicAlbergue', 'closedUntil'];
 const MOVED_M = 50; // a position change smaller than this is noise
 const TO_TRAIL_M = 100; // likewise for the distance to the trail
 // a walked detour, summarised: its geometry would flood the report
