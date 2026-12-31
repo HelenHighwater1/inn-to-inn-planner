@@ -25,3 +25,31 @@ a:focus-visible {
   outline: 2px solid #c47f1e;
   outline-offset: 2px;
 }
+
+/* main.tsx shows this when the startup download fails */
+.startup-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
+  color: #4a554f;
+}
+
+.startup-error p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.startup-error button {
+  padding: 8px 18px;
+  border: 1px solid #d8d0bd;
+  border-radius: 8px;
+  background: #ffffff;
+  font-weight: 600;
+  color: #1f2a24;
+  cursor: pointer;
+}

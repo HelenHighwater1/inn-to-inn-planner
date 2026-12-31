@@ -1,0 +1,25 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+describe('loadTrekData', () => {
+  afterEach(() => {
+    vi.doUnmock('../data/great-glen-way/pois.json');
+  });
+
+  it('retries a trek whose data import failed, and then succeeds', async () => {
+    // fresh modules have no trek data loaded, as on a page load
+    vi.resetModules();
+    vi.doMock('../data/great-glen-way/pois.json', () => {
+      throw new Error('offline');
+    });
+    const { isTrekLoaded, loadTrekData } = await import('./treks');
+
+    await expect(loadTrekData('great-glen-way')).rejects.toThrow();
+    expect(isTrekLoaded('great-glen-way')).toBe(false);
+
+    vi.doUnmock('../data/great-glen-way/pois.json');
+    const trek = await loadTrekData('great-glen-way');
+    expect(isTrekLoaded('great-glen-way')).toBe(true);
+    expect(trek.trail.length).toBeGreaterThan(1000);
+    expect(trek.pois.length).toBeGreaterThan(0);
+  });
+});

@@ -10,7 +10,8 @@ import {
   type Poi,
   type Stop,
 } from './lib/trail';
-import { DEFAULT_TREK, isTrekId, TREKS, type TrekId } from './lib/treks';
+import { b64encode, LS_TREK, startupRequest } from './lib/share';
+import { isTrekLoaded, loadTrekData, TREKS, type TrekId } from './lib/treks';
 
 /** A visit/note added to a specific day — a POI reference or free text. */
 export interface Extra {
@@ -33,7 +34,9 @@ interface PlannerState {
   showPois: { accommodation: boolean; food: boolean; town: boolean; distillery: boolean };
   hoverPois: string[] | null; // poi ids to highlight on the map (e.g. lunch hover)
   hoverTrail: number | null; // trail index hovered in a day's elevation chart
-  setTrek: (id: TrekId) => void;
+  pendingTrek: TrekId | null; // a trek the user picked whose data is still downloading
+  trekError: TrekId | null; // a trek the user picked whose data failed to download
+  setTrek: (id: TrekId) => Promise<void>;
   selectDay: (key: string) => void;
   focusSegment: (key: string) => void;
   openStop: (id: string) => void;
@@ -109,7 +112,6 @@ interface Persisted {
   u: 0 | 1;
 }
 const lsKey = (trek: TrekId) => `${trek}-itinerary-v1`; // speyside keeps the original key
-const LS_TREK = 'inn-to-inn-trek'; // last-viewed trek
 
 const trailOrder = (reversed: boolean) => (a: Stop, b: Stop) =>
   reversed ? b.trailIdx - a.trailIdx : a.trailIdx - b.trailIdx;
@@ -139,13 +141,6 @@ function serialize(s: PlannerState): Persisted {
     d: s.reversed ? 1 : 0,
     u: s.imperial ? 1 : 0,
   };
-}
-
-function b64encode(o: object): string {
-  return btoa(JSON.stringify(o)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
-}
-function b64decode(s: string): object {
-  return JSON.parse(atob(s.replaceAll('-', '+').replaceAll('_', '/')));
 }
 
 type RouteState = Pick<
@@ -206,26 +201,10 @@ function loadTrekState(trek: TrekId): RouteState {
   return stateFromBlob(readLsBlob(trek));
 }
 
+// the startup trek's data must already be loaded (main.tsx awaits it)
 function loadInitial(): RouteState & { trek: TrekId } {
-  let blob: Persisted | null = null;
-  try {
-    const h = location.hash;
-    if (h.startsWith('#i=')) blob = b64decode(h.slice(3)) as Persisted;
-  } catch {
-    blob = null;
-  }
-  let trek: TrekId;
-  if (blob) trek = isTrekId(blob.t) ? blob.t : DEFAULT_TREK;
-  else {
-    let last: string | null = null;
-    try {
-      last = localStorage.getItem(LS_TREK);
-    } catch {
-      /* blocked storage — fall through to the default trek */
-    }
-    trek = isTrekId(last) ? last : DEFAULT_TREK;
-    blob = readLsBlob(trek);
-  }
+  const { trek, hash } = startupRequest();
+  const blob = (hash as Persisted | null) ?? readLsBlob(trek);
   setActiveTrek(trek);
   return { trek, ...stateFromBlob(blob) };
 }
@@ -240,25 +219,45 @@ export const usePlanner = create<PlannerState>((set, get) => ({
   showPois: { accommodation: true, food: true, town: false, distillery: false },
   hoverPois: null,
   hoverTrail: null,
+  pendingTrek: null,
+  trekError: null,
 
-  // switch treks: flush the outgoing plan to its own key, then load the new trek's
+  // switch treks: fetch the new trek's data (instant once cached), flush the
+  // outgoing plan to its own key, then load the new trek's plan
   setTrek: id => {
-    const s = get();
-    if (id === s.trek || !(id in TREKS)) return;
-    try {
-      localStorage.setItem(lsKey(s.trek), JSON.stringify(serialize(s)));
-    } catch {
-      /* private mode etc. */
+    if (!(id in TREKS)) return Promise.resolve();
+    // the latest pick wins, even a pick of the trek already open: it cancels a
+    // pick still downloading
+    const pending = id === get().trek || isTrekLoaded(id) ? null : id;
+    set({ pendingTrek: pending, trekError: null });
+    if (id === get().trek) return Promise.resolve();
+    const switchTo = () => {
+      if (get().pendingTrek !== pending) return; // a later pick won while this one loaded
+      const s = get();
+      try {
+        localStorage.setItem(lsKey(s.trek), JSON.stringify(serialize(s)));
+      } catch {
+        /* private mode etc. */
+      }
+      set({
+        trek: id,
+        ...loadTrekState(id),
+        imperial: s.imperial,
+        pendingTrek: null,
+        selected: null,
+        focusSeg: null,
+        focusStop: null,
+      });
+      persist(get()); // flush now — a fast reload must not see the old trek in the hash
+    };
+    if (!pending) {
+      switchTo();
+      return Promise.resolve();
     }
-    set({
-      trek: id,
-      ...loadTrekState(id),
-      imperial: s.imperial,
-      selected: null,
-      focusSeg: null,
-      focusStop: null,
+    return loadTrekData(id).then(switchTo, () => {
+      if (get().pendingTrek !== id) return; // the user has moved on; nothing to report
+      set({ pendingTrek: null, trekError: id }); // the current plan stays open; App offers a retry
     });
-    persist(get()); // flush now — a fast reload must not see the old trek in the hash
   },
 
   // selecting a day card: highlight on the map and fly to the segment

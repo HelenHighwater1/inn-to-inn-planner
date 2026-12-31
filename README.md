@@ -26,7 +26,7 @@ npm run lint     # oxlint
 
 ## Data pipeline
 
-Trail and POI data are pre-generated into `src/data/<trek>/` so the app is fully static. Each trail is configured in one file, `treks/<trek>.json`: its display names and direction labels, default stops, OSM route relations (and child relations to exclude), countries, POI name language, default units, lodging tags, and POI layers. The app and the fetch scripts both read it; adding a trail means adding a config file and running the scripts. Raw API responses are cached in `data/raw/` — re-run with `--refetch` to update them.
+Trail and POI data are pre-generated into `src/data/<trek>/` so the app is fully static; each trail's data is a separate file the app fetches only when that trail is opened. Each trail is configured in one file, `treks/<trek>.json`: its display names and direction labels, default stops, OSM route relations (and child relations to exclude), countries, POI name language, default units, lodging tags, and POI layers. The app and the fetch scripts both read it; adding a trail means adding a config file and running the scripts. Raw API responses are cached in `data/raw/` — re-run with `--refetch` to update them.
 
 ```sh
 node scripts/fetch-trail.mjs <trek>   # OSM relation -> src/data/<trek>/trail.json

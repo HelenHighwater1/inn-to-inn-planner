@@ -10,6 +10,9 @@ const b64encode = (o: object) =>
 /** Fresh store module evaluated against the current location.hash/localStorage. */
 const reloadStore = async () => {
   vi.resetModules();
+  // fresh modules start with no trek data, as on a page load: load it first, as main.tsx does
+  const { TREK_LIST, loadTrekData } = await import('./lib/treks');
+  await Promise.all(TREK_LIST.map(t => loadTrekData(t.id)));
   return (await import('./store')).usePlanner;
 };
 
@@ -400,6 +403,101 @@ describe('setTrek', () => {
     const fresh = await reloadStore();
     expect(fresh.getState().trek).toBe('great-glen-way');
     expect(fresh.getState().stops.map(s => s.name)).toEqual(['FW', 'INV']);
+  });
+
+  describe('first-time downloads', () => {
+    /**
+     * Fresh store with only Speyside loaded (as on a page load) whose trek
+     * downloads wait until the test resolves or rejects them.
+     */
+    const gatedStore = async () => {
+      vi.resetModules();
+      const downloads: { id: string; resolve: () => void; reject: () => void }[] = [];
+      vi.doMock('./lib/treks', async () => {
+        const real = await vi.importActual<typeof import('./lib/treks')>('./lib/treks');
+        return {
+          ...real,
+          loadTrekData: (id: string) =>
+            new Promise<void>((resolve, reject) =>
+              downloads.push({ id, resolve, reject: () => reject(new Error('offline')) }),
+            ).then(() => real.loadTrekData(id)),
+        };
+      });
+      const real = await vi.importActual<typeof import('./lib/treks')>('./lib/treks');
+      await real.loadTrekData('speyside');
+      const store = (await import('./store')).usePlanner;
+      return { G: () => store.getState(), downloads };
+    };
+
+    afterEach(() => {
+      vi.doUnmock('./lib/treks');
+    });
+
+    it('stays on the open trek until the new one downloads, then switches', async () => {
+      const { G, downloads } = await gatedStore();
+      const done = G().setTrek('great-glen-way');
+      expect(downloads.map(d => d.id)).toEqual(['great-glen-way']);
+      expect(G().trek).toBe('speyside');
+      expect(G().pendingTrek).toBe('great-glen-way');
+      downloads[0].resolve();
+      await done;
+      expect(G().trek).toBe('great-glen-way');
+      expect(G().pendingTrek).toBeNull();
+      expect(G().stops.map(s => s.name)).toEqual(GGW_DEFAULTS);
+      expect(G().trekError).toBeNull();
+    });
+
+    it('lets the last pick win: going back to the open trek cancels a pending download', async () => {
+      const { G, downloads } = await gatedStore();
+      const first = G().setTrek('great-glen-way');
+      await G().setTrek('speyside');
+      expect(G().pendingTrek).toBeNull();
+      downloads[0].resolve();
+      await first;
+      expect(G().trek).toBe('speyside');
+    });
+
+    it('reports nothing when a cancelled pick fails later', async () => {
+      const { G, downloads } = await gatedStore();
+      const cancelled = G().setTrek('great-glen-way');
+      await G().setTrek('speyside');
+      downloads[0].reject();
+      await cancelled;
+      expect(G().trek).toBe('speyside');
+      expect(G().trekError).toBeNull();
+    });
+
+    it('reports a failed download, keeps the plan open, and switches on retry', async () => {
+      const { G, downloads } = await gatedStore();
+      G().setRestDays(G().stops[1].id, 2);
+      const failed = G().setTrek('great-glen-way');
+      downloads[0].reject();
+      await failed;
+      expect(G().trek).toBe('speyside');
+      expect(G().trekError).toBe('great-glen-way');
+      expect(G().pendingTrek).toBeNull();
+      expect(G().restAt[G().stops[1].id]).toBe(2);
+
+      const retry = G().setTrek('great-glen-way');
+      expect(G().trekError).toBeNull();
+      expect(downloads).toHaveLength(2);
+      downloads[1].resolve();
+      await retry;
+      expect(G().trek).toBe('great-glen-way');
+      expect(G().stops.map(s => s.name)).toEqual(GGW_DEFAULTS);
+    });
+  });
+
+  it('opens the trek decided at startup even if another tab changes it mid-download', async () => {
+    localStorage.setItem('inn-to-inn-trek', 'speyside');
+    vi.resetModules();
+    const { startupRequest } = await import('./lib/share');
+    const { loadTrekData } = await import('./lib/treks');
+    await loadTrekData(startupRequest().trek); // as main.tsx does
+    localStorage.setItem('inn-to-inn-trek', 'great-glen-way'); // the other tab
+    const fresh = (await import('./store')).usePlanner;
+    expect(fresh.getState().trek).toBe('speyside');
+    expect(fresh.getState().stops).toHaveLength(7);
   });
 
   it('ignores an unknown trek id', () => {

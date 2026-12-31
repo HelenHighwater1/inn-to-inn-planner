@@ -24,21 +24,52 @@ export interface TrekConfig {
 
 export type TrekId = string;
 
+/** A trek's config plus its generated data, available once loadTrekData() resolves. */
 export interface Trek extends TrekConfig {
   trail: TrailPoint[];
   pois: Poi[];
 }
 
+// configs are small and bundled; each trek's trail and POI data is its own
+// chunk, fetched the first time the trek is opened
 const configs = import.meta.glob<TrekConfig>('../../treks/*.json', { eager: true, import: 'default' });
-const trails = import.meta.glob<TrailPoint[]>('../data/*/trail.json', { eager: true, import: 'default' });
-const pois = import.meta.glob<Poi[]>('../data/*/pois.json', { eager: true, import: 'default' });
+const trailLoaders = import.meta.glob<TrailPoint[]>('../data/*/trail.json', { import: 'default' });
+const poiLoaders = import.meta.glob<Poi[]>('../data/*/pois.json', { import: 'default' });
 
-export const TREKS: Record<TrekId, Trek> = Object.fromEntries(
-  Object.values(configs).map(cfg => [
-    cfg.id,
-    { ...cfg, trail: trails[`../data/${cfg.id}/trail.json`], pois: pois[`../data/${cfg.id}/pois.json`] },
-  ]),
+export const TREKS: Record<TrekId, TrekConfig> = Object.fromEntries(
+  Object.values(configs).map(cfg => [cfg.id, cfg]),
 );
+
+const loaded = new Map<TrekId, Promise<Trek>>();
+const ready = new Map<TrekId, Trek>();
+
+/** Fetch a trek's trail and POIs (once); resolves to the full trek. */
+export function loadTrekData(id: TrekId): Promise<Trek> {
+  let p = loaded.get(id);
+  if (!p) {
+    p = Promise.all([
+      trailLoaders[`../data/${id}/trail.json`](),
+      poiLoaders[`../data/${id}/pois.json`](),
+    ]).then(([trail, pois]) => {
+      const trek = { ...TREKS[id], trail, pois };
+      ready.set(id, trek);
+      return trek;
+    });
+    // a failed fetch (e.g. offline) must not stick: the next open retries
+    p.catch(() => loaded.delete(id));
+    loaded.set(id, p);
+  }
+  return p;
+}
+
+/** A trek whose data has already loaded. */
+export function trekData(id: TrekId): Trek {
+  const trek = ready.get(id);
+  if (!trek) throw new Error(`trek "${id}" data is not loaded yet; await loadTrekData() first`);
+  return trek;
+}
+
+export const isTrekLoaded = (id: TrekId) => ready.has(id);
 
 export const DEFAULT_TREK: TrekId = 'speyside';
 // the default trek first, then the rest by name

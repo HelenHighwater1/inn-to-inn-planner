@@ -102,9 +102,63 @@ header {
   background: var(--moss-tint);
 }
 
+.trek-spinner {
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--line-btn);
+  border-top-color: var(--forest);
+  border-radius: 50%;
+  animation: trek-spin 0.8s linear infinite;
+}
+
+@keyframes trek-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .trek-btn[aria-expanded='true'] {
   background: var(--card);
   border-color: var(--line-btn);
+}
+
+/* a picked trek whose data failed to download */
+.trek-error {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: -1px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: min(560px, calc(100vw - 160px)); /* the picker sits ~130px from the left */
+  padding: 6px 6px 6px 12px;
+  font-weight: 500;
+  color: var(--amber-text);
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-float);
+}
+
+.trek-error button {
+  flex-shrink: 0; /* the message wraps; the buttons stay whole and on screen */
+  padding: 3px 9px;
+  border: 1px solid var(--amber-border);
+  border-radius: 7px;
+  background: var(--card);
+  font: inherit;
+  font-weight: 600;
+  color: var(--amber-text);
+  cursor: pointer;
+}
+
+.trek-error button[aria-label='Dismiss'] {
+  border-color: transparent;
+  background: transparent;
+  font-size: 15px;
+  line-height: 1;
 }
 
 .trek-menu {
@@ -1175,6 +1229,16 @@ aside {
 
   .brand-sub-rest {
     display: none;
+  }
+
+  /* span the screen under the header so the buttons stay visible */
+  .trek-error {
+    position: fixed;
+    top: 66px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
   }
 
   .header-controls {

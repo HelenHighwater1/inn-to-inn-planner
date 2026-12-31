@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { findCandidateByName, kmAt, setActiveTrek, type Poi, type TrailPoint } from '../lib/trail';
-import { TREK_LIST } from '../lib/treks';
+import { findCandidateByName, kmAt, setActiveTrek } from '../lib/trail';
+import { TREK_LIST, trekData } from '../lib/treks';
 
 // Sanity checks on the pre-generated data shipped with the app — catches a bad
 // re-run of scripts/fetch-*.mjs before it reaches the UI. Checks are relative to
@@ -18,8 +18,8 @@ const groundKm = (a: { lat: number; lon: number }, b: { lat: number; lon: number
   Math.hypot(a.lat - b.lat, (a.lon - b.lon) * Math.cos((a.lat * Math.PI) / 180)) * 111.32;
 
 for (const trek of TREK_LIST) {
-  const trailData = trek.trail as TrailPoint[];
-  const poiData = trek.pois as Poi[];
+  const trailData = trekData(trek.id).trail;
+  const poiData = trekData(trek.id).pois;
   const lats = trailData.map(p => p.lat);
   const lons = trailData.map(p => p.lon);
   // a degree of longitude shrinks toward the poles, so widen its pad to match
