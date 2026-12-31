@@ -182,18 +182,22 @@ function stateFromBlob(trek: TrekId, blob: Persisted | null, route?: string): Ro
   const plan = { route: activePlan().route, variants: activePlan().variants };
   const reversible = isReversible(TREKS[trek]);
   // a plan saved before the trail data was regenerated can point past the trail's
-  // end: clamp its stops onto the current trail, dropping any that then coincide
+  // end: clamp its stops onto the current trail, merging any that then coincide,
+  // and move their saved day choices to the new stop ids
   const last = TRAIL.length - 1;
-  const seen = new Set<string>();
-  const stops: Stop[] = (Array.isArray(blob?.s) ? blob.s : [])
-    .filter(([trailIdx]) => Number.isFinite(trailIdx))
-    .map(([idx, name, kind, lodgingId]) => {
-      const trailIdx = Math.min(Math.max(idx, 0), last);
-      return { id: stopId(trailIdx), trailIdx, name, kind: kind as Stop['kind'], lodgingId: lodgingId || undefined };
-    })
-    .filter(st => !seen.has(st.id) && !!seen.add(st.id))
-    .sort(trailOrder(reversible && blob?.d === 1));
+  const idMap = new Map<string, string>();
+  const stops: Stop[] = [];
+  for (const [idx, name, kind, lodgingId] of Array.isArray(blob?.s) ? blob.s : []) {
+    if (!Number.isFinite(idx)) continue;
+    const trailIdx = Math.min(Math.max(idx, 0), last);
+    const id = stopId(trailIdx);
+    idMap.set(stopId(idx), id);
+    if (!stops.some(st => st.id === id))
+      stops.push({ id, trailIdx, name, kind: kind as Stop['kind'], lodgingId: lodgingId || undefined });
+  }
+  stops.sort(trailOrder(reversible && blob?.d === 1));
   if (blob && stops.length >= 2) {
+    const { mapKey, remap } = dayKeyRemapper(idMap);
     const restAt: Record<string, number> = Array.isArray(blob.r)
       ? Object.fromEntries(blob.r.map(id => [id, 1]))
       : Object.fromEntries(
@@ -202,10 +206,10 @@ function stateFromBlob(trek: TrekId, blob: Persisted | null, route?: string): Ro
     return {
       ...plan,
       stops,
-      restAt,
-      skipped: new Set(blob.k ?? []),
-      extras: blob.e ?? {},
-      lunch: blob.l ?? {},
+      restAt: remap(restAt),
+      skipped: new Set((blob.k ?? []).map(mapKey).filter((k): k is string => !!k)),
+      extras: remap(blob.e ?? {}),
+      lunch: remap(blob.l ?? {}),
       reversed: reversible && blob.d === 1,
       imperial: blob.u === 1,
     };
@@ -262,6 +266,30 @@ function runRange(path: string[], i0: number, i1: number): [number, number] {
 }
 
 /** Planner state after moving the active plan to new variants, keeping stops where they were. */
+/**
+ * Moves day-keyed state onto renamed stops: stop ids, "a>b" segment keys, and
+ * "rest:a[:n]" keys. Keys whose stops are gone, or whose two ends merged, drop.
+ */
+function dayKeyRemapper(idMap: Map<string, string>) {
+  const mapKey = (k: string): string | null => {
+    if (k.startsWith('rest:')) {
+      const [id, ...rest] = k.slice(5).split(':');
+      const to = idMap.get(id);
+      return to ? ['rest:' + to, ...rest].join(':') : null;
+    }
+    const ids = k.split('>').map(id => idMap.get(id));
+    return ids.every(Boolean) && ids[0] !== ids[1] ? ids.join('>') : null;
+  };
+  const remap = <T,>(o: Record<string, T>) =>
+    Object.fromEntries(
+      Object.entries(o).flatMap(([k, v]) => {
+        const to = mapKey(k);
+        return to ? [[to, v]] : [];
+      }),
+    );
+  return { mapKey, remap };
+}
+
 function withVariants(s: PlannerState, variants: string[]): Partial<PlannerState> {
   const net = activeTrek().network;
   const oldPath = activePlan().path.segments;
@@ -309,23 +337,7 @@ function withVariants(s: PlannerState, variants: string[]): Partial<PlannerState
     idMap.set(st.id, next.id);
   }
   stops.sort(trailOrder(s.reversed));
-  // day-keyed state follows its stops: "a>b" segment keys and "rest:a[:n]" keys
-  const mapKey = (k: string): string | null => {
-    if (k.startsWith('rest:')) {
-      const [id, ...rest] = k.slice(5).split(':');
-      const to = idMap.get(id);
-      return to ? ['rest:' + to, ...rest].join(':') : null;
-    }
-    const ids = k.split('>').map(id => idMap.get(id));
-    return ids.every(Boolean) && ids[0] !== ids[1] ? ids.join('>') : null;
-  };
-  const remap = <T,>(o: Record<string, T>) =>
-    Object.fromEntries(
-      Object.entries(o).flatMap(([k, v]) => {
-        const to = mapKey(k);
-        return to ? [[to, v]] : [];
-      }),
-    );
+  const { mapKey, remap } = dayKeyRemapper(idMap);
   return {
     variants: activePlan().variants,
     stops,

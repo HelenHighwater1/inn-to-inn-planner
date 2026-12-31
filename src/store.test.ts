@@ -349,9 +349,11 @@ describe('persistence', () => {
         [end + 3, 'Old end', 'town'],
         [end + 9, 'Past it', 'town'], // lands on the same point once clamped: dropped
       ],
-      r: {},
-      k: [],
-      e: {},
+      r: { s20: 1 },
+      // the day into the clamped stop was a taxi leg with a note and a lunch pick
+      k: [`s20>s${end + 3}`],
+      e: { [`s20>s${end + 3}`]: [{ text: 'Ferry' }] },
+      l: { [`s20>s${end + 3}`]: 'n1' },
       d: 0,
       u: 0,
     };
@@ -363,6 +365,12 @@ describe('persistence', () => {
       ['X', 20],
       ['Old end', end],
     ]);
+    // its saved choices follow the stop to its new id
+    const day = `s20>s${end}`;
+    expect(fresh.getState().skipped).toEqual(new Set([day]));
+    expect(fresh.getState().extras).toEqual({ [day]: [{ text: 'Ferry' }] });
+    expect(fresh.getState().lunch).toEqual({ [day]: 'n1' });
+    expect(fresh.getState().restAt).toEqual({ s20: 1 });
     // the day's climb reads every trail point it spans: this threw on the stale index
     expect(deriveSegments(stops, new Set())[0].gainM).toBeGreaterThan(0);
   });
