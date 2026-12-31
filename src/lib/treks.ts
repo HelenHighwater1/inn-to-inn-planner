@@ -6,7 +6,7 @@ export interface TrekConfig {
   id: string;
   name: string;
   country: string[]; // ISO 3166-1 alpha-2 codes the trail passes through
-  language: string; // preferred POI name language, e.g. "en" picks name:en over name
+  language: string; // preferred POI name language: "gl" picks name:gl, falling back to the plain name tag
   units: 'imperial' | 'metric'; // default units for a new plan
   from: string; // start of the forward direction
   to: string; // end of the forward direction
@@ -35,7 +35,9 @@ export interface TrekConfig {
     excludeRelations?: number[];
     role?: string;
   }[];
-  lodging: string[]; // tourism=* values that count as lodging
+  lodging: string[]; // tourism=* values that count as lodging; ones named "Albergue …" get subtype albergue
+  placeTypes?: string[]; // place=* values shown as towns (default: city, town, village, hamlet)
+  poiMaxDistM?: Partial<Record<Poi['kind'], number>>; // how far off-trail a kind may be (default 2500 m, distilleries 5000 m)
   poiKinds: Poi['kind'][]; // which POI layers the trail has
 }
 

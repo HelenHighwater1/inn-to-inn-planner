@@ -22,6 +22,10 @@ const SEG_ORDER = [...new Set([...NETWORK.routes, ...NETWORK.variants].flatMap(r
 const ALL_POINTS = Object.values(SEGMENTS).flat();
 const OUT = join(ROOT, TREK.poisOut);
 const MAX_DIST_M = 2500;
+// distilleries get a wider net: they're detour destinations, not just on-trail stops
+const DEFAULT_MAX_DIST_M = { distillery: 5000 };
+// how far off-trail each kind of POI may be; a trail can tighten one, e.g. food on the busy Camino
+const maxDistM = kind => TREK.poiMaxDistM?.[kind] ?? DEFAULT_MAX_DIST_M[kind] ?? MAX_DIST_M;
 const UA = 'InnToInnPlanner/0.1 (personal hiking planner)';
 const OVERPASS_MIRRORS = [
   'https://overpass-api.de/api/interpreter',
@@ -41,7 +45,8 @@ const bbox = `${Math.min(...lats) - pad},${Math.min(...lons) - pad},${Math.max(.
 const LODGING = TREK.lodging;
 const KINDS = new Set(TREK.poiKinds);
 const FOOD = ['restaurant', 'cafe', 'pub', 'bar', 'fast_food', 'bistro'];
-const PLACES = ['city', 'town', 'village', 'hamlet'];
+// place=* values shown as towns; a trail with many hamlets can drop them
+const PLACES = TREK.placeTypes ?? ['city', 'town', 'village', 'hamlet'];
 const anyOf = values => `^(${values.join('|')})$`;
 const QUERY = `[out:json][timeout:120];(
   nwr["tourism"~"${anyOf(LODGING)}"](${bbox});
@@ -139,7 +144,11 @@ function classifyTags(t) {
   }
   // classify by the tag value that matched, not by which key is present: a visitor
   // centre with a café is tourism=information + amenity=cafe, i.e. food
-  if (LODGING.includes(t.tourism)) return { kind: 'accommodation', subtype: t.tourism };
+  if (LODGING.includes(t.tourism)) {
+    // pilgrim albergues are tagged hostel or guest_house; their name says what they are
+    const albergue = /\balbergue\b/i.test(nameOf(t) ?? '');
+    return { kind: 'accommodation', subtype: albergue ? 'albergue' : t.tourism };
+  }
   if (FOOD.includes(t.amenity)) return { kind: 'food', subtype: t.amenity };
   if (PLACES.includes(t.place)) return { kind: 'town', subtype: t.place };
   return null;
@@ -189,8 +198,7 @@ for (const e of raw.elements) {
   seen.add(key);
   const hit = nearestOnTrail(lat, lon);
   const { seg, fracIdx, distM } = hit;
-  // distilleries get a wider net — they're detour destinations, not just on-trail stops
-  const maxM = c.kind === 'distillery' ? 5000 : MAX_DIST_M;
+  const maxM = maxDistM(c.kind);
   if (distM > maxM && !overrides.keep[id]) continue;
   const alt = altPositions(hit, maxM);
   const t = e.tags ?? {};
@@ -242,7 +250,7 @@ for (const e of raw.elements) {
 for (const m of overrides.add) {
   const hit = nearestOnTrail(m.lat, m.lon);
   const { seg, fracIdx, distM } = hit;
-  const alt = altPositions(hit, MAX_DIST_M);
+  const alt = altPositions(hit, maxDistM(m.kind));
   pois.push({
     id: manualId(m),
     name: m.name,
@@ -406,7 +414,7 @@ await enrichImages(pois);
 applyEdits(pois, overrides.edit); // after enrichment, so an edit can clear a bad photo
 console.log('with photos:', pois.filter(p => p.imageUrl).length);
 const counts = pois.reduce((m, p) => ((m[p.kind] = (m[p.kind] || 0) + 1), m), {});
-console.log(`kept ${pois.length} POIs within ${MAX_DIST_M}m:`, counts);
+console.log(`kept ${pois.length} POIs:`, counts);
 console.log('unnamed:', pois.filter(p => !p.name).length);
 
 // ---- off-trail detour routes (public Valhalla pedestrian routing) ----
