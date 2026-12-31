@@ -89,6 +89,8 @@ export function buildNetwork(routes, variants = []) {
     if (!r.continueOn) continue;
     const q = byId.get(r.continueOn);
     if (!q) throw new Error(`route "${r.id}" continues on unknown route "${r.continueOn}"`);
+    if (q.continueOn)
+      throw new Error(`route "${r.id}" continues on "${q.id}", which itself continues on "${q.continueOn}"; chained joins are not supported`);
     const k = attach(q, r.pts.at(-1), `the end of route "${r.id}"`);
     if (metres(r.pts.at(-1), q.pts[k]) > 0.5) r.pts.push(q.pts[k]);
     q.cuts.add(k);
@@ -123,7 +125,11 @@ export function buildNetwork(routes, variants = []) {
       start: bounds[n],
       end,
     }));
-    for (const p of list) segments[p.id] = r.pts.slice(p.start, p.end + 1);
+    for (const p of list) {
+      if (p.id in segments || variants.some(v => v.id === p.id))
+        throw new Error(`segment id "${p.id}" (a piece of route "${r.id}") is already taken; rename the route or variant`);
+      segments[p.id] = r.pts.slice(p.start, p.end + 1);
+    }
     pieces.set(r.id, list);
   }
 

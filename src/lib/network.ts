@@ -80,13 +80,14 @@ export function resolvePath(net: Network, segments: string[]): ResolvedPath {
 
 /** POIs near the path, placed at their closest position on it; POIs near no walked segment are left out. */
 export function poisOnPath(pois: NetworkPoi[], path: ResolvedPath): Poi[] {
-  return pois.flatMap(({ seg, segIdx, distToTrailM, alt, ...p }) => {
+  return pois.flatMap(({ seg, segIdx, distToTrailM, alt, detour, ...p }) => {
     const on = [{ seg, segIdx, distToTrailM }, ...(alt ?? [])]
       .filter(x => x.seg in path.offsets)
       .sort((a, b) => a.distToTrailM - b.distToTrailM)[0];
-    return on
-      ? [{ ...p, distToTrailM: on.distToTrailM, trailIdx: +(path.offsets[on.seg] + on.segIdx).toFixed(1) }]
-      : [];
+    if (!on) return [];
+    const placed = { ...p, distToTrailM: on.distToTrailM, trailIdx: +(path.offsets[on.seg] + on.segIdx).toFixed(1) };
+    // the walked detour was routed from the POI's nearest segment; it doesn't apply from another one
+    return [detour && on.seg === seg ? { ...placed, detour } : placed];
   });
 }
 

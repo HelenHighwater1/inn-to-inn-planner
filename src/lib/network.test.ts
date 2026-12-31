@@ -91,6 +91,13 @@ describe('poisOnPath with positions on several segments', () => {
     const [onHigh] = poisOnPath([near], resolvePath(net, ['a', 'high', 'c']));
     expect([onHigh.trailIdx, onHigh.distToTrailM]).toEqual([3, 100]);
   });
+
+  it('keeps a walked detour only when the POI is placed on the segment it was routed from', () => {
+    const detour = { distM: 2600, coords: [[0.03, 0.01] as [number, number], [0.03, 0.02] as [number, number]] };
+    const inn = { ...poi('inn', 'high', 1), distToTrailM: 2100, detour, alt: [{ seg: 'b', segIdx: 1, distToTrailM: 2400 }] };
+    expect(poisOnPath([inn], resolvePath(net, ['a', 'high', 'c']))[0].detour).toEqual(detour);
+    expect(poisOnPath([inn], resolvePath(net, ['a', 'b', 'c']))[0]).not.toHaveProperty('detour');
+  });
 });
 
 describe('segmentAt', () => {

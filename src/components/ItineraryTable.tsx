@@ -398,6 +398,7 @@ export function ItineraryTable() {
               </div>
               {profileFor === seg.key && !isCab && (
                 <ElevationProfile
+                  key={chosenVariants.join()} // same indices can cover a different path after a variant switch
                   fromIdx={seg.from.trailIdx}
                   toIdx={seg.to.trailIdx}
                   imperial={imperial}

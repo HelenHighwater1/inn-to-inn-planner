@@ -49,6 +49,9 @@ const candidateStops = (pois: Poi[]) =>
 // empty until the store activates the first trek (after its data has loaded).
 let active: Trek | null = null;
 let plan: { route: string; variants: string[]; path: ResolvedPath } | null = null;
+/** Lodging within this along-trail distance of a stop counts as that night's lodging. */
+export const LODGING_SNAP_KM = 3;
+
 export let TRAIL: TrailPoint[] = [];
 export let POIS: Poi[] = [];
 export let TRAIL_KM = 0;

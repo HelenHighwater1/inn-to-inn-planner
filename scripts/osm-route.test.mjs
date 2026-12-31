@@ -80,6 +80,28 @@ describe('buildNetwork', () => {
     expect(net.segments['frances-2'][0]).toEqual(frances[5]);
   });
 
+  it('refuses a route that joins a route which itself joins another', () => {
+    const c = line(11);
+    const b = line(5, 0.005, -0.004, 0, 0.001); // ends on c[5]
+    const a = line(5, 0.002, -0.008, 0, 0.001); // ends on b[1]
+    expect(() =>
+      buildNetwork([
+        { id: 'c', name: 'C', pts: c },
+        { id: 'b', name: 'B', pts: b, continueOn: 'c' },
+        { id: 'a', name: 'A', pts: a, continueOn: 'b' },
+      ]),
+    ).toThrow(/chained joins/);
+  });
+
+  it('refuses a variant whose id matches a generated route piece', () => {
+    const main = line(11);
+    const detour = [main[3], { lat: 0.004, lon: 0.002 }, { lat: 0.006, lon: 0.002 }, main[7]];
+    // cutting "main" names its middle piece "main-2"
+    expect(() =>
+      buildNetwork([{ id: 'main', name: 'Main', pts: main }], [{ id: 'main-2', name: 'High', route: 'main', pts: detour }]),
+    ).toThrow(/segment id "main-2"/);
+  });
+
   it('refuses a variant that does not meet its route', () => {
     const far = line(3, 0.5, 0.5);
     expect(() =>

@@ -16,6 +16,7 @@ import {
   fmtDistM,
   fmtKm,
   kmAt,
+  LODGING_SNAP_KM,
   lunchPois,
   POIS,
   positionAt,
@@ -100,8 +101,6 @@ function dayNumBySeg(): Map<string, number> {
   return map;
 }
 
-/** Lodging within this along-trail distance of a stop is offered as that night's lodging, not a new stop. */
-const LODGING_SNAP_KM = 3;
 const TOWN_SNAP_KM = 1;
 
 function nearestStop(stops: Stop[], trailIdx: number, maxKm: number): Stop | null {
@@ -245,6 +244,7 @@ export function TrailMap() {
     };
     const addStop = () => st.addStop(poi.trailIdx, poi);
     if (poi.kind === 'accommodation') {
+      // lodging this close is offered as that night's lodging, not a new stop
       const stop = nearestStop(st.stops, poi.trailIdx, LODGING_SNAP_KM);
       if (stop) appendStay(el, poi, stop, () => popup.remove());
       else action('Add as overnight stop', false, addStop);

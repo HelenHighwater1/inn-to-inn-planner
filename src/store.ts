@@ -4,6 +4,7 @@ import {
   activeTrek,
   findCandidateByName,
   kmAt,
+  LODGING_SNAP_KM,
   lunchPois,
   POIS,
   setActiveTrek,
@@ -291,9 +292,16 @@ function withVariants(s: PlannerState, variants: string[]): Partial<PlannerState
       const j1 = after ? path.indexOf(after) - 1 : path.length - 1;
       const [a, b] = runRange(path, j0, j1);
       const km = kmAt(a) + frac * (kmAt(b) - kmAt(a));
-      next = frac <= 0 || frac >= 1 ? { ...st, ...withIdx(frac <= 0 ? a : b) } : makeStop(idxAtKm(km), s.imperial);
+      if (frac <= 0 || frac >= 1) next = { ...st, ...withIdx(frac <= 0 ? a : b) };
+      else {
+        // a fresh stop on the new stretch keeps the walker's hotel if it is still close by
+        const moved = makeStop(idxAtKm(km), s.imperial);
+        next = st.lodgingId ? { ...moved, lodgingId: st.lodgingId } : moved;
+      }
     }
-    if (next.lodgingId && !POIS.some(p => p.id === next.lodgingId)) next = { ...next, lodgingId: undefined };
+    const lodge = next.lodgingId ? POIS.find(p => p.id === next.lodgingId) : undefined;
+    if (next.lodgingId && (!lodge || Math.abs(kmAt(lodge.trailIdx) - kmAt(next.trailIdx)) > LODGING_SNAP_KM))
+      next = { ...next, lodgingId: undefined };
     if (!stops.some(x => x.id === next.id)) stops.push(next); // two stops that land together merge
     idMap.set(st.id, next.id);
   }
@@ -402,7 +410,13 @@ export const usePlanner = create<PlannerState>((set, get) => ({
 
   toggleVariant: id => {
     const s = get();
-    const next = s.variants.includes(id) ? s.variants.filter(v => v !== id) : [...s.variants, id];
+    const net = activeTrek().network;
+    const replaces = (v: string) => net.variants.find(x => x.id === v)?.replaces ?? [];
+    const mine = replaces(id);
+    // choosing a variant turns off any active one over the same stretch: only one can be walked
+    const next = s.variants.includes(id)
+      ? s.variants.filter(v => v !== id)
+      : [...s.variants.filter(v => !replaces(v).some(seg => mine.includes(seg))), id];
     set(withVariants(s, next));
   },
 

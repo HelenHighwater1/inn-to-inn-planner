@@ -563,13 +563,20 @@ describe('route variants', () => {
       direction: { forward: 'North', reverse: 'South' },
       defaultStops: ['Start', 'Junction', 'Middle', 'End'],
       routes: [{ id: 'main', name: 'Fixture Way', relation: 1, start: { lat: 0, lon: 0 } }],
-      variants: [{ id: 'high', name: 'High Route', relation: 2 }],
+      variants: [
+        { id: 'high', name: 'High Route', relation: 2 },
+        { id: 'low', name: 'Low Route', relation: 3 },
+      ],
       lodging: ['hotel'],
       poiKinds: ['town', 'accommodation', 'food'],
       network: {
-        segments: { a: pts(10, 0), b: pts(10, 10 * km), c: pts(10, 20 * km), high },
+        segments: { a: pts(10, 0), b: pts(10, 10 * km), c: pts(10, 20 * km), high, low: pts(10, 10 * km, -0.01) },
         routes: [{ id: 'main', name: 'Fixture Way', path: ['a', 'b', 'c'] }],
-        variants: [{ id: 'high', name: 'High Route', route: 'main', replaces: ['b'], path: ['high'] }],
+        variants: [
+          { id: 'high', name: 'High Route', route: 'main', replaces: ['b'], path: ['high'] },
+          // a second way round the same stretch
+          { id: 'low', name: 'Low Route', route: 'main', replaces: ['b'], path: ['low'] },
+        ],
       },
       pois: [
         town('start', 'Start', 'a', 0, 0),
@@ -577,6 +584,19 @@ describe('route variants', () => {
         town('middle', 'Middle', 'b', 5, 15 * km),
         town('hill', 'Hill Village', 'high', 6, 15.5 * km, 0.05),
         town('end', 'End', 'c', 10, 30 * km),
+        // an inn between the main line and the high route, near both Middle and Hill Village
+        {
+          id: 'inn',
+          name: 'Ridge Inn',
+          kind: 'accommodation' as const,
+          subtype: 'hotel',
+          lat: 15 * km,
+          lon: 0.02,
+          seg: 'b',
+          segIdx: 5,
+          distToTrailM: 1200,
+          alt: [{ seg: 'high', segIdx: 6, distToTrailM: 1500 }],
+        },
       ],
   };
 
@@ -615,6 +635,27 @@ describe('route variants', () => {
     expect(S().variants).toEqual([]);
     expect(S().stops.map(s => s.name)).toEqual(['Start', 'Junction', 'Middle', 'End']);
     expect(S().stops.at(-1)!.trailIdx).toBe(30);
+  });
+
+  it('keeps the hotel of a moved stop when it is still close to the new stop', () => {
+    S().setTrek('fixture');
+    S().reset();
+    S().setLodging(S().stops[2].id, 'inn'); // Middle
+    S().toggleVariant('high');
+    expect(S().stops[2]).toMatchObject({ name: 'Hill Village', lodgingId: 'inn' });
+    // the low route passes nowhere near the inn, so the choice goes
+    S().toggleVariant('low');
+    expect(S().stops[2].lodgingId).toBeUndefined();
+  });
+
+  it('swaps out an active variant when another over the same stretch is chosen', () => {
+    S().setTrek('fixture');
+    S().reset();
+    S().toggleVariant('high');
+    S().toggleVariant('low');
+    expect(S().variants).toEqual(['low']);
+    S().toggleVariant('high');
+    expect(S().variants).toEqual(['high']);
   });
 
   it('round-trips the chosen variants through the share link', async () => {
