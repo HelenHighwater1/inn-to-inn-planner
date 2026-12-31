@@ -213,6 +213,64 @@ for (const e of raw.elements) {
   }
   pois.push(poi);
 }
+// Galicia's official albergue register (fetch-xunta-albergues.mjs): it marks the
+// OSM lodging it matches as an albergue with its beds, and adds the albergues OSM lacks
+if (TREK.xuntaAlbergues) {
+  const { albergues } = JSON.parse(readFileSync(join(ROOT, 'data', 'raw', 'xunta-albergues.json'), 'utf8'));
+  const metres = (a, b) => Math.hypot(...toXY(a.lat, a.lon, a.lat).map((v, i) => v - toXY(b.lat, b.lon, a.lat)[i]));
+  const GENERIC = new Set(['albergue', 'peregrinos', 'turistico', 'hostel', 'san', 'santa', 'santo', 'de', 'do', 'da', 'del', 'la', 'el', 'o', 'a', 'y', 'e']);
+  const words = s => (s ?? '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(w => w && !GENERIC.has(w));
+  // how alike two names are: distinctive words in common, also when one spells "Km 0" as "Km0"
+  const likeness = (x, y) => {
+    const xw = words(x), yw = words(y);
+    const shared = xw.filter(w => yw.includes(w)).length;
+    return shared || (xw.length && yw.length && (xw.join('').includes(yw.join('')) || yw.join('').includes(xw.join(''))) ? 1 : 0);
+  };
+  // OSM lodging a register entry can describe: not a hotel (Monte do Gozo has both), and each OSM place once
+  const lodging = pois.filter(p => p.kind === 'accommodation' && !/\bhotel\b/i.test(p.name ?? ''));
+  const taken = new Set();
+  // the same place: the nearby candidate whose name is most alike, or a nameless one right next to it
+  const sameAs = a => {
+    const near = lodging.filter(p => !taken.has(p.id) && metres(p, a) <= 150);
+    const byName = near.map(p => [p, likeness(p.name, a.name)]).filter(([, n]) => n > 0);
+    if (byName.length) return byName.sort(([p, n], [q, m]) => m - n || metres(p, a) - metres(q, a))[0][0];
+    return near.find(p => metres(p, a) <= 40 && !words(p.name).length);
+  };
+  let matched = 0, added = 0;
+  for (const a of albergues) {
+    const id = `xunta-${a.id}`;
+    fetched.add(id);
+    if (overrides.exclude[id]) continue;
+    const hit = nearestOnTrail(a.lat, a.lon);
+    if (hit.distM > maxDistM('accommodation') && !overrides.keep[id]) continue;
+    const official = { subtype: 'albergue', ...(a.beds ? { beds: a.beds } : {}), ...(a.public ? { publicAlbergue: true } : {}) };
+    const osm = sameAs(a);
+    if (osm) {
+      Object.assign(osm, official);
+      osm.phone ??= a.phone;
+      taken.add(osm.id);
+      matched++;
+      continue;
+    }
+    const alt = altPositions(hit, maxDistM('accommodation'));
+    pois.push({
+      id,
+      name: a.name,
+      kind: 'accommodation',
+      ...official,
+      lat: a.lat,
+      lon: a.lon,
+      seg: hit.seg,
+      segIdx: +hit.fracIdx.toFixed(1),
+      distToTrailM: Math.round(hit.distM),
+      ...(alt.length ? { alt } : {}),
+      ...(a.phone ? { phone: a.phone } : {}),
+    });
+    added++;
+  }
+  console.log(`xunta albergues: ${matched} matched OSM lodging, ${added} added`);
+}
+
 // added by hand: POIs missing from OSM or beyond the distance catchment
 for (const m of overrides.add) {
   const hit = nearestOnTrail(m.lat, m.lon);

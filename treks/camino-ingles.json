@@ -28,6 +28,8 @@
     }
   ],
   "lodging": ["hotel", "guest_house", "hostel", "bed_and_breakfast", "camp_site"],
+  "xuntaAlbergues": true,
+  "primaryLodging": { "label": "Albergues", "subtypes": ["albergue", "hostel"] },
   "placeTypes": ["city", "town", "village"],
   "poiMaxDistM": { "food": 500 },
   "poiKinds": ["accommodation", "food", "town"]

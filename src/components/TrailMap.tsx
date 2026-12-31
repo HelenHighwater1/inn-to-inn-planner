@@ -28,7 +28,7 @@ import {
 } from '../lib/trail';
 import { deriveDays, deriveSegments } from '../lib/itinerary';
 import { variantDeltaKm } from '../lib/network';
-import { usePlanner } from '../store';
+import { usePlanner, type PoiLayer } from '../store';
 import { AMBER, COPPER, COPPER_TEXT, dayColor, HEATHER, PAPER, PIN_FILL, SKIPPED } from '../lib/colors';
 import { MAP_STYLE } from '../lib/mapStyle';
 
@@ -133,12 +133,31 @@ function lunchLeg(poiId: string) {
 }
 
 // map layer toggles, shown only for the POI kinds the trek's config lists
-const POI_CHIPS: { kind: Poi['kind']; label: string; swatch: string }[] = [
-  { kind: 'town', label: 'Towns', swatch: 'swatch-town' },
-  { kind: 'accommodation', label: 'Lodging', swatch: 'swatch-lodging' },
-  { kind: 'food', label: 'Food', swatch: 'swatch-food' },
-  { kind: 'distillery', label: 'Distilleries', swatch: 'swatch-distillery' },
+const POI_CHIPS: { layer: PoiLayer; label: string; swatch: string }[] = [
+  { layer: 'town', label: 'Towns', swatch: 'swatch-town' },
+  { layer: 'accommodation', label: 'Lodging', swatch: 'swatch-lodging' },
+  { layer: 'food', label: 'Food', swatch: 'swatch-food' },
+  { layer: 'distillery', label: 'Distilleries', swatch: 'swatch-distillery' },
 ];
+
+/** The trek's chips; a trek with primaryLodging gets that label for lodging plus an "Other lodging" chip. */
+function poiChips() {
+  const trek = activeTrek();
+  return POI_CHIPS.filter(c => trek.poiKinds.includes(c.layer as Poi['kind'])).flatMap(c =>
+    c.layer === 'accommodation' && trek.primaryLodging
+      ? [
+          { ...c, label: trek.primaryLodging.label },
+          { layer: 'otherLodging' as const, label: 'Other lodging', swatch: 'swatch-lodging-other' },
+        ]
+      : [c],
+  );
+}
+
+/** Which chip shows a POI: lodging outside the trek's primary subtypes is "other lodging". */
+function poiLayer(p: Poi): PoiLayer {
+  const primary = activeTrek().primaryLodging;
+  return p.kind === 'accommodation' && primary && !primary.subtypes.includes(p.subtype) ? 'otherLodging' : p.kind;
+}
 
 export function TrailMap() {
   const ref = useRef<HTMLDivElement>(null);
@@ -191,7 +210,10 @@ export function TrailMap() {
   function showPoiPopup(map: MLMap, poi: Poi) {
     const el = document.createElement('div');
     el.className = 'poi-popup';
-    const label = poi.subtype.replaceAll('_', ' ');
+    const label = [
+      `${poi.publicAlbergue ? 'public ' : ''}${poi.subtype.replaceAll('_', ' ')}`,
+      ...(poi.beds ? [`${poi.beds} beds`] : []),
+    ].join(' · ');
     if (poi.imageUrl) {
       const img = document.createElement('img');
       img.src = poi.imageUrl;
@@ -340,7 +362,13 @@ export function TrailMap() {
       // open on the active trek's trail, wherever in the world it is
       bounds: trailBounds(),
       fitBoundsOptions: { padding: 60 },
-      attributionControl: { compact: false },
+      attributionControl: {
+        compact: false,
+        // CC BY-SA 4.0 asks for credit where the albergue register's data is shown
+        ...(activeTrek().xuntaAlbergues
+          ? { customAttribution: '<a href="https://abertos.xunta.gal/" target="_blank" rel="noopener">Albergues: Xunta de Galicia</a>' }
+          : {}),
+      },
     });
     mapRef.current = map;
 
@@ -462,11 +490,12 @@ export function TrailMap() {
         type: 'circle',
         source: 'pois',
         filter: ['==', ['get', 'kind'], 'accommodation'],
+        // "other lodging" is a heather ring, so the two lodging chips read apart on the map
         paint: {
           'circle-radius': 4.5,
-          'circle-color': '#6E4A7E',
-          'circle-stroke-color': PIN_FILL,
-          'circle-stroke-width': 1.6,
+          'circle-color': ['case', ['get', 'other'], PIN_FILL, '#6E4A7E'],
+          'circle-stroke-color': ['case', ['get', 'other'], '#6E4A7E', PIN_FILL],
+          'circle-stroke-width': ['case', ['get', 'other'], 2, 1.6],
         },
       });
       map.addLayer({
@@ -714,15 +743,15 @@ export function TrailMap() {
     if (!map || !ready) return;
     const fc = {
       type: 'FeatureCollection' as const,
-      features: POIS.filter(p => showPois[p.kind]).map(p => ({
+      features: POIS.filter(p => showPois[poiLayer(p)]).map(p => ({
         type: 'Feature' as const,
-        properties: { id: p.id, name: p.name ?? '', kind: p.kind },
+        properties: { id: p.id, name: p.name ?? '', kind: p.kind, other: poiLayer(p) === 'otherLodging' },
         geometry: { type: 'Point' as const, coordinates: [p.lon, p.lat] },
       })),
     };
     (map.getSource('pois') as GeoJSONSource)?.setData(fc);
     if (map.getLayer('poi-chosen'))
-      map.setLayoutProperty('poi-chosen', 'visibility', showPois.accommodation ? 'visible' : 'none');
+      map.setLayoutProperty('poi-chosen', 'visibility', showPois.accommodation || showPois.otherLodging ? 'visible' : 'none');
   }, [showPois, variants, ready]);
 
   // ring-highlight POIs hovered from a day card
@@ -818,12 +847,12 @@ export function TrailMap() {
 
       <div className="map-chips" role="group" aria-label="Show on map">
         <span className="map-chips-label">Show</span>
-        {POI_CHIPS.filter(c => activeTrek().poiKinds.includes(c.kind)).map(c => (
+        {poiChips().map(c => (
           <button
-            key={c.kind}
-            className={chip(showPois[c.kind])}
-            aria-pressed={showPois[c.kind]}
-            onClick={() => togglePoi(c.kind)}
+            key={c.layer}
+            className={chip(showPois[c.layer])}
+            aria-pressed={showPois[c.layer]}
+            onClick={() => togglePoi(c.layer)}
           >
             <span className={`swatch ${c.swatch}`} />
             {c.label}

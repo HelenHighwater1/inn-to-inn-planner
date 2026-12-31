@@ -17,6 +17,8 @@ import { b64encode, LS_TREK, startupRequest } from './lib/share';
 import { pathSegments, segmentAt } from './lib/network';
 import { isReversible, isTrekLoaded, loadTrekData, routeEnds, TREKS, type TrekId } from './lib/treks';
 
+export type PoiLayer = Poi['kind'] | 'otherLodging';
+
 /** A visit/note added to a specific day — a POI reference or free text. */
 export interface Extra {
   poiId?: string;
@@ -37,7 +39,8 @@ interface PlannerState {
   selected: string | null; // selected day: segment key "idA>idB" or "rest:{stopId}"
   focusSeg: { key: string; seq: number } | null; // table -> map fly-to request
   focusStop: { id: string; seq: number } | null; // zoom to a stop
-  showPois: { accommodation: boolean; food: boolean; town: boolean; distillery: boolean };
+  // map layers; otherLodging is lodging outside a trek's primaryLodging (e.g. hotels on the Camino)
+  showPois: Record<PoiLayer, boolean>;
   hoverPois: string[] | null; // poi ids to highlight on the map (e.g. lunch hover)
   hoverTrail: number | null; // trail index hovered in a day's elevation chart
   pendingTrek: TrekId | null; // a trek the user picked whose data is still downloading
@@ -57,7 +60,7 @@ interface PlannerState {
   removeExtra: (key: string, idx: number) => void;
   toggleSkip: (key: string) => void;
   toggleDirection: () => void;
-  togglePoi: (kind: 'accommodation' | 'food' | 'town' | 'distillery') => void;
+  togglePoi: (layer: PoiLayer) => void;
   toggleUnits: () => void;
   setImperial: (v: boolean) => void;
   setHoverPois: (ids: string[] | null) => void;
@@ -366,7 +369,7 @@ export const usePlanner = create<PlannerState>((set, get) => ({
   selected: null,
   focusSeg: null,
   focusStop: null,
-  showPois: { accommodation: true, food: true, town: false, distillery: false },
+  showPois: { accommodation: true, otherLodging: false, food: true, town: false, distillery: false },
   hoverPois: null,
   hoverTrail: null,
   pendingTrek: null,
@@ -522,7 +525,7 @@ export const usePlanner = create<PlannerState>((set, get) => ({
       return { skipped };
     }),
 
-  togglePoi: kind => set(s => ({ showPois: { ...s.showPois, [kind]: !s.showPois[kind] } })),
+  togglePoi: layer => set(s => ({ showPois: { ...s.showPois, [layer]: !s.showPois[layer] } })),
   toggleUnits: () => set(s => ({ imperial: !s.imperial })),
   setImperial: v => set(s => (s.imperial === v ? s : { imperial: v })),
   setHoverPois: ids => set({ hoverPois: ids }),

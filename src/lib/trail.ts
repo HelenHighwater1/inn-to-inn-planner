@@ -28,6 +28,8 @@ export interface Poi {
   website?: string;
   imageUrl?: string;
   popular?: boolean; // distilleries: visitor tagging / web presence proxy
+  beds?: number; // albergues: places in the official register
+  publicAlbergue?: boolean; // part of Galicia's public Xacobeo albergue network
   detour?: { distM: number; coords: [number, number][] }; // foot-routed spur from the best trail junction
 }
 
