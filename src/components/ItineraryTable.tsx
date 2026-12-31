@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { usePlanner } from '../store';
+import { climbTier } from '../lib/colors';
 import { deriveDays } from '../lib/itinerary';
 import { PrintMap } from './PrintMap';
 import { ElevationProfile } from './ElevationProfile';
@@ -88,6 +89,12 @@ export function ItineraryTable() {
   const offered = availableVariants();
   const [adding, setAdding] = useState<string | null>(null);
   const [profileFor, setProfileFor] = useState<string | null>(null);
+  // selecting a walking day opens its elevation chart; the user can still close it
+  const [openedFor, setOpenedFor] = useState(selected);
+  if (selected !== openedFor) {
+    setOpenedFor(selected);
+    if (selected && !selected.startsWith('rest:')) setProfileFor(selected);
+  }
   const {
     selectDay,
     focusSegment,
@@ -354,8 +361,9 @@ export function ItineraryTable() {
                     type="button"
                     className={`meta elev${profileFor === seg.key ? ' open' : ''}`}
                     aria-expanded={profileFor === seg.key}
-                    aria-label={`Elevation profile for day ${n}: up ${gain(seg.gainM)}, down ${gain(seg.lossM)}`}
-                    title="Show elevation profile"
+                    aria-label={`Elevation profile for day ${n}, ${climbTier(seg.gainM).name} climb: up ${gain(seg.gainM)}, down ${gain(seg.lossM)}`}
+                    title={`Show elevation profile (${climbTier(seg.gainM).name} climb)`}
+                    style={{ '--climb': climbTier(seg.gainM).color } as CSSProperties}
                     onClick={() => setProfileFor(profileFor === seg.key ? null : seg.key)}
                   >
                     {ICONS.mountain}↑{gain(seg.gainM)} ↓{gain(seg.lossM)}
@@ -400,6 +408,7 @@ export function ItineraryTable() {
                   key={chosenVariants.join()} // same indices can cover a different path after a variant switch
                   fromIdx={seg.from.trailIdx}
                   toIdx={seg.to.trailIdx}
+                  gainM={seg.gainM}
                   imperial={imperial}
                 />
               )}

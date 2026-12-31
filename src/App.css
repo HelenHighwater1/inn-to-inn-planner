@@ -932,6 +932,11 @@ aside {
   opacity: 1;
 }
 
+/* the mountain icon takes the day's climb shade (see climbTier) */
+.meta.elev > svg:first-child {
+  color: var(--climb);
+}
+
 .day-elev {
   position: relative;
   margin-left: 50px;

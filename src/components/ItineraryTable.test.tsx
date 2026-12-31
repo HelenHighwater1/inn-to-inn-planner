@@ -72,6 +72,31 @@ describe('ItineraryTable', () => {
     expect(container.querySelector('.day-elev')).toBeNull();
   });
 
+  it('opens a day’s elevation profile when the day is selected, and lets the user close it', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<ItineraryTable />);
+    const btns = screen.getAllByRole('button', { name: /elevation profile/i });
+    await user.click(container.querySelectorAll<HTMLElement>('.day-main')[1]); // day 2's card
+    expect(btns[1]).toHaveAttribute('aria-expanded', 'true');
+    expect(container.querySelectorAll('.day-elev')).toHaveLength(1);
+    await user.click(btns[1]);
+    expect(container.querySelector('.day-elev')).toBeNull();
+    // selecting another day opens that day's chart
+    act(() => S().selectDay(`${S().stops[2].id}>${S().stops[3].id}`));
+    expect(btns[2]).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('draws a gentle day on at least 150 m of height so it looks gentle', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<ItineraryTable />);
+    act(() => S().setImperial(false));
+    // Buckie → Fochabers varies by ~36 m
+    await user.click(screen.getAllByRole('button', { name: /elevation profile/i })[0]);
+    const [top, bottom] = [...container.querySelectorAll('.day-elev .elev-lbl')].slice(0, 2).map(t => parseFloat(t.textContent!));
+    expect(top - bottom).toBeGreaterThanOrEqual(149);
+    expect(bottom).toBeGreaterThanOrEqual(0); // a sea-level start doesn't push the axis below 0
+  });
+
   it('shows only one elevation profile at a time', async () => {
     const user = userEvent.setup();
     const { container } = render(<ItineraryTable />);

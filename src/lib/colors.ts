@@ -15,3 +15,16 @@ export const COPPER_TEXT = '#7A4218';
 
 /** Day segments alternate forest/moss; the selected day is amber. */
 export const dayColor = (dayNum: number) => (dayNum % 2 ? FOREST : MOSS);
+
+/**
+ * How hard a day's climbing is, by total ascent in metres. The thresholds spread
+ * every trail's default days across the tiers: Speyside's 83–462 m days, the
+ * Great Glen Way's 45–567 m, and the Camino Inglés's 148–755 m stages.
+ */
+const CLIMB_TIERS = [
+  { maxM: 150, name: 'easy', color: '#A9C0A1' },
+  { maxM: 350, name: 'moderate', color: '#7C9876' }, // MOSS
+  { maxM: 550, name: 'challenging', color: '#4E6E57' },
+  { maxM: Infinity, name: 'strenuous', color: FOREST },
+];
+export const climbTier = (gainM: number) => CLIMB_TIERS.find(t => gainM < t.maxM)!;
