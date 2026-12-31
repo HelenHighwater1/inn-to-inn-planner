@@ -1,9 +1,12 @@
 import { create } from 'zustand';
 import {
+  activePlan,
   activeTrek,
   findCandidateByName,
   kmAt,
+  LODGING_SNAP_KM,
   lunchPois,
+  POIS,
   setActiveTrek,
   snapCandidatePreferTown,
   TRAIL,
@@ -11,7 +14,8 @@ import {
   type Stop,
 } from './lib/trail';
 import { b64encode, LS_TREK, startupRequest } from './lib/share';
-import { isTrekLoaded, loadTrekData, TREKS, type TrekId } from './lib/treks';
+import { pathSegments, segmentAt } from './lib/network';
+import { isReversible, isTrekLoaded, loadTrekData, routeEnds, TREKS, type TrekId } from './lib/treks';
 
 /** A visit/note added to a specific day — a POI reference or free text. */
 export interface Extra {
@@ -21,6 +25,8 @@ export interface Extra {
 
 interface PlannerState {
   trek: TrekId; // which trail the itinerary is for
+  route: string; // which of the trek's routes is walked
+  variants: string[]; // chosen variant ids (config-listed only)
   stops: Stop[]; // in walking order (trailIdx, descending when reversed); first/last are the trip endpoints
   restAt: Record<string, number>; // stop id -> rest days (extra nights) on arrival
   skipped: Set<string>; // segment keys done by cab
@@ -37,6 +43,8 @@ interface PlannerState {
   pendingTrek: TrekId | null; // a trek the user picked whose data is still downloading
   trekError: TrekId | null; // a trek the user picked whose data failed to download
   setTrek: (id: TrekId) => Promise<void>;
+  setRoute: (id: string) => void;
+  toggleVariant: (id: string) => void;
   selectDay: (key: string) => void;
   focusSegment: (key: string) => void;
   openStop: (id: string) => void;
@@ -85,7 +93,7 @@ function makeStop(fracIdx: number, imperial = false): Stop {
 }
 
 function defaultStops(): Stop[] {
-  const names = activeTrek().defaultStops;
+  const names = routeEnds(activeTrek(), activePlan().route).defaultStops;
   const stops = names
     .map(n => findCandidateByName(n))
     .filter((c): c is NonNullable<typeof c> => !!c)
@@ -103,6 +111,8 @@ function defaultStops(): Stop[] {
 
 interface Persisted {
   t?: TrekId; // trek this itinerary belongs to (absent = speyside, pre-multi-trek links)
+  rt?: string; // route (absent = the trek's first route)
+  v?: string[]; // chosen variants (absent = none)
   s: [number, string, string, string?][];
   r: Record<string, number> | string[]; // v2: id -> rest days; v1 tolerated (array of ids)
   k: string[];
@@ -111,7 +121,10 @@ interface Persisted {
   d: 0 | 1;
   u: 0 | 1;
 }
-const lsKey = (trek: TrekId) => `${trek}-itinerary-v1`; // speyside keeps the original key
+// one saved plan per trek and route; a trek's first route keeps the original key
+const lsKey = (trek: TrekId, route?: string) =>
+  !route || route === TREKS[trek].routes[0].id ? `${trek}-itinerary-v1` : `${trek}:${route}-itinerary-v1`;
+const lsRouteKey = (trek: TrekId) => `inn-to-inn-route:${trek}`; // last-walked route of a trek
 
 const trailOrder = (reversed: boolean) => (a: Stop, b: Stop) =>
   reversed ? b.trailIdx - a.trailIdx : a.trailIdx - b.trailIdx;
@@ -133,6 +146,9 @@ function reconcileLunch(stops: Stop[], lunch: Record<string, string>): Record<st
 function serialize(s: PlannerState): Persisted {
   return {
     t: s.trek,
+    // omitted for a trek's default plan so pre-variant links stay unchanged
+    ...(s.route !== TREKS[s.trek].routes[0].id ? { rt: s.route } : {}),
+    ...(s.variants.length ? { v: s.variants } : {}),
     s: s.stops.map(st => [+st.trailIdx.toFixed(1), st.name, st.kind, st.lodgingId]),
     r: s.restAt,
     k: [...s.skipped],
@@ -145,20 +161,26 @@ function serialize(s: PlannerState): Persisted {
 
 type RouteState = Pick<
   PlannerState,
-  'stops' | 'restAt' | 'skipped' | 'extras' | 'lunch' | 'reversed' | 'imperial'
+  'route' | 'variants' | 'stops' | 'restAt' | 'skipped' | 'extras' | 'lunch' | 'reversed' | 'imperial'
 >;
 
-function readLsBlob(trek: TrekId): Persisted | null {
+function readLsBlob(trek: TrekId, route?: string): Persisted | null {
   try {
-    const ls = localStorage.getItem(lsKey(trek));
+    const ls = localStorage.getItem(lsKey(trek, route));
     return ls ? (JSON.parse(ls) as Persisted) : null;
   } catch {
     return null;
   }
 }
 
-/** Planner fields decoded from a persisted blob, or defaults for the active trek. */
-function stateFromBlob(blob: Persisted | null): RouteState {
+/**
+ * Activate the blob's route and variants on `trek` (or `route`, for a blob-less
+ * default), then decode the planner fields, or defaults for that route.
+ */
+function stateFromBlob(trek: TrekId, blob: Persisted | null, route?: string): RouteState {
+  setActiveTrek(trek, blob?.rt ?? route, Array.isArray(blob?.v) ? blob.v : []);
+  const plan = { route: activePlan().route, variants: activePlan().variants };
+  const reversible = isReversible(TREKS[trek]);
   if (blob && Array.isArray(blob.s) && blob.s.length >= 2) {
     const stops: Stop[] = blob.s
       .map(([trailIdx, name, kind, lodgingId]) => ({
@@ -168,23 +190,25 @@ function stateFromBlob(blob: Persisted | null): RouteState {
         kind: kind as Stop['kind'],
         lodgingId: lodgingId || undefined,
       }))
-      .sort(trailOrder(blob.d === 1));
+      .sort(trailOrder(reversible && blob.d === 1));
     const restAt: Record<string, number> = Array.isArray(blob.r)
       ? Object.fromEntries(blob.r.map(id => [id, 1]))
       : Object.fromEntries(
           Object.entries(blob.r ?? {}).filter(([, v]) => Number.isFinite(v) && v >= 0),
         );
     return {
+      ...plan,
       stops,
       restAt,
       skipped: new Set(blob.k ?? []),
       extras: blob.e ?? {},
       lunch: blob.l ?? {},
-      reversed: blob.d === 1,
+      reversed: reversible && blob.d === 1,
       imperial: blob.u === 1,
     };
   }
   return {
+    ...plan,
     stops: defaultStops(),
     restAt: {},
     skipped: new Set(),
@@ -195,18 +219,129 @@ function stateFromBlob(blob: Persisted | null): RouteState {
   };
 }
 
-/** Route state for a trek: its localStorage blob, falling back to default stops. */
-function loadTrekState(trek: TrekId): RouteState {
-  setActiveTrek(trek); // must precede defaultStops()/blob decode — both read the active dataset
-  return stateFromBlob(readLsBlob(trek));
+function lastRoute(trek: TrekId): string | undefined {
+  try {
+    return localStorage.getItem(lsRouteKey(trek)) ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Plan for a trek's route (default: the last walked): its saved blob, else default stops. */
+function loadTrekState(trek: TrekId, route = lastRoute(trek)): RouteState {
+  return stateFromBlob(trek, readLsBlob(trek, route), route);
+}
+
+const withIdx = (idx: number) => ({ id: stopId(idx), trailIdx: +idx.toFixed(1) });
+
+/** Segments the trek's route walks with the given variants. */
+const pathSegmentsFor = (s: PlannerState, variants: string[]) =>
+  pathSegments(activeTrek().network, s.route, variants);
+
+/** Path index at a distance along the active trail. */
+function idxAtKm(km: number): number {
+  let lo = 0;
+  let hi = TRAIL.length - 1;
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >> 1;
+    if (TRAIL[mid].cumDistKm <= km) lo = mid;
+    else hi = mid;
+  }
+  const span = TRAIL[hi].cumDistKm - TRAIL[lo].cumDistKm;
+  return span > 0 ? lo + Math.min(1, Math.max(0, (km - TRAIL[lo].cumDistKm) / span)) : lo;
+}
+
+/** Path-index range [from, to] covered by segments path[i0..i1] of the active trail. */
+function runRange(path: string[], i0: number, i1: number): [number, number] {
+  const { offsets } = activePlan().path;
+  const last = path[i1];
+  return [offsets[path[i0]], offsets[last] + activeTrek().network.segments[last].length - 1];
+}
+
+/** Planner state after moving the active plan to new variants, keeping stops where they were. */
+function withVariants(s: PlannerState, variants: string[]): Partial<PlannerState> {
+  const net = activeTrek().network;
+  const oldPath = activePlan().path.segments;
+  const newPath = pathSegmentsFor(s, variants);
+  // a stop on segments the new path drops keeps its share of the distance along
+  // the stretch that replaces them, e.g. 40% of the way along a high route
+  const before = s.stops.map(st => {
+    const pos = segmentAt(net, activePlan().path, st.trailIdx);
+    if (newPath.includes(pos.seg)) return { st, pos };
+    let i0 = oldPath.indexOf(pos.seg);
+    let i1 = i0;
+    while (i0 > 0 && !newPath.includes(oldPath[i0 - 1])) i0--;
+    while (i1 < oldPath.length - 1 && !newPath.includes(oldPath[i1 + 1])) i1++;
+    const [a, b] = runRange(oldPath, i0, i1);
+    const frac = (kmAt(st.trailIdx) - kmAt(a)) / Math.max(1e-9, kmAt(b) - kmAt(a));
+    return { st, pos, frac, prev: oldPath[i0 - 1], next: oldPath[i1 + 1] };
+  });
+  setActiveTrek(s.trek, s.route, variants);
+  const { offsets, segments: path } = activePlan().path;
+  const idMap = new Map<string, string>();
+  const stops: Stop[] = [];
+  for (const { st, pos, frac, prev, next: after } of before) {
+    let next: Stop;
+    if (frac === undefined) {
+      // on a segment both paths share: same place, new index
+      const idx = +(offsets[pos.seg] + pos.segIdx).toFixed(1);
+      next = { ...st, id: stopId(idx), trailIdx: idx };
+    } else {
+      // the new stretch runs between the same shared segments
+      const j0 = prev ? path.indexOf(prev) + 1 : 0;
+      const j1 = after ? path.indexOf(after) - 1 : path.length - 1;
+      const [a, b] = runRange(path, j0, j1);
+      const km = kmAt(a) + frac * (kmAt(b) - kmAt(a));
+      if (frac <= 0 || frac >= 1) next = { ...st, ...withIdx(frac <= 0 ? a : b) };
+      else {
+        // a fresh stop on the new stretch keeps the walker's hotel if it is still close by
+        const moved = makeStop(idxAtKm(km), s.imperial);
+        next = st.lodgingId ? { ...moved, lodgingId: st.lodgingId } : moved;
+      }
+    }
+    const lodge = next.lodgingId ? POIS.find(p => p.id === next.lodgingId) : undefined;
+    if (next.lodgingId && (!lodge || Math.abs(kmAt(lodge.trailIdx) - kmAt(next.trailIdx)) > LODGING_SNAP_KM))
+      next = { ...next, lodgingId: undefined };
+    if (!stops.some(x => x.id === next.id)) stops.push(next); // two stops that land together merge
+    idMap.set(st.id, next.id);
+  }
+  stops.sort(trailOrder(s.reversed));
+  // day-keyed state follows its stops: "a>b" segment keys and "rest:a[:n]" keys
+  const mapKey = (k: string): string | null => {
+    if (k.startsWith('rest:')) {
+      const [id, ...rest] = k.slice(5).split(':');
+      const to = idMap.get(id);
+      return to ? ['rest:' + to, ...rest].join(':') : null;
+    }
+    const ids = k.split('>').map(id => idMap.get(id));
+    return ids.every(Boolean) && ids[0] !== ids[1] ? ids.join('>') : null;
+  };
+  const remap = <T,>(o: Record<string, T>) =>
+    Object.fromEntries(
+      Object.entries(o).flatMap(([k, v]) => {
+        const to = mapKey(k);
+        return to ? [[to, v]] : [];
+      }),
+    );
+  return {
+    variants: activePlan().variants,
+    stops,
+    restAt: remap(s.restAt),
+    skipped: new Set([...s.skipped].map(mapKey).filter((k): k is string => !!k)),
+    extras: remap(s.extras),
+    lunch: reconcileLunch(stops, remap(s.lunch)),
+    selected: null,
+    focusSeg: null,
+    focusStop: null,
+  };
 }
 
 // the startup trek's data must already be loaded (main.tsx awaits it)
 function loadInitial(): RouteState & { trek: TrekId } {
   const { trek, hash } = startupRequest();
-  const blob = (hash as Persisted | null) ?? readLsBlob(trek);
-  setActiveTrek(trek);
-  return { trek, ...stateFromBlob(blob) };
+  if (hash) return { trek, ...stateFromBlob(trek, hash as Persisted) };
+  const route = lastRoute(trek);
+  return { trek, ...stateFromBlob(trek, readLsBlob(trek, route), route) };
 }
 
 const initial = loadInitial();
@@ -235,7 +370,7 @@ export const usePlanner = create<PlannerState>((set, get) => ({
       if (get().pendingTrek !== pending) return; // a later pick won while this one loaded
       const s = get();
       try {
-        localStorage.setItem(lsKey(s.trek), JSON.stringify(serialize(s)));
+        localStorage.setItem(lsKey(s.trek, s.route), JSON.stringify(serialize(s)));
       } catch {
         /* private mode etc. */
       }
@@ -258,6 +393,31 @@ export const usePlanner = create<PlannerState>((set, get) => ({
       if (get().pendingTrek !== id) return; // the user has moved on; nothing to report
       set({ pendingTrek: null, trekError: id }); // the current plan stays open; App offers a retry
     });
+  },
+
+  // switch routes within the trek: flush this route's plan, load the other's
+  setRoute: id => {
+    const s = get();
+    if (id === s.route || !TREKS[s.trek].routes.some(r => r.id === id)) return;
+    try {
+      localStorage.setItem(lsKey(s.trek, s.route), JSON.stringify(serialize(s)));
+    } catch {
+      /* private mode etc. */
+    }
+    set({ ...loadTrekState(s.trek, id), imperial: s.imperial, selected: null, focusSeg: null, focusStop: null });
+    persist(get());
+  },
+
+  toggleVariant: id => {
+    const s = get();
+    const net = activeTrek().network;
+    const replaces = (v: string) => net.variants.find(x => x.id === v)?.replaces ?? [];
+    const mine = replaces(id);
+    // choosing a variant turns off any active one over the same stretch: only one can be walked
+    const next = s.variants.includes(id)
+      ? s.variants.filter(v => v !== id)
+      : [...s.variants.filter(v => !replaces(v).some(seg => mine.includes(seg))), id];
+    set(withVariants(s, next));
   },
 
   // selecting a day card: highlight on the map and fly to the segment
@@ -356,6 +516,7 @@ export const usePlanner = create<PlannerState>((set, get) => ({
   // reverse the whole trip: stops reorder, seg-keyed state gets key-flipped
   toggleDirection: () =>
     set(s => {
+      if (!isReversible(TREKS[s.trek])) return s;
       const flip = (k: string) =>
         k.startsWith('rest:') ? k : k.split('>').reverse().join('>');
       return {
@@ -385,7 +546,8 @@ export const usePlanner = create<PlannerState>((set, get) => ({
 function persist(s: PlannerState) {
   const blob = serialize(s);
   try {
-    localStorage.setItem(lsKey(s.trek), JSON.stringify(blob));
+    localStorage.setItem(lsKey(s.trek, s.route), JSON.stringify(blob));
+    localStorage.setItem(lsRouteKey(s.trek), s.route);
     localStorage.setItem(LS_TREK, s.trek);
     history.replaceState(null, '', `#i=${b64encode(blob)}`);
   } catch {

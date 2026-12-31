@@ -1,24 +1,26 @@
-// Builds the trail polyline for a trek (default: speyside; see treks.config.mjs).
-// Steps: select main-line ways from the relation hierarchy -> assemble them ->
-// densify to ~100m -> attach elevation (OpenTopoData) -> smooth -> write
-// [{lat,lng,ele,cumDistKm}]. Uses cached files in data/raw/ when present; pass
-// --refetch to update them from Overpass.
+// Builds a trek's segment network (default: speyside; see treks/<id>.json).
+// Steps: for each route and config-listed variant, select its main-line ways
+// from the relation hierarchy and assemble them -> cut routes into segments at
+// variant and joining-route junctions (osm-route.mjs buildNetwork) -> densify
+// each segment to ~100m -> attach elevation (OpenTopoData) -> smooth -> write
+// network.json: { segments: { id: [{lat,lon,ele,cumDistKm}] }, routes, variants }.
+// Uses cached files in data/raw/ when present; pass --refetch to update them.
 //
 //   node scripts/fetch-trail.mjs [trek] [--refetch]
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mainLineWayIds } from './osm-route.mjs';
+import { buildNetwork, mainLineWayIds } from './osm-route.mjs';
 import { trekArg } from './treks.config.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const RAW = join(ROOT, 'data', 'raw');
 const TREK = trekArg(process.argv);
-const OUT = join(ROOT, TREK.trailOut);
-// the trail's main route (multi-route trails are built per route later)
-const ROUTE = TREK.routes[0];
-const REL_ID = ROUTE.relation;
+const OUT = join(ROOT, TREK.networkOut);
+const VARIANTS = TREK.variants ?? [];
+// every relation the network is built from; each is fetched with its children
+const ROOTS = [...new Set([...TREK.routes.map(r => r.relation), ...VARIANTS.map(v => v.relation)])];
 const OVERPASS_MIRRORS = [
   'https://overpass-api.de/api/interpreter',
   'https://overpass.kumi.systems/api/interpreter',
@@ -63,7 +65,7 @@ async function loadRaw() {
   console.log('fetching relation hierarchy + way geometry from Overpass...');
   // the route and every relation nested under it (superroute -> stages -> parts),
   // then the ways of all of them; mainLineWays() picks the main line
-  const tree = `relation(${REL_ID});complete{(._;rel(r););}`;
+  const tree = `relation(id:${ROOTS.join(',')});complete{(._;rel(r););}`;
   const rel = await overpass(`[out:json][timeout:90];${tree}out body;`);
   const ways = await overpass(`[out:json][timeout:180];${tree}way(r);out geom;`);
   writeFileSync(relPath, JSON.stringify(rel));
@@ -73,14 +75,14 @@ async function loadRaw() {
 
 // keep only main-line ways (see osm-route.mjs); a way missing from the cached
 // ways means the two cache files are out of step or the config changed
-function mainLineWays(rel, waysData) {
-  const ids = mainLineWayIds(rel.elements, REL_ID, ROUTE.excludeRelations);
+function mainLineWays(rel, waysData, relId, exclude) {
+  const ids = mainLineWayIds(rel.elements, relId, exclude);
   const byId = new Map(waysData.elements.filter(e => e.type === 'way').map(w => [w.id, w]));
   const missing = ids.filter(id => !byId.has(id));
   if (missing.length)
     console.warn(`main-line ways missing from ${TREK.rawWays}: ${missing.join(', ')} — rerun with --refetch`);
   const kept = ids.filter(id => byId.has(id));
-  console.log(`main line: ${kept.length} of ${byId.size} fetched ways`);
+  console.log(`relation ${relId}: ${kept.length} of ${byId.size} fetched ways`);
   return { elements: kept.map(id => byId.get(id)) };
 }
 
@@ -88,7 +90,7 @@ function mainLineWays(rel, waysData) {
 // and ideally form one simple path, but a route can span several components
 // (e.g. a short mapping gap) — on a dead end we hop to the nearest unused
 // terminal and keep going toward the goal.
-function assemble(waysData) {
+function assemble(waysData, start) {
   const ways = waysData.elements.filter(e => e.type === 'way');
   const wayById = new Map(ways.map(w => [w.id, w]));
   const adj = new Map(); // endpoint nodeRef -> [{wayId, otherEnd}]
@@ -110,7 +112,7 @@ function assemble(waysData) {
     nodePos.set(w.nodes[w.nodes.length - 1], w.geometry[w.geometry.length - 1]);
   }
   terminals.sort(
-    (a, b) => dist(nodePos.get(a), ROUTE.start) - dist(nodePos.get(b), ROUTE.start),
+    (a, b) => dist(nodePos.get(a), start) - dist(nodePos.get(b), start),
   );
   let at = terminals[0];
   const goal = terminals[terminals.length - 1];
@@ -217,24 +219,50 @@ function smooth(pts, window = 5) {
 }
 
 const { rel, ways } = await loadRaw();
-let pts = assemble(mainLineWays(rel, ways));
-const rawKm = pts.slice(1).reduce((s, p, i) => s + dist(pts[i], p), 0);
-const maxJump = Math.max(...pts.slice(1).map((p, i) => dist(pts[i], p)));
-console.log(`raw polyline: ${pts.length} pts, ${rawKm.toFixed(1)} km, max gap ${(maxJump * 1000).toFixed(0)} m`);
-if (maxJump > 0.5) console.warn('WARNING: large gap in assembled polyline — check way ordering');
 
-pts = densify(pts, 0.1);
-console.log(`densified: ${pts.length} pts`);
-await attachElevation(pts);
-smooth(pts);
+function polyline(label, relId, exclude, start) {
+  const pts = assemble(mainLineWays(rel, ways, relId, exclude), start);
+  const km = pts.slice(1).reduce((s, p, i) => s + dist(pts[i], p), 0);
+  const maxJump = Math.max(...pts.slice(1).map((p, i) => dist(pts[i], p)));
+  console.log(`${label}: ${pts.length} pts, ${km.toFixed(1)} km, max gap ${(maxJump * 1000).toFixed(0)} m`);
+  if (maxJump > 0.5) console.warn(`WARNING: large gap in ${label} — check way ordering`);
+  return pts;
+}
 
-let cum = 0;
-const out = pts.map((p, i) => {
-  if (i > 0) cum += dist(pts[i - 1], p);
-  return { lat: +p.lat.toFixed(6), lon: +p.lon.toFixed(6), ele: Math.round(p.ele), cumDistKm: +cum.toFixed(3) };
+const routes = TREK.routes.map(r => ({
+  id: r.id,
+  name: r.name,
+  continueOn: r.continueOn,
+  pts: polyline(`route ${r.id}`, r.relation, r.excludeRelations, r.start),
+}));
+const variants = VARIANTS.map(v => {
+  const route = v.route ?? TREK.routes[0].id;
+  const start = TREK.routes.find(r => r.id === route)?.start;
+  return { id: v.id, name: v.name, route, pts: polyline(`variant ${v.id}`, v.relation, v.excludeRelations, start) };
 });
-const gain = out.slice(1).reduce((s, p, i) => s + Math.max(0, p.ele - out[i].ele), 0);
-console.log(`total: ${cum.toFixed(1)} km, ${out.length} pts, gain ${gain.toFixed(0)} m`);
-console.log(`start ${out[0].lat},${out[0].lon}  end ${out.at(-1).lat},${out.at(-1).lon}`);
-writeFileSync(OUT, JSON.stringify(out));
+const net = buildNetwork(routes, variants);
+
+// densify every segment, then fetch elevation for all of them in one pass
+const segs = Object.fromEntries(Object.entries(net.segments).map(([id, pts]) => [id, densify(pts, 0.1)]));
+await attachElevation(Object.values(segs).flat());
+
+const segments = {};
+for (const [id, pts] of Object.entries(segs)) {
+  smooth(pts);
+  let cum = 0;
+  segments[id] = pts.map((p, i) => {
+    if (i > 0) cum += dist(pts[i - 1], p);
+    return { lat: +p.lat.toFixed(6), lon: +p.lon.toFixed(6), ele: Math.round(p.ele), cumDistKm: +cum.toFixed(3) };
+  });
+}
+for (const r of net.routes) {
+  const km = r.path.reduce((s, id) => s + segments[id].at(-1).cumDistKm, 0);
+  console.log(`route ${r.id}: ${km.toFixed(1)} km over ${r.path.length} segment(s)`);
+}
+for (const v of net.variants) {
+  const km = segments[v.id].at(-1).cumDistKm;
+  const was = v.replaces.reduce((s, id) => s + segments[id].at(-1).cumDistKm, 0);
+  console.log(`variant ${v.id}: ${km.toFixed(1)} km instead of ${was.toFixed(1)} km on ${v.replaces.join(', ')}`);
+}
+writeFileSync(OUT, JSON.stringify({ segments, routes: net.routes, variants: net.variants }));
 console.log(`wrote ${OUT}`);

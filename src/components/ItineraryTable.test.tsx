@@ -1,9 +1,10 @@
 import '@testing-library/jest-dom/vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ItineraryTable, PrintSheet } from './ItineraryTable';
 import { usePlanner } from '../store';
+import { registerTrek, type Trek } from '../lib/treks';
 
 // PrintMap instantiates real MapLibre (WebGL) — out of scope for jsdom tests
 vi.mock('./PrintMap', () => ({ PrintMap: () => null }));
@@ -156,6 +157,65 @@ describe('ItineraryTable', () => {
     expect(screen.getByText('distillery tour')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Remove distillery tour' }));
     expect(screen.queryByText('distillery tour')).not.toBeInTheDocument();
+  });
+});
+
+describe('elevation profile after a variant switch', () => {
+  // main line a -> b -> c, all flat at 0 m; the "ridge" variant swaps b for a
+  // 500 m high stretch with the same number of points, so no stop index changes
+  const km = 0.009;
+  const line = (lat0: number, ele: number, lon = 0) =>
+    Array.from({ length: 11 }, (_, i) => ({ lat: lat0 + i * km, lon, ele, cumDistKm: i }));
+  const town = (id: string, name: string, seg: string, segIdx: number, lat: number) => ({
+    id,
+    name,
+    kind: 'town' as const,
+    subtype: 'village',
+    lat,
+    lon: 0,
+    seg,
+    segIdx,
+    distToTrailM: 0,
+  });
+  const trek: Trek = {
+    id: 'ridge-fixture',
+    name: 'Ridge Way',
+    country: ['GB'],
+    language: 'en',
+    units: 'metric',
+    from: 'Start',
+    to: 'End',
+    direction: { forward: 'North', reverse: 'South' },
+    defaultStops: ['Start', 'Junction', 'End'],
+    routes: [{ id: 'main', name: 'Ridge Way', relation: 1, start: { lat: 0, lon: 0 } }],
+    variants: [{ id: 'ridge', name: 'Ridge', relation: 2 }],
+    lodging: ['hotel'],
+    poiKinds: ['town'],
+    network: {
+      segments: { a: line(0, 0), b: line(10 * km, 0), c: line(20 * km, 0), ridge: line(10 * km, 500, 0.01) },
+      routes: [{ id: 'main', name: 'Ridge Way', path: ['a', 'b', 'c'] }],
+      variants: [{ id: 'ridge', name: 'Ridge', route: 'main', replaces: ['b'], path: ['ridge'] }],
+    },
+    pois: [town('start', 'Start', 'a', 0, 0), town('junction', 'Junction', 'a', 10, 10 * km), town('end', 'End', 'c', 10, 30 * km)],
+  };
+
+  afterAll(() => {
+    S().setTrek('speyside');
+  });
+
+  it('redraws an open chart for the new path even when the day keeps its stops', async () => {
+    registerTrek(trek);
+    S().setTrek('ridge-fixture');
+    S().reset();
+    S().setImperial(false);
+    const user = userEvent.setup();
+    render(<ItineraryTable />);
+    const day2 = S().stops.slice(1).map(s => s.id).join('>'); // Junction -> End, across b
+    await user.click(screen.getAllByRole('button', { name: /elevation profile/i })[1]);
+    expect(screen.getByRole('slider')).toHaveAttribute('aria-label', expect.stringContaining('high point 0 m'));
+    act(() => S().toggleVariant('ridge'));
+    expect(S().stops.slice(1).map(s => s.id).join('>')).toBe(day2);
+    expect(screen.getByRole('slider')).toHaveAttribute('aria-label', expect.stringContaining('high point 500 m'));
   });
 });
 

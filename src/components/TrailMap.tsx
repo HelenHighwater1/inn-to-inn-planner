@@ -12,8 +12,11 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&ur
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {
   activeTrek,
+  availableVariants,
   fmtDistM,
+  fmtKm,
   kmAt,
+  LODGING_SNAP_KM,
   lunchPois,
   POIS,
   positionAt,
@@ -23,6 +26,7 @@ import {
   type Stop,
 } from '../lib/trail';
 import { deriveDays, deriveSegments } from '../lib/itinerary';
+import { variantDeltaKm } from '../lib/network';
 import { usePlanner } from '../store';
 import { AMBER, COPPER, COPPER_TEXT, dayColor, HEATHER, PAPER, PIN_FILL, SKIPPED } from '../lib/colors';
 import { MAP_STYLE } from '../lib/mapStyle';
@@ -49,6 +53,31 @@ function makeDiamond(): ImageData {
   return ctx.getImageData(0, 0, c.width, c.height);
 }
 
+/** Config-listed variants not being walked, as dashed lines the walker can switch to. */
+function inactiveVariantFeatures() {
+  const { variants } = usePlanner.getState();
+  const net = activeTrek().network;
+  return {
+    type: 'FeatureCollection' as const,
+    features: availableVariants()
+      .filter(v => !variants.includes(v.id))
+      .map(v => ({
+        type: 'Feature' as const,
+        properties: { id: v.id, name: v.name },
+        geometry: {
+          type: 'LineString' as const,
+          coordinates: v.path.flatMap(id => net.segments[id].map(p => [p.lon, p.lat])),
+        },
+      })),
+  };
+}
+
+const trailLine = () => ({
+  type: 'Feature' as const,
+  properties: {},
+  geometry: { type: 'LineString' as const, coordinates: TRAIL.map(p => [p.lon, p.lat]) },
+});
+
 const trailBounds = (): LngLatBoundsLike => {
   const lons = TRAIL.map(p => p.lon);
   const lats = TRAIL.map(p => p.lat);
@@ -72,8 +101,6 @@ function dayNumBySeg(): Map<string, number> {
   return map;
 }
 
-/** Lodging within this along-trail distance of a stop is offered as that night's lodging, not a new stop. */
-const LODGING_SNAP_KM = 3;
 const TOWN_SNAP_KM = 1;
 
 function nearestStop(stops: Stop[], trailIdx: number, maxKm: number): Stop | null {
@@ -140,6 +167,37 @@ export function TrailMap() {
   const hoverPois = usePlanner(s => s.hoverPois);
   const hoverTrail = usePlanner(s => s.hoverTrail);
 
+  // popup on a dashed variant: what it is, the distance it adds, and a switch
+  function showVariantPopup(map: MLMap, id: string, at: { lng: number; lat: number }) {
+    const v = availableVariants().find(x => x.id === id);
+    if (!v) return;
+    const imp = usePlanner.getState().imperial;
+    const delta = variantDeltaKm(activeTrek().network, v);
+    const el = document.createElement('div');
+    el.className = 'poi-popup';
+    const body = document.createElement('div');
+    const name = document.createElement('div');
+    name.className = 'poi-name';
+    name.textContent = v.name;
+    const meta = document.createElement('div');
+    meta.className = 'muted';
+    meta.textContent = `Route variant · ${delta >= 0 ? '+' : '−'}${fmtKm(Math.abs(delta), imp)} vs. the main line`;
+    const btn = document.createElement('button');
+    btn.className = 'poi-add';
+    btn.textContent = 'Walk this way';
+    btn.addEventListener('click', () => {
+      popupRef.current?.remove();
+      usePlanner.getState().toggleVariant(id);
+    });
+    body.append(name, meta, btn);
+    el.appendChild(body);
+    popupRef.current?.remove();
+    popupRef.current = new Popup({ closeButton: true, maxWidth: '280px', offset: 8 })
+      .setLngLat(at)
+      .setDOMContent(el)
+      .addTo(map);
+  }
+
   function showPoiPopup(map: MLMap, poi: Poi) {
     const el = document.createElement('div');
     el.className = 'poi-popup';
@@ -186,6 +244,7 @@ export function TrailMap() {
     };
     const addStop = () => st.addStop(poi.trailIdx, poi);
     if (poi.kind === 'accommodation') {
+      // lodging this close is offered as that night's lodging, not a new stop
       const stop = nearestStop(st.stops, poi.trailIdx, LODGING_SNAP_KM);
       if (stop) appendStay(el, poi, stop, () => popup.remove());
       else action('Add as overnight stop', false, addStop);
@@ -297,11 +356,8 @@ export function TrailMap() {
     map.on('load', () => {
       map.fitBounds(trailBounds(), { padding: 60 });
 
-      const coords: [number, number][] = TRAIL.map(p => [p.lon, p.lat]);
-      map.addSource('trail', {
-        type: 'geojson',
-        data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: coords } },
-      });
+      map.addSource('trail', { type: 'geojson', data: trailLine() });
+      map.addSource('variants', { type: 'geojson', data: inactiveVariantFeatures() });
       map.addSource('segments', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       map.addSource('segments-skipped', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       map.addSource('detours', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
@@ -320,6 +376,33 @@ export function TrailMap() {
         source: 'trail',
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: { 'line-color': '#B9B29F', 'line-width': 2, 'line-opacity': 0.7, 'line-dasharray': [2, 3] },
+      });
+      // variants the walker could take instead, dashed and labelled
+      map.addLayer({
+        id: 'variants',
+        type: 'line',
+        source: 'variants',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': HEATHER, 'line-width': 2.5, 'line-opacity': 0.85, 'line-dasharray': [1.5, 2] },
+      });
+      map.addLayer({
+        id: 'variants-labels',
+        type: 'symbol',
+        source: 'variants',
+        layout: {
+          'symbol-placement': 'line',
+          'text-field': ['get', 'name'],
+          'text-size': 11,
+          'text-font': ['Noto Sans Italic'],
+        },
+        paint: { 'text-color': HEATHER, 'text-halo-color': PAPER, 'text-halo-width': 1.5 },
+      });
+      // wide invisible line so the thin dashes are easy to click or tap
+      map.addLayer({
+        id: 'variants-hit',
+        type: 'line',
+        source: 'variants',
+        paint: { 'line-color': 'rgba(0,0,0,0)', 'line-width': 16 },
       });
       // white casing under every day's line
       map.addLayer({
@@ -492,11 +575,14 @@ export function TrailMap() {
           const poi = POIS.find(p => p.id === f.properties.id);
           if (!poi) return;
           showPoiPopup(map, poi);
+          return;
         }
+        const variantHit = map.queryRenderedFeatures(e.point, { layers: ['variants-hit'] })[0];
+        if (variantHit) showVariantPopup(map, variantHit.properties.id as string, e.lngLat);
       });
       map.on('mousemove', (e: MapMouseEvent) => {
         const hits = map.queryRenderedFeatures(e.point, {
-          layers: ['poi-towns', 'poi-lodging', 'poi-food', 'poi-distillery', 'poi-distillery-labels'],
+          layers: ['poi-towns', 'poi-lodging', 'poi-food', 'poi-distillery', 'poi-distillery-labels', 'variants-hit'],
         });
         map.getCanvas().style.cursor = hits.length ? 'pointer' : '';
       });
@@ -624,7 +710,16 @@ export function TrailMap() {
     popupRef.current?.remove();
   }, [routeSig, skipped, restAt]);
 
-  // update POI layer when toggles change
+  // a variant switch changes the walked line and which variants are drawn dashed
+  const variants = usePlanner(s => s.variants);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    (map.getSource('trail') as GeoJSONSource)?.setData(trailLine());
+    (map.getSource('variants') as GeoJSONSource)?.setData(inactiveVariantFeatures());
+  }, [variants, ready]);
+
+  // update POI layer when toggles change (or a variant switch changes the POIs)
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
@@ -639,7 +734,7 @@ export function TrailMap() {
     (map.getSource('pois') as GeoJSONSource)?.setData(fc);
     if (map.getLayer('poi-chosen'))
       map.setLayoutProperty('poi-chosen', 'visibility', showPois.accommodation ? 'visible' : 'none');
-  }, [showPois, ready]);
+  }, [showPois, variants, ready]);
 
   // ring-highlight POIs hovered from a day card
   useEffect(() => {

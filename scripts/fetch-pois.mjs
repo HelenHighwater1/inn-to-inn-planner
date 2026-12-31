@@ -1,7 +1,7 @@
 // Builds a trek's pois.json: accommodation, food, and towns near the trail.
 // Fetches a trail-bounding-box Overpass query (cached in data/raw/), then keeps
-// only POIs within MAX_DIST_M of the trail, recording each POI's nearest point
-// on the polyline as a fractional trail index.
+// only POIs within MAX_DIST_M of any segment of the trek's network, recording
+// each POI's nearest point as a segment id plus a fractional index on it.
 //
 //   node scripts/fetch-pois.mjs [trek] [--refetch]
 
@@ -13,7 +13,11 @@ import { trekArg } from './treks.config.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TREK = trekArg(process.argv);
 const RAW = join(ROOT, TREK.rawPois);
-const TRAIL = JSON.parse(readFileSync(join(ROOT, TREK.trailOut), 'utf8'));
+const NETWORK = JSON.parse(readFileSync(join(ROOT, TREK.networkOut), 'utf8'));
+const SEGMENTS = NETWORK.segments;
+// segment order for sorting: routes' paths first, then variants
+const SEG_ORDER = [...new Set([...NETWORK.routes, ...NETWORK.variants].flatMap(r => r.path))];
+const ALL_POINTS = Object.values(SEGMENTS).flat();
 const OUT = join(ROOT, TREK.poisOut);
 const MAX_DIST_M = 2500;
 const UA = 'InnToInnPlanner/0.1 (personal hiking planner)';
@@ -26,7 +30,7 @@ const OVERPASS_MIRRORS = [
 const refetch = process.argv.includes('--refetch');
 mkdirSync(join(ROOT, 'data', 'raw'), { recursive: true });
 
-const lats = TRAIL.map(p => p.lat), lons = TRAIL.map(p => p.lon);
+const lats = ALL_POINTS.map(p => p.lat), lons = ALL_POINTS.map(p => p.lon);
 const pad = 0.04; // ~4km
 const bbox = `${Math.min(...lats) - pad},${Math.min(...lons) - pad},${Math.max(...lats) + pad},${Math.max(...lons) + pad}`;
 // Tag values per kind. The query and classify() both use these sets, and the
@@ -74,30 +78,46 @@ async function loadRaw() {
 const K = 111320; // metres per degree lat
 const toXY = (lat, lon, lat0) => [lon * K * Math.cos(lat0 * Math.PI / 180), lat * K];
 
-// project point onto trail polyline -> {fracIdx, distM}
+// project point onto every segment -> nearest {seg, fracIdx, distM}, plus `all`,
+// the nearest position on each segment (nearest first)
 function nearestOnTrail(lat, lon) {
-  let best = { distM: Infinity, fracIdx: 0 };
+  const all = [];
   const [px, py] = toXY(lat, lon, lat);
-  for (let i = 0; i < TRAIL.length - 1; i++) {
-    const a = TRAIL[i], b = TRAIL[i + 1];
-    const [ax, ay] = toXY(a.lat, a.lon, a.lat);
-    const [bx, by] = toXY(b.lat, b.lon, a.lat);
-    const dx = bx - ax, dy = by - ay;
-    const len2 = dx * dx + dy * dy;
-    let t = len2 ? ((px - ax) * dx + (py - ay) * dy) / len2 : 0;
-    t = Math.max(0, Math.min(1, t));
-    const cx = ax + t * dx - px, cy = ay + t * dy - py;
-    const d = Math.hypot(cx, cy);
-    if (d < best.distM) best = { distM: d, fracIdx: i + t };
+  for (const seg of SEG_ORDER) {
+    let best = { distM: Infinity, fracIdx: 0, seg };
+    const pts = SEGMENTS[seg];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i], b = pts[i + 1];
+      const [ax, ay] = toXY(a.lat, a.lon, a.lat);
+      const [bx, by] = toXY(b.lat, b.lon, a.lat);
+      const dx = bx - ax, dy = by - ay;
+      const len2 = dx * dx + dy * dy;
+      let t = len2 ? ((px - ax) * dx + (py - ay) * dy) / len2 : 0;
+      t = Math.max(0, Math.min(1, t));
+      const cx = ax + t * dx - px, cy = ay + t * dy - py;
+      const d = Math.hypot(cx, cy);
+      if (d < best.distM) best = { distM: d, fracIdx: i + t, seg };
+    }
+    all.push(best);
   }
-  return best;
+  all.sort((a, b) => a.distM - b.distM);
+  return { ...all[0], all };
 }
 
-// interpolate lat/lon at a fractional index on the trail polyline
-function positionAt(fracIdx) {
-  const i = Math.max(0, Math.min(TRAIL.length - 2, Math.floor(fracIdx)));
+// a POI's position on the other segments it is also near, so it still shows on
+// a path that skips its nearest segment (a junction, or a variant not walked)
+const altPositions = (hit, maxM) =>
+  hit.all
+    .slice(1)
+    .filter(h => h.distM <= maxM)
+    .map(h => ({ seg: h.seg, segIdx: +h.fracIdx.toFixed(1), distToTrailM: Math.round(h.distM) }));
+
+// interpolate lat/lon at a fractional index on a segment
+function positionAt(seg, fracIdx) {
+  const pts = SEGMENTS[seg];
+  const i = Math.max(0, Math.min(pts.length - 2, Math.floor(fracIdx)));
   const t = fracIdx - i;
-  const a = TRAIL[i], b = TRAIL[i + 1];
+  const a = pts[i], b = pts[i + 1];
   return { lat: a.lat + (b.lat - a.lat) * t, lon: a.lon + (b.lon - a.lon) * t };
 }
 
@@ -157,9 +177,12 @@ for (const e of raw.elements) {
   const key = `${c.kind}:${nameOf(e.tags ?? {}) ?? `${e.type}${e.id}`}`;
   if (c.kind === 'town' && seen.has(key)) continue; // dedupe town labels
   seen.add(key);
-  const { fracIdx, distM } = nearestOnTrail(lat, lon);
+  const hit = nearestOnTrail(lat, lon);
+  const { seg, fracIdx, distM } = hit;
   // distilleries get a wider net — they're detour destinations, not just on-trail stops
-  if (distM > (c.kind === 'distillery' ? 5000 : MAX_DIST_M)) continue;
+  const maxM = c.kind === 'distillery' ? 5000 : MAX_DIST_M;
+  if (distM > maxM) continue;
+  const alt = altPositions(hit, maxM);
   const t = e.tags ?? {};
   const fb = t['contact:facebook'] ?? t.facebook;
   const facebook = fb
@@ -179,8 +202,10 @@ for (const e of raw.elements) {
     subtype: c.subtype,
     lat: +lat.toFixed(6),
     lon: +lon.toFixed(6),
-    trailIdx: +fracIdx.toFixed(1),
+    seg,
+    segIdx: +fracIdx.toFixed(1),
     distToTrailM: Math.round(distM),
+    ...(alt.length ? { alt } : {}),
     ...(phone ? { phone } : {}),
     ...(popular ? { popular: true } : {}),
     ...(website ? { website } : {}),
@@ -207,7 +232,9 @@ for (const e of raw.elements) {
 const MANUAL = join(ROOT, TREK.manualPois);
 if (existsSync(MANUAL)) {
   for (const m of JSON.parse(readFileSync(MANUAL, 'utf8'))) {
-    const { fracIdx, distM } = nearestOnTrail(m.lat, m.lon);
+    const hit = nearestOnTrail(m.lat, m.lon);
+    const { seg, fracIdx, distM } = hit;
+    const alt = altPositions(hit, MAX_DIST_M);
     pois.push({
       id: m.id ?? `m-${m.name.toLowerCase().replace(/\W+/g, '-')}`,
       name: m.name,
@@ -215,8 +242,10 @@ if (existsSync(MANUAL)) {
       subtype: m.subtype,
       lat: m.lat,
       lon: m.lon,
-      trailIdx: +fracIdx.toFixed(1),
+      seg,
+      segIdx: +fracIdx.toFixed(1),
       distToTrailM: Math.round(distM),
+      ...(alt.length ? { alt } : {}),
       ...(m.phone ? { phone: m.phone } : {}),
       ...(m.website ? { website: m.website } : {}),
       ...(m.imageUrl ? { imageUrl: m.imageUrl } : {}),
@@ -224,7 +253,7 @@ if (existsSync(MANUAL)) {
   }
 }
 
-pois.sort((a, b) => a.trailIdx - b.trailIdx);
+pois.sort((a, b) => SEG_ORDER.indexOf(a.seg) - SEG_ORDER.indexOf(b.seg) || a.segIdx - b.segIdx);
 
 // ---- photo enrichment (no API keys needed) ----
 // sources: OSM `image`/`wikimedia_commons` tags -> Commons FilePath;
@@ -421,9 +450,9 @@ async function detourFor(p) {
     // candidate junctions: the snapped point plus samples ~±7km along the trail —
     // the geometrically nearest trail point often isn't the best routable one
     const candIdxs = [-240, -180, -120, -80, -40, 0, 40, 80, 120, 180, 240].map(d =>
-      Math.max(0, Math.min(TRAIL.length - 1, Math.round(p.trailIdx + d))),
+      Math.max(0, Math.min(SEGMENTS[p.seg].length - 1, Math.round(p.segIdx + d))),
     );
-    const cands = [...new Set(candIdxs)].map(positionAt);
+    const cands = [...new Set(candIdxs)].map(i => positionAt(p.seg, i));
     // phase 1: distance matrix from every junction to the POI -> pick the best
     const mj = await valhallaGet('sources_to_targets', {
       sources: cands.map(c => ({ lat: c.lat, lon: c.lon })),

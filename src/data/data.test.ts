@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { findCandidateByName, kmAt, setActiveTrek } from '../lib/trail';
-import { TREK_LIST, trekData } from '../lib/treks';
+import { findCandidateByName, kmAt, setActiveTrek, TRAIL } from '../lib/trail';
+import { routeEnds, TREK_LIST, trekData } from '../lib/treks';
 
 // Sanity checks on the pre-generated data shipped with the app — catches a bad
 // re-run of scripts/fetch-*.mjs before it reaches the UI. Checks are relative to
@@ -18,10 +18,11 @@ const groundKm = (a: { lat: number; lon: number }, b: { lat: number; lon: number
   Math.hypot(a.lat - b.lat, (a.lon - b.lon) * Math.cos((a.lat * Math.PI) / 180)) * 111.32;
 
 for (const trek of TREK_LIST) {
-  const trailData = trekData(trek.id).trail;
+  const net = trekData(trek.id).network;
   const poiData = trekData(trek.id).pois;
-  const lats = trailData.map(p => p.lat);
-  const lons = trailData.map(p => p.lon);
+  const allPoints = Object.values(net.segments).flat();
+  const lats = allPoints.map(p => p.lat);
+  const lons = allPoints.map(p => p.lon);
   // a degree of longitude shrinks toward the poles, so widen its pad to match
   const lonPad = DETOUR_PAD_DEG / Math.cos((Math.max(...lats.map(Math.abs)) * Math.PI) / 180);
   const bbox = {
@@ -31,34 +32,57 @@ for (const trek of TREK_LIST) {
     lonMax: Math.max(...lons) + lonPad,
   };
 
-  describe(`${trek.id}/trail.json`, () => {
-    it('is a densified polyline starting at km 0', () => {
-      expect(trailData.length).toBeGreaterThan(1);
-      expect(trailData[0].cumDistKm).toBe(0);
-      for (let i = 1; i < trailData.length; i++) {
-        const step = trailData[i].cumDistKm - trailData[i - 1].cumDistKm;
-        expect(step).toBeGreaterThanOrEqual(0);
-        expect(step).toBeLessThanOrEqual(MAX_STEP_KM);
+  describe(`${trek.id}/network.json`, () => {
+    it('has densified segments that each start at km 0', () => {
+      for (const [id, pts] of Object.entries(net.segments)) {
+        expect(pts.length, id).toBeGreaterThan(1);
+        expect(pts[0].cumDistKm, id).toBe(0);
+        for (let i = 1; i < pts.length; i++) {
+          const step = pts[i].cumDistKm - pts[i - 1].cumDistKm;
+          expect(step).toBeGreaterThanOrEqual(0);
+          expect(step).toBeLessThanOrEqual(MAX_STEP_KM);
+        }
       }
     });
 
-    it('runs from the trek’s start town to its end town', () => {
-      setActiveTrek(trek.id);
-      const total = trailData[trailData.length - 1].cumDistKm;
-      const from = findCandidateByName(trek.from);
-      const to = findCandidateByName(trek.to);
-      expect(from, trek.from).toBeDefined();
-      expect(to, trek.to).toBeDefined();
-      expect(kmAt(from!.trailIdx)).toBeLessThan(TRAILHEAD_KM);
-      expect(total - kmAt(to!.trailIdx)).toBeLessThan(TRAILHEAD_KM);
-      // trailIdx can be stale if trail.json was rebuilt without pois.json, so
-      // also check the line's actual end points against the towns on the map
-      expect(groundKm(trailData[0], from!)).toBeLessThan(TRAILHEAD_KM);
-      expect(groundKm(trailData[trailData.length - 1], to!)).toBeLessThan(TRAILHEAD_KM);
+    it('joins each route’s and variant’s segments end to end', () => {
+      for (const r of [...net.routes, ...net.variants]) {
+        for (const id of r.path) expect(net.segments[id], `${r.id}: ${id}`).toBeDefined();
+        for (let i = 1; i < r.path.length; i++)
+          expect(groundKm(net.segments[r.path[i - 1]].at(-1)!, net.segments[r.path[i]][0])).toBeLessThan(0.001);
+      }
+      for (const v of net.variants) {
+        // a variant leaves and rejoins its route where the replaced segments do
+        expect(groundKm(net.segments[v.path[0]][0], net.segments[v.replaces[0]][0])).toBeLessThan(0.001);
+        expect(groundKm(net.segments[v.path.at(-1)!].at(-1)!, net.segments[v.replaces.at(-1)!].at(-1)!)).toBeLessThan(0.001);
+      }
     });
 
+    it('lists only variants named in the trek config', () => {
+      const listed = new Set((trek.variants ?? []).map(v => v.id));
+      for (const v of net.variants) expect(listed.has(v.id), v.id).toBe(true);
+    });
+
+    for (const route of trek.routes) {
+      it(`runs route ${route.id} from its start town to its end town`, () => {
+        setActiveTrek(trek.id, route.id);
+        const ends = routeEnds(trek, route.id);
+        const total = TRAIL[TRAIL.length - 1].cumDistKm;
+        const from = findCandidateByName(ends.from);
+        const to = findCandidateByName(ends.to);
+        expect(from, ends.from).toBeDefined();
+        expect(to, ends.to).toBeDefined();
+        expect(kmAt(from!.trailIdx)).toBeLessThan(TRAILHEAD_KM);
+        expect(total - kmAt(to!.trailIdx)).toBeLessThan(TRAILHEAD_KM);
+        // POI positions can be stale if network.json was rebuilt without pois.json,
+        // so also check the line's actual end points against the towns on the map
+        expect(groundKm(TRAIL[0], from!)).toBeLessThan(TRAILHEAD_KM);
+        expect(groundKm(TRAIL[TRAIL.length - 1], to!)).toBeLessThan(TRAILHEAD_KM);
+      });
+    }
+
     it('has valid coordinates and elevations', () => {
-      for (const p of trailData) {
+      for (const p of allPoints) {
         expect(Math.abs(p.lat)).toBeLessThanOrEqual(90);
         expect(Math.abs(p.lon)).toBeLessThanOrEqual(180);
         // catches DEM no-data values such as -32768 or 32767
@@ -79,10 +103,11 @@ for (const trek of TREK_LIST) {
       }
     });
 
-    it('references in-bounds trail positions and non-negative distances', () => {
+    it('references in-bounds segment positions and non-negative distances', () => {
       for (const p of poiData) {
-        expect(p.trailIdx).toBeGreaterThanOrEqual(0);
-        expect(p.trailIdx).toBeLessThanOrEqual(trailData.length - 1);
+        expect(net.segments[p.seg], `${p.id} on ${p.seg}`).toBeDefined();
+        expect(p.segIdx).toBeGreaterThanOrEqual(0);
+        expect(p.segIdx).toBeLessThanOrEqual(net.segments[p.seg].length - 1);
         expect(p.distToTrailM).toBeGreaterThanOrEqual(0);
         expect(Number.isFinite(p.lat)).toBe(true);
         expect(Number.isFinite(p.lon)).toBe(true);
@@ -107,7 +132,7 @@ for (const trek of TREK_LIST) {
 
   describe(`treks/${trek.id}.json`, () => {
     it('has its generated data and a usable config', () => {
-      expect(trailData, 'src/data/<id>/trail.json').toBeDefined();
+      expect(net, 'src/data/<id>/network.json').toBeDefined();
       expect(poiData, 'src/data/<id>/pois.json').toBeDefined();
       expect(trek.routes.length).toBeGreaterThan(0);
       expect(['imperial', 'metric']).toContain(trek.units);
@@ -118,7 +143,7 @@ for (const trek of TREK_LIST) {
   describe(`${trek.id} default itinerary towns`, () => {
     it('resolves every default stop name to a candidate', () => {
       setActiveTrek(trek.id);
-      for (const name of trek.defaultStops) {
+      for (const name of routeEnds(trek).defaultStops) {
         expect(findCandidateByName(name), name).toBeDefined();
       }
     });

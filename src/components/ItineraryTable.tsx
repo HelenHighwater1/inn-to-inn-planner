@@ -3,10 +3,29 @@ import { usePlanner } from '../store';
 import { deriveDays } from '../lib/itinerary';
 import { PrintMap } from './PrintMap';
 import { ElevationProfile } from './ElevationProfile';
-import { distilleriesNear, distilleryPois, fmtKm, fmtM, lunchPois, POIS, type Poi } from '../lib/trail';
+import {
+  activeTrek,
+  availableVariants,
+  distilleriesNear,
+  distilleryPois,
+  fmtKm,
+  fmtM,
+  lunchPois,
+  POIS,
+  variantsBetween,
+  type Poi,
+} from '../lib/trail';
+import { variantDeltaKm } from '../lib/network';
 import { TREKS } from '../lib/treks';
 
 const ICONS = {
+  route: (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="6" cy="19" r="3" />
+      <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+      <circle cx="18" cy="5" r="3" />
+    </svg>
+  ),
   mountain: (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
       <path d="m8 3 4 8 5-5 5 15H2L8 3z" />
@@ -64,7 +83,9 @@ export function ItineraryTable() {
   const imperial = usePlanner(s => s.imperial);
   const selected = usePlanner(s => s.selected);
   const trek = usePlanner(s => s.trek);
+  const chosenVariants = usePlanner(s => s.variants);
   const meta = TREKS[trek];
+  const offered = availableVariants();
   const [adding, setAdding] = useState<string | null>(null);
   const [profileFor, setProfileFor] = useState<string | null>(null);
   const {
@@ -78,6 +99,7 @@ export function ItineraryTable() {
     removeExtra,
     setHoverPois,
     setLunch,
+    toggleVariant,
   } = usePlanner.getState();
 
   const days = deriveDays(stops, restAt, skipped);
@@ -208,6 +230,29 @@ export function ItineraryTable() {
             {nights} night{nights === 1 ? '' : 's'}
           </span>
         </div>
+        {offered.length > 0 && (
+          <div className="variant-opts" role="group" aria-label="Route variants">
+            <span className="variant-opts-label">Variants</span>
+            {offered.map(v => {
+              const on = chosenVariants.includes(v.id);
+              const d = variantDeltaKm(activeTrek().network, v);
+              return (
+                <button
+                  key={v.id}
+                  className={`variant-opt${on ? ' on' : ''}`}
+                  aria-pressed={on}
+                  onClick={() => toggleVariant(v.id)}
+                >
+                  {v.name}
+                  <span className="variant-delta">
+                    {d >= 0 ? '+' : '−'}
+                    {fmtKm(Math.abs(d), imperial)}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       <div className="day-cards">
@@ -339,6 +384,12 @@ export function ItineraryTable() {
                     {fmtKm(lodge.detour.distM / 1000, imperial)} each way off trail
                   </span>
                 )}
+                {variantsBetween(seg.from.trailIdx, seg.to.trailIdx).map(v => (
+                  <span key={v.id} className="meta via">
+                    {ICONS.route}
+                    Via {v.name}
+                  </span>
+                ))}
                 {tags.map(t => (
                   <span key={t} className="tag">
                     {t}
@@ -347,6 +398,7 @@ export function ItineraryTable() {
               </div>
               {profileFor === seg.key && !isCab && (
                 <ElevationProfile
+                  key={chosenVariants.join()} // same indices can cover a different path after a variant switch
                   fromIdx={seg.from.trailIdx}
                   toIdx={seg.to.trailIdx}
                   imperial={imperial}

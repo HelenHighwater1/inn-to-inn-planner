@@ -1,4 +1,12 @@
-import { trekData, type Trek, type TrekId } from './treks';
+import {
+  pathSegments,
+  poisOnPath,
+  resolvePath,
+  routeVariants,
+  type ResolvedPath,
+  type Variant,
+} from './network';
+import { routeOf, trekData, type Trek, type TrekId } from './treks';
 
 export interface TrailPoint {
   lat: number;
@@ -40,6 +48,10 @@ const candidateStops = (pois: Poi[]) =>
 // swaps them in place so every importer sees the current trek's data. They are
 // empty until the store activates the first trek (after its data has loaded).
 let active: Trek | null = null;
+let plan: { route: string; variants: string[]; path: ResolvedPath } | null = null;
+/** Lodging within this along-trail distance of a stop counts as that night's lodging. */
+export const LODGING_SNAP_KM = 3;
+
 export let TRAIL: TrailPoint[] = [];
 export let POIS: Poi[] = [];
 export let TRAIL_KM = 0;
@@ -50,11 +62,49 @@ export const activeTrek = (): Trek => {
   return active;
 };
 
-/** Make a loaded trek the active dataset (see loadTrekData). */
-export function setActiveTrek(id: TrekId): void {
+/** The walked route, chosen variants, and flattened path of the active trek. */
+export const activePlan = () => {
+  if (!plan) throw new Error('no active trek; call setActiveTrek() first');
+  return plan;
+};
+
+/** Variants the active route offers: config-listed ones whose segments are on it. */
+export const availableVariants = (): Variant[] =>
+  routeVariants(activeTrek().network, activePlan().route, (activeTrek().variants ?? []).map(v => v.id));
+
+/** Where each chosen variant lies on the active path, as a trail-index range. */
+export function activeVariantSpans(): { variant: Variant; from: number; to: number }[] {
+  const net = activeTrek().network;
+  const { variants, path } = activePlan();
+  return net.variants
+    .filter(v => variants.includes(v.id))
+    .map(v => {
+      const last = v.path[v.path.length - 1];
+      return { variant: v, from: path.offsets[v.path[0]], to: path.offsets[last] + net.segments[last].length - 1 };
+    });
+}
+
+/** Chosen variants a stretch of trail between two indices walks part of. */
+export const variantsBetween = (a: number, b: number): Variant[] =>
+  activeVariantSpans()
+    .filter(s => s.from < Math.max(a, b) && s.to > Math.min(a, b))
+    .map(s => s.variant);
+
+/**
+ * Make a loaded trek the active dataset (see loadTrekData), walking `route`
+ * (default: the first) with the given variants swapped in.
+ */
+export function setActiveTrek(id: TrekId, route?: string, variants: string[] = []): void {
   active = trekData(id);
-  TRAIL = active.trail;
-  POIS = active.pois;
+  const routeId = routeOf(active, route).id;
+  const allowed = new Set((active.variants ?? []).map(v => v.id));
+  const chosen = variants.filter(v => allowed.has(v));
+  const path = resolvePath(active.network, pathSegments(active.network, routeId, chosen));
+  // keep only variants that actually landed on the path (others may not be on this route)
+  const applied = chosen.filter(v => active!.network.variants.find(x => x.id === v)?.path.every(s => s in path.offsets));
+  plan = { route: routeId, variants: applied, path };
+  TRAIL = path.trail;
+  POIS = poisOnPath(active.pois, path);
   TRAIL_KM = TRAIL[TRAIL.length - 1].cumDistKm;
   CANDIDATE_STOPS = candidateStops(POIS);
 }

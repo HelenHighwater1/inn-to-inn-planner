@@ -19,7 +19,7 @@ describe('loadTrekData', () => {
     vi.doUnmock('../data/great-glen-way/pois.json');
     const trek = await loadTrekData('great-glen-way');
     expect(isTrekLoaded('great-glen-way')).toBe(true);
-    expect(trek.trail.length).toBeGreaterThan(1000);
+    expect(trek.network.segments.main.length).toBeGreaterThan(1000);
     expect(trek.pois.length).toBeGreaterThan(0);
   });
 });

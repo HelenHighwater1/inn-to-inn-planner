@@ -1,15 +1,32 @@
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
 import { TrailMap } from './components/TrailMap';
 import { ItineraryTable, PrintSheet } from './components/ItineraryTable';
 import { usePlanner } from './store';
-import { TREK_LIST, TREKS } from './lib/treks';
+import { isReversible, routeEnds, TREK_LIST, TREKS } from './lib/treks';
 import './App.css';
 
-function TrekPicker() {
-  const trek = usePlanner(s => s.trek);
-  const setTrek = usePlanner(s => s.setTrek);
-  const trekError = usePlanner(s => s.trekError);
-  const pendingTrek = usePlanner(s => s.pendingTrek);
+interface PickerOption {
+  id: string;
+  name: string;
+  sub?: string;
+}
+
+/** A dropdown listbox in the header: the trek picker, and the route picker when a trek has several. */
+function Picker({
+  label,
+  value,
+  options,
+  onPick,
+  notice,
+  pending,
+}: {
+  label: string;
+  value: string;
+  options: PickerOption[];
+  onPick: (id: string) => void;
+  notice?: ReactNode; // shown under the button while the menu is closed
+  pending?: string | null; // an option picked but still loading
+}) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -56,12 +73,11 @@ function TrekPicker() {
         onClick={() => setOpen(o => !o)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-busy={!!pendingTrek}
-        title={pendingTrek ? `Opening the ${TREKS[pendingTrek].name}…` : undefined}
+        aria-busy={!!pending}
       >
-        {/* a picked trek shows at once, with a spinner until its data arrives */}
-        {TREKS[pendingTrek ?? trek].name}
-        {pendingTrek ? (
+        {/* a picked option shows at once, with a spinner until its data arrives */}
+        {options.find(o => o.id === (pending ?? value))?.name}
+        {pending ? (
           <span className="trek-spinner" aria-hidden="true" />
         ) : (
           <svg
@@ -79,42 +95,80 @@ function TrekPicker() {
           </svg>
         )}
       </button>
-      {trekError && !open && (
-        <span className="trek-error" role="alert">
-          <span>Couldn't open the {TREKS[trekError].name}. Check your connection.</span>
-          <button onClick={() => setTrek(trekError)}>Try again</button>
-          <button aria-label="Dismiss" onClick={() => setTrek(trek)}>
-            ×
-          </button>
-        </span>
-      )}
+      {!open && notice}
       {open && (
         <span
           className="trek-menu"
           role="listbox"
-          aria-label="Scottish Highland treks"
+          aria-label={label}
           onKeyDown={onMenuKeyDown}
         >
-          {TREK_LIST.map(t => (
+          {options.map(o => (
             <button
-              key={t.id}
+              key={o.id}
               role="option"
-              aria-selected={t.id === trek}
-              className={`trek-opt${t.id === trek ? ' on' : ''}`}
+              aria-selected={o.id === value}
+              className={`trek-opt${o.id === value ? ' on' : ''}`}
               onClick={() => {
-                setTrek(t.id);
+                onPick(o.id);
                 setOpen(false);
               }}
             >
-              <span className="trek-opt-name">{t.name}</span>
-              <span className="trek-opt-sub">
-                {t.from} to {t.to}
-              </span>
+              <span className="trek-opt-name">{o.name}</span>
+              {o.sub && <span className="trek-opt-sub">{o.sub}</span>}
             </button>
           ))}
         </span>
       )}
     </span>
+  );
+}
+
+function TrekPicker() {
+  const trek = usePlanner(s => s.trek);
+  const setTrek = usePlanner(s => s.setTrek);
+  const trekError = usePlanner(s => s.trekError);
+  const pendingTrek = usePlanner(s => s.pendingTrek);
+  return (
+    <Picker
+      label="Scottish Highland treks"
+      value={trek}
+      options={TREK_LIST.map(t => ({ id: t.id, name: t.name, sub: `${t.from} to ${t.to}` }))}
+      onPick={id => void setTrek(id)}
+      pending={pendingTrek}
+      notice={
+        trekError && (
+          <span className="trek-error" role="alert">
+            <span>Couldn't open the {TREKS[trekError].name}. Check your connection.</span>
+            <button onClick={() => setTrek(trekError)}>Try again</button>
+            {/* re-picking the open trek clears the error */}
+            <button aria-label="Dismiss" onClick={() => setTrek(trek)}>
+              ×
+            </button>
+          </span>
+        )
+      }
+    />
+  );
+}
+
+/** Second step after the trek: which of its routes to walk. Hidden for one-route treks. */
+function RoutePicker() {
+  const trek = usePlanner(s => s.trek);
+  const route = usePlanner(s => s.route);
+  const setRoute = usePlanner(s => s.setRoute);
+  const meta = TREKS[trek];
+  if (meta.routes.length < 2) return null;
+  return (
+    <Picker
+      label={`${meta.name} routes`}
+      value={route}
+      options={meta.routes.map(r => {
+        const ends = routeEnds(meta, r.id);
+        return { id: r.id, name: r.name, sub: `${ends.from} to ${ends.to}` };
+      })}
+      onPick={setRoute}
+    />
   );
 }
 
@@ -125,7 +179,9 @@ export default function App() {
   const reversed = usePlanner(s => s.reversed);
   const toggleDirection = usePlanner(s => s.toggleDirection);
   const trek = usePlanner(s => s.trek);
+  const route = usePlanner(s => s.route);
   const meta = TREKS[trek];
+  const ends = routeEnds(meta, route);
 
   useEffect(() => {
     document.title = `${meta.name} — Inn-to-Inn Planner`;
@@ -149,13 +205,15 @@ export default function App() {
             <div className="brand-title">Choose a Scottish Highland Trek:</div>
             <div className="brand-sub">
               <TrekPicker />
+              <RoutePicker />
               <span className="brand-sub-rest">
-                Inn-to-inn planner · {reversed ? `${meta.to} to ${meta.from}` : `${meta.from} to ${meta.to}`}
+                Inn-to-inn planner · {reversed ? `${ends.to} to ${ends.from}` : `${ends.from} to ${ends.to}`}
               </span>
             </div>
           </div>
         </div>
         <div className="header-controls">
+          {isReversible(meta) && (
           <button
             className="dir-btn"
             onClick={toggleDirection}
@@ -180,6 +238,7 @@ export default function App() {
             </svg>
             <span>{reversed ? meta.direction.reverse : meta.direction.forward}</span>
           </button>
+          )}
           <button className="print-btn" onClick={() => window.print()} aria-label="Print itinerary">
             <svg
               width="16"
@@ -236,7 +295,7 @@ export default function App() {
         </div>
       </header>
       <main>
-        <TrailMap key={trek} />
+        <TrailMap key={`${trek}:${route}`} />
         <aside aria-label="Itinerary">
           <ItineraryTable />
           <PrintSheet />

@@ -28,7 +28,7 @@ function withPaths(cfg) {
   const id = cfg.id;
   return {
     ...cfg,
-    trailOut: `src/data/${id}/trail.json`,
+    networkOut: `src/data/${id}/network.json`,
     poisOut: `src/data/${id}/pois.json`,
     rawRel: `data/raw/${id}-rel.json`,
     rawWays: `data/raw/${id}-ways.json`,
