@@ -53,6 +53,12 @@ header {
   gap: 14px;
 }
 
+.brand-logo {
+  display: block;
+  height: 45px;
+  width: auto;
+}
+
 .brand-text {
   display: flex;
   flex-direction: column;
@@ -1443,7 +1449,7 @@ aside {
     min-width: 0;
   }
 
-  .brand > svg,
+  .brand-logo,
   .brand-title {
     display: none;
   }

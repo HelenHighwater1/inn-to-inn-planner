@@ -131,7 +131,7 @@ function TrekPicker() {
   const pendingTrek = usePlanner(s => s.pendingTrek);
   return (
     <Picker
-      label="Scottish Highland treks"
+      label="Treks"
       value={trek}
       options={TREK_LIST.map(t => ({ id: t.id, name: t.name, sub: `${t.from} to ${t.to}` }))}
       onPick={id => void setTrek(id)}
@@ -191,18 +191,9 @@ export default function App() {
     <div className="app">
       <header>
         <div className="brand">
-          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <circle cx="18" cy="18" r="17" fill="#2E4B3C" />
-            <path d="M6 25 L13 15 L17 20 L22 12 L30 25 Z" fill="#FBF9F4" />
-            <path
-              d="M8 28 C13 26 17 29 22 27 C25 26 27 27 29 27"
-              stroke="#C47F1E"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-          </svg>
+          <img className="brand-logo" src="/brand/muddy-boot.png" alt="" width="62" height="45" />
           <div className="brand-text">
-            <div className="brand-title">Choose a Scottish Highland Trek:</div>
+            <div className="brand-title">Choose a trek:</div>
             <div className="brand-sub">
               <TrekPicker />
               <RoutePicker />
