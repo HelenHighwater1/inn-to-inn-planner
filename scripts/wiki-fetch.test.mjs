@@ -29,6 +29,14 @@ describe('fetchWikiJson', () => {
     expect(waits).toEqual([7000, 4000]); // the server's 7 s, then the second backoff step
   });
 
+  it('waits until a Retry-After given as an HTTP date', async () => {
+    const waits = [];
+    const { fetch } = scripted([{ status: 429, retryAfter: 'Thu, 31 Dec 2026 17:00:30 GMT' }, { body: { ok: 1 } }]);
+    const now = () => Date.parse('2026-12-31T17:00:00Z');
+    await fetchWikiJson('u', { fetch, sleep: async ms => waits.push(ms), now });
+    expect(waits).toEqual([30000]);
+  });
+
   it('treats an API error body or a network failure as a failed attempt', async () => {
     const { fetch } = scripted([
       { body: { error: { code: 'ratelimited', info: 'slow down' } } },
