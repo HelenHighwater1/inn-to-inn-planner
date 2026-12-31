@@ -11,7 +11,7 @@ Built with React, TypeScript, Vite, and [MapLibre GL](https://maplibre.org/). Al
 - Add stops from a town or inn popup on the map (or the + Add picker); drag numbered pins to adjust them
 - Per-day itinerary cards with distance, elevation gain, and lunch-stop counts
 - POI layers for towns, lodging, food, and distilleries — enriched with website links, images (OSM / Wikimedia / Wikipedia / site metadata), and contact info
-- Pick lodging and lunch straight from map popups: a hotel within ~3 km of a stop becomes that stop's lodging (replacing any earlier pick, with a nights stepper) instead of adding a new stop — includes manually added off-trail options (`data/manual-pois.<trek>.json`); a food spot in the middle 50% of a day can be chosen as that day's lunch
+- Pick lodging and lunch straight from map popups: a hotel within ~3 km of a stop becomes that stop's lodging (replacing any earlier pick, with a nights stepper) instead of adding a new stop — includes hand-added off-trail options (`add` in `data/overrides.<trek>.json`); a food spot in the middle 50% of a day can be chosen as that day's lunch
 - Trails with several routes get a route picker; config-listed variants (e.g. a high-level alternative) show as chips with their distance difference and as dashed lines on the map with a "Walk this way" popup
 - Miles/feet ↔ km/meters unit toggle
 - Itinerary state persists in the URL hash (shareable links carry the trek id)
@@ -33,6 +33,8 @@ Trail and POI data are pre-generated into `src/data/<trek>/` so the app is fully
 node scripts/fetch-trail.mjs <trek>   # OSM relations -> src/data/<trek>/network.json
 node scripts/fetch-pois.mjs <trek>    # Overpass POIs near trail -> src/data/<trek>/pois.json
 ```
+
+Each POI fetch also writes `data/review/<trek>.md`: what changed against the previous `pois.json` (added, removed, and changed POIs with OSM links, including walking routes and distance to the trail), websites or photos that look like gambling spam (a lapsed domain), and overrides that no longer match anything. Read it before committing new data. Vetting decisions live in `data/overrides.<trek>.json` and apply on every fetch: `exclude` drops a POI, `keep` keeps one beyond the distance catchment, `edit` patches fields (`null` removes one, e.g. a hijacked website; to move a POI, exclude it and add it instead), and `add` adds POIs OSM lacks. Entries are keyed by POI id, such as `n123`, with a reason.
 
 `network.json` holds the trail as segments cut where variants and joining routes meet it, plus each route and variant as a list of those segments; each POI records its position on a segment. `<trek>` is `speyside` (OSM relation 1026251) or `great-glen-way` (relation 126572); it defaults to `speyside`.
 

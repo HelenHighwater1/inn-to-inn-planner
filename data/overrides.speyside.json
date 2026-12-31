@@ -1,0 +1,24 @@
+{
+  "edit": {
+    "n1789140065": {
+      "website": null,
+      "imageUrl": null,
+      "reason": "aberlourgardens.co.uk now serves an offshore casino page"
+    },
+    "n4038953054": {
+      "website": null,
+      "imageUrl": null,
+      "reason": "greystonesbandb.com now serves a gambling site; its photo was a slot-machine image"
+    }
+  },
+  "add": [
+    {
+      "name": "Old Manse of Craggan",
+      "kind": "accommodation",
+      "subtype": "bed_and_breakfast",
+      "lat": 57.3746518,
+      "lon": -3.3512146,
+      "website": "https://oldmanseofcraggan.co.uk/"
+    }
+  ]
+}

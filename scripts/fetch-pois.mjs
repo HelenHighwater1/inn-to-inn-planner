@@ -6,6 +6,7 @@
 //   node scripts/fetch-pois.mjs [trek] [--refetch]
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { applyEdits, diffPois, manualId, normalizeOverrides, reviewMarkdown, staleOverrides } from './poi-review.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { trekArg } from './treks.config.mjs';
@@ -156,6 +157,11 @@ function webUrl(v) {
 const raw = await loadRaw();
 console.log(`${raw.elements.length} raw OSM elements`);
 
+// hand-kept vetting decisions, applied on every fetch (see poi-review.mjs)
+const OVERRIDES = join(ROOT, TREK.overrides);
+const overrides = normalizeOverrides(existsSync(OVERRIDES) ? JSON.parse(readFileSync(OVERRIDES, 'utf8')) : {});
+const fetched = new Set(); // every POI id the query returned, for spotting stale overrides
+
 // collapse a distillery's base name so its site polygon, entrance node, and
 // visitor-centre POIs ("Cardhu Distillery Bar", "Speyburn") merge into one
 const baseName = n =>
@@ -174,6 +180,9 @@ for (const e of raw.elements) {
   if (!c) continue;
   const lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon;
   if (lat == null || lon == null) continue;
+  const id = `${e.type[0]}${e.id}`;
+  fetched.add(id);
+  if (overrides.exclude[id]) continue;
   const key = `${c.kind}:${nameOf(e.tags ?? {}) ?? `${e.type}${e.id}`}`;
   if (c.kind === 'town' && seen.has(key)) continue; // dedupe town labels
   seen.add(key);
@@ -181,7 +190,7 @@ for (const e of raw.elements) {
   const { seg, fracIdx, distM } = hit;
   // distilleries get a wider net — they're detour destinations, not just on-trail stops
   const maxM = c.kind === 'distillery' ? 5000 : MAX_DIST_M;
-  if (distM > maxM) continue;
+  if (distM > maxM && !overrides.keep[id]) continue;
   const alt = altPositions(hit, maxM);
   const t = e.tags ?? {};
   const fb = t['contact:facebook'] ?? t.facebook;
@@ -196,7 +205,7 @@ for (const e of raw.elements) {
   const popular =
     c.kind === 'distillery' && !!(t.tourism || website || t.wikipedia || t.wikidata);
   const poi = {
-    id: `${e.type[0]}${e.id}`,
+    id,
     name: nameOf(t),
     kind: c.kind,
     subtype: c.subtype,
@@ -228,29 +237,26 @@ for (const e of raw.elements) {
   }
   pois.push(poi);
 }
-// manual additions: POIs missing from OSM or beyond the distance catchment
-const MANUAL = join(ROOT, TREK.manualPois);
-if (existsSync(MANUAL)) {
-  for (const m of JSON.parse(readFileSync(MANUAL, 'utf8'))) {
-    const hit = nearestOnTrail(m.lat, m.lon);
-    const { seg, fracIdx, distM } = hit;
-    const alt = altPositions(hit, MAX_DIST_M);
-    pois.push({
-      id: m.id ?? `m-${m.name.toLowerCase().replace(/\W+/g, '-')}`,
-      name: m.name,
-      kind: m.kind,
-      subtype: m.subtype,
-      lat: m.lat,
-      lon: m.lon,
-      seg,
-      segIdx: +fracIdx.toFixed(1),
-      distToTrailM: Math.round(distM),
-      ...(alt.length ? { alt } : {}),
-      ...(m.phone ? { phone: m.phone } : {}),
-      ...(m.website ? { website: m.website } : {}),
-      ...(m.imageUrl ? { imageUrl: m.imageUrl } : {}),
-    });
-  }
+// added by hand: POIs missing from OSM or beyond the distance catchment
+for (const m of overrides.add) {
+  const hit = nearestOnTrail(m.lat, m.lon);
+  const { seg, fracIdx, distM } = hit;
+  const alt = altPositions(hit, MAX_DIST_M);
+  pois.push({
+    id: manualId(m),
+    name: m.name,
+    kind: m.kind,
+    subtype: m.subtype,
+    lat: m.lat,
+    lon: m.lon,
+    seg,
+    segIdx: +fracIdx.toFixed(1),
+    distToTrailM: Math.round(distM),
+    ...(alt.length ? { alt } : {}),
+    ...(m.phone ? { phone: m.phone } : {}),
+    ...(m.website ? { website: m.website } : {}),
+    ...(m.imageUrl ? { imageUrl: m.imageUrl } : {}),
+  });
 }
 
 pois.sort((a, b) => SEG_ORDER.indexOf(a.seg) - SEG_ORDER.indexOf(b.seg) || a.segIdx - b.segIdx);
@@ -403,6 +409,7 @@ async function enrichImages(list) {
 
 await enrichFromWikidata(pois);
 await enrichImages(pois);
+applyEdits(pois, overrides.edit); // after enrichment, so an edit can clear a bad photo
 console.log('with photos:', pois.filter(p => p.imageUrl).length);
 const counts = pois.reduce((m, p) => ((m[p.kind] = (m[p.kind] || 0) + 1), m), {});
 console.log(`kept ${pois.length} POIs within ${MAX_DIST_M}m:`, counts);
@@ -502,5 +509,22 @@ console.log();
 writeFileSync(DETOUR_CACHE, JSON.stringify(detourCache));
 console.log('with detour routes:', pois.filter(p => p.detour).length);
 
+// review report: what this fetch changed against the data it replaces
+const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
+const REVIEW = join(ROOT, TREK.review);
+mkdirSync(dirname(REVIEW), { recursive: true });
+writeFileSync(
+  REVIEW,
+  reviewMarkdown({
+    trekName: TREK.name,
+    trekId: TREK.id,
+    osmBase: raw.osm3s?.timestamp_osm_base,
+    pois,
+    prev,
+    diff: diffPois(prev ?? [], pois),
+    stale: staleOverrides(overrides, pois, fetched),
+  }),
+);
+
 writeFileSync(OUT, JSON.stringify(pois));
-console.log(`wrote ${OUT}`);
+console.log(`wrote ${OUT}; review the changes in ${TREK.review}`);
