@@ -1335,9 +1335,18 @@ aside {
     height: 340px;
   }
 
+  /* stop short of the fit button; chips that don't fit scroll sideways */
   .map-chips {
     left: 12px;
     top: 12px;
+    max-width: calc(100% - 80px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .map-chip {
+    flex-shrink: 0;
   }
 
   .map-chips-label {
@@ -1346,6 +1355,8 @@ aside {
 
   .map-chip {
     height: 40px;
+    padding: 0 9px;
+    gap: 6px;
   }
 
   .map-zoom {
