@@ -3,7 +3,7 @@
   "name": "Camino Inglés",
   "country": ["ES"],
   "language": "gl",
-  "units": "metric",
+  "units": "imperial",
   "from": "Ferrol",
   "to": "Santiago de Compostela",
   "direction": { "forward": "To Santiago", "reverse": "From Santiago" },
