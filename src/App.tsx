@@ -76,7 +76,7 @@ function Picker({
         aria-busy={!!pending}
       >
         {/* a picked option shows at once, with a spinner until its data arrives */}
-        {options.find(o => o.id === (pending ?? value))?.name}
+        <span className="trek-btn-name">{options.find(o => o.id === (pending ?? value))?.name}</span>
         {pending ? (
           <span className="trek-spinner" aria-hidden="true" />
         ) : (
