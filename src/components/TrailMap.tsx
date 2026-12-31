@@ -239,7 +239,8 @@ export function TrailMap() {
       body.appendChild(a);
     }
     el.appendChild(body);
-    const card = googleCard(poi);
+    // a card that fails leaves only the link, which needs no more than the usual width
+    const card = googleCard(poi, () => popup.setMaxWidth('280px'));
     if (card) el.appendChild(card);
 
     const st = usePlanner.getState();

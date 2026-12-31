@@ -35,8 +35,10 @@ describe('googleCard', () => {
     vi.resetModules();
     vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', 'test-key');
     const { googleCard } = await import('./google');
-    const card = document.body.appendChild(googleCard({ name: 'The Mash Tun', googlePlaceId: 'ChIJstale' })!);
+    const onFallBack = vi.fn();
+    const card = document.body.appendChild(googleCard({ name: 'The Mash Tun', googlePlaceId: 'ChIJstale' }, onFallBack)!);
     card.querySelector('gmp-place-details')!.dispatchEvent(new Event('gmp-requesterror'));
+    expect(onFallBack).toHaveBeenCalledOnce(); // so the popup can narrow to the link's width
     expect(card.querySelector('gmp-place-details')).toBeNull();
     expect(new URL(card.querySelector('a')!.href).searchParams.get('query_place_id')).toBe('ChIJstale');
     card.remove();

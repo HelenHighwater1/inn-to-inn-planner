@@ -58,8 +58,12 @@ function mapsLink(name: string | null, placeId: string): HTMLAnchorElement {
  * attribution; the card has its own "Open in Maps" button. Without a key, or when
  * the card fails, a link to the place on Google Maps stands in for it. Null when
  * the POI has no place ID. Each card shown is one billed UI Kit request.
+ * `onFallBack` runs when a card that was shown gives way to the link.
  */
-export function googleCard(poi: { name: string | null; googlePlaceId?: string }): HTMLElement | null {
+export function googleCard(
+  poi: { name: string | null; googlePlaceId?: string },
+  onFallBack?: () => void,
+): HTMLElement | null {
   if (!poi.googlePlaceId) return null;
   const link = mapsLink(poi.name, poi.googlePlaceId);
   if (!KEY) return link;
@@ -80,7 +84,10 @@ export function googleCard(poi: { name: string | null; googlePlaceId?: string })
     document.createElement('gmp-place-attribution'),
   );
   // a stale place ID, a refused key or no library: the link replaces the card
-  const fallBack = () => wrap.replaceChildren(link);
+  const fallBack = () => {
+    wrap.replaceChildren(link);
+    onFallBack?.();
+  };
   for (const e of ['gmp-error', 'gmp-requesterror']) details.addEventListener(e, fallBack);
 
   wrap.append(details);
