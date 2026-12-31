@@ -1,0 +1,89 @@
+import { describe, expect, it } from 'vitest';
+import { applyEdits, diffPois, normalizeOverrides, reviewMarkdown, staleOverrides, suspiciousPois } from './poi-review.mjs';
+
+const poi = (id, extra = {}) => ({ id, name: `P ${id}`, kind: 'food', lat: 57, lon: -3, distToTrailM: 100, ...extra });
+
+describe('applyEdits', () => {
+  it('sets fields, removes null ones, and ignores the reason note', () => {
+    const pois = [poi('n1', { website: 'https://spam.example', imageUrl: 'x.png' }), poi('n2')];
+    applyEdits(pois, { n1: { name: 'Real Name', website: null, imageUrl: null, reason: 'domain lapsed' } });
+    expect(pois[0]).toEqual({ id: 'n1', name: 'Real Name', kind: 'food', lat: 57, lon: -3, distToTrailM: 100 });
+    expect(pois[1]).toEqual(poi('n2'));
+  });
+});
+
+describe('diffPois', () => {
+  it('reports added, removed, and changed POIs, ignoring sub-50 m moves', () => {
+    const prev = [poi('n1'), poi('n2', { phone: '1' }), poi('n3'), poi('n4')];
+    const next = [
+      poi('n1', { lat: 57.0003 }), // ~33 m: noise
+      poi('n2', { phone: '2' }),
+      poi('n4', { lat: 57.001 }), // ~111 m
+      poi('n5'),
+    ];
+    const d = diffPois(prev, next);
+    expect(d.added.map(p => p.id)).toEqual(['n5']);
+    expect(d.removed.map(p => p.id)).toEqual(['n3']);
+    expect(d.changed.map(c => [c.poi.id, c.fields.map(f => f.field)])).toEqual([
+      ['n2', ['phone']],
+      ['n4', ['position']],
+    ]);
+    expect(d.changed[0].fields[0]).toMatchObject({ from: '1', to: '2' });
+  });
+
+  it('counts a field that appears or disappears as a change', () => {
+    const d = diffPois([poi('n1', { website: 'https://a.example' })], [poi('n1')]);
+    expect(d.changed[0].fields).toEqual([{ field: 'website', from: 'https://a.example', to: null }]);
+  });
+});
+
+describe('staleOverrides', () => {
+  it('flags entries for POIs that are gone, but not an exclusion OSM still returns', () => {
+    const o = normalizeOverrides({
+      exclude: { n1: 'closed', n9: 'closed' },
+      keep: { n2: 'worth the walk', n8: 'gone' },
+      edit: { n3: { name: 'x' }, n7: { name: 'y' } },
+    });
+    const pois = [poi('n2'), poi('n3')];
+    const fetched = new Set(['n1', 'n2', 'n3']);
+    expect(staleOverrides(o, pois, fetched)).toEqual([
+      { kind: 'exclude', id: 'n9' },
+      { kind: 'keep', id: 'n8' },
+      { kind: 'edit', id: 'n7' },
+    ]);
+  });
+});
+
+describe('suspiciousPois', () => {
+  it('flags gambling-spam websites and photos, not ordinary words that contain the letters', () => {
+    const pois = [
+      poi('n1', { imageUrl: 'https://win88.capital/image/rtpslot.png' }),
+      poi('n2', { website: 'https://site.example/non-gamstop-casinos' }),
+      poi('n3', { website: 'https://alphabetinn.example', imageUrl: 'https://cdn.example/slotted-roof.jpg' }),
+    ];
+    expect(suspiciousPois(pois).map(p => p.id)).toEqual(['n1', 'n2']);
+  });
+});
+
+describe('reviewMarkdown', () => {
+  const base = { trekName: 'Test Way', trekId: 'test', osmBase: '2026-09-26T21:20:34Z', stale: [] };
+
+  it('says there is nothing to compare on a first fetch', () => {
+    const pois = [poi('n1')];
+    const md = reviewMarkdown({ ...base, pois, prev: null, diff: diffPois([], pois) });
+    expect(md).toContain('First fetch');
+    expect(md).not.toContain('## Added');
+  });
+
+  it('lists changes with OSM links, links to check, and stale overrides', () => {
+    const prev = [poi('n1'), poi('w2')];
+    const pois = [poi('n1', { name: 'Renamed' }), poi('r3', { website: 'https://x.example/casino' })];
+    const md = reviewMarkdown({ ...base, pois, prev, diff: diffPois(prev, pois), stale: [{ kind: 'keep', id: 'n8' }] });
+    expect(md).toContain('1 added, 1 removed, 1 changed');
+    expect(md).toContain('[P r3](https://www.openstreetmap.org/relation/3)');
+    expect(md).toContain('[P w2](https://www.openstreetmap.org/way/2)');
+    expect(md).toContain('| name | P n1 | Renamed |');
+    expect(md).toContain('## Links to check');
+    expect(md).toContain('- keep `n8`');
+  });
+});

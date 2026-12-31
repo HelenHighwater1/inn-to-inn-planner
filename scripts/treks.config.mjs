@@ -33,7 +33,8 @@ function withPaths(cfg) {
     rawRel: `data/raw/${id}-rel.json`,
     rawWays: `data/raw/${id}-ways.json`,
     rawPois: `data/raw/${id}-pois-osm.json`,
-    manualPois: `data/manual-pois.${id}.json`,
+    overrides: `data/overrides.${id}.json`,
+    review: `data/review/${id}.md`,
   };
 }
 
