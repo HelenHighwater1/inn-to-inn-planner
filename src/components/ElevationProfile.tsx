@@ -1,19 +1,27 @@
 import { useEffect, useId, useMemo, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { climbTier } from '../lib/colors';
 import { eleAt, fmtKm, fmtM, profileBetween } from '../lib/trail';
 import { usePlanner } from '../store';
 
 const W = 360;
 const H = 92;
 const PAD = { t: 18, r: 8, b: 16, l: 40 };
+// every chart spans at least this much height (~500 ft), so a gentle day looks gentle
+const MIN_RANGE_M = 150;
 
-/** Inline elevation profile for one day's walk, in walked order (distance on x, elevation on y). */
+/**
+ * Inline elevation profile for one day's walk, in walked order (distance on x,
+ * elevation on y), shaded by how much the day climbs.
+ */
 export function ElevationProfile({
   fromIdx,
   toIdx,
+  gainM,
   imperial,
 }: {
   fromIdx: number;
   toIdx: number;
+  gainM: number;
   imperial: boolean;
 }) {
   const pts = useMemo(() => profileBetween(fromIdx, toIdx), [fromIdx, toIdx]);
@@ -27,11 +35,11 @@ export function ElevationProfile({
     if (p.ele < lo) lo = p.ele;
     if (p.ele > hi) hi = p.ele;
   }
-  // near-flat days get a floor on the y range so the line sits mid-chart
-  const mid = (lo + hi) / 2;
-  const half = Math.max((hi - lo) / 2, 5);
-  const y0 = mid - half;
-  const y1 = mid + half;
+  // a day under MIN_RANGE_M of relief sits mid-chart, without dipping below sea level
+  const span = Math.max(hi - lo, MIN_RANGE_M);
+  const y0 = Math.max((lo + hi - span) / 2, Math.min(lo, 0));
+  const y1 = y0 + span;
+  const shade = climbTier(gainM).color;
 
   const base = H - PAD.b;
   const x = (km: number) => PAD.l + (totalKm ? km / totalKm : 0) * (W - PAD.l - PAD.r);
@@ -109,18 +117,18 @@ export function ElevationProfile({
       >
         <defs>
           <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#7c9876" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#7c9876" stopOpacity="0.06" />
+            <stop offset="0%" stopColor={shade} stopOpacity="0.85" />
+            <stop offset="100%" stopColor={shade} stopOpacity="0.25" />
           </linearGradient>
         </defs>
         <path d={area} fill={`url(#${gid})`} />
         <line x1={PAD.l} y1={base} x2={W - PAD.r} y2={base} className="elev-axis" />
         <path d={line} fill="none" className="elev-line" />
         <text x={PAD.l - 5} y={PAD.t - 6} className="elev-lbl" textAnchor="end">
-          {fmtM(hi, imperial)}
+          {fmtM(y1, imperial)}
         </text>
         <text x={PAD.l - 5} y={base + 1} className="elev-lbl" textAnchor="end">
-          {fmtM(lo, imperial)}
+          {fmtM(y0, imperial)}
         </text>
         <text x={PAD.l} y={H - 4} className="elev-lbl">
           0
