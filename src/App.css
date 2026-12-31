@@ -1335,9 +1335,18 @@ aside {
     height: 340px;
   }
 
+  /* stop short of the fit button; chips that don't fit scroll sideways */
   .map-chips {
     left: 12px;
     top: 12px;
+    max-width: calc(100% - 80px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .map-chip {
+    flex-shrink: 0;
   }
 
   .map-chips-label {
@@ -1346,6 +1355,8 @@ aside {
 
   .map-chip {
     height: 40px;
+    padding: 0 9px;
+    gap: 6px;
   }
 
   .map-zoom {
@@ -1415,5 +1426,61 @@ aside {
   .day-icons button {
     width: 44px;
     height: 44px;
+  }
+}
+
+/* phones: the full title would wrap below the header and under the map chips,
+   so the trek picker, which names the trail, stands alone on one line */
+@media (max-width: 560px) {
+  header {
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .brand,
+  .brand-text,
+  .trek-pick {
+    min-width: 0;
+  }
+
+  .brand > svg,
+  .brand-title {
+    display: none;
+  }
+
+  .brand-sub {
+    flex-wrap: nowrap;
+    font-size: 14px;
+  }
+
+  .trek-btn {
+    max-width: 100%;
+    margin: -3px 0;
+    padding: 3px 4px;
+    white-space: nowrap;
+  }
+
+  .trek-btn-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .trek-spinner {
+    flex-shrink: 0;
+  }
+
+  .header-controls {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+
+  .units button {
+    padding: 0 8px;
+  }
+
+  .reset-btn,
+  .dir-btn,
+  .print-btn {
+    width: 38px;
   }
 }
