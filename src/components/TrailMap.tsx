@@ -625,7 +625,7 @@ export function TrailMap() {
         .map(s => ({
           type: 'Feature' as const,
           properties: {
-            color: s.key === selected ? AMBER : dayColor(nums.get(s.key) ?? 1),
+            color: s.key === selected ? AMBER : dayColor(nums.get(s.key) ?? 1, activeTrek().accent),
             sel: s.key === selected,
           },
           geometry: { type: 'LineString' as const, coordinates: trailSlice(s.from.trailIdx, s.to.trailIdx) },

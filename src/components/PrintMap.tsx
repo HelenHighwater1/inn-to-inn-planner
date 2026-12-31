@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GeoJSONSource, Map as MLMap, type LngLatBoundsLike } from 'maplibre-gl';
 import { deriveDays, deriveSegments } from '../lib/itinerary';
-import { POIS, positionAt, trailBounds, trailSlice } from '../lib/trail';
+import { activeTrek, POIS, positionAt, trailBounds, trailSlice } from '../lib/trail';
 import { dayColor, HEATHER, INK, PAPER, PIN_FILL, SKIPPED } from '../lib/colors';
 import { MAP_STYLE } from '../lib/mapStyle';
 import { usePlanner } from '../store';
@@ -139,7 +139,7 @@ export function PrintMap() {
       type: 'FeatureCollection',
       features: segLines
         .filter(({ s }) => !s.skipped)
-        .map(({ s, coords }) => line(coords, { color: dayColor(nums.get(s.key) ?? 1) })),
+        .map(({ s, coords }) => line(coords, { color: dayColor(nums.get(s.key) ?? 1, activeTrek().accent) })),
     });
     (map.getSource('segments-skipped') as GeoJSONSource).setData({
       type: 'FeatureCollection',

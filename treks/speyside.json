@@ -1,6 +1,10 @@
 {
   "id": "speyside",
   "name": "Speyside Way",
+  "region": "Scotland",
+  "tagline": "Whisky country, river to the hills",
+  "emblem": "dram",
+  "accent": "#7B4B2A",
   "country": ["GB"],
   "language": "en",
   "units": "imperial",

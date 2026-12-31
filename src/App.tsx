@@ -1,35 +1,42 @@
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
+import {
+  Fragment,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from 'react';
 import { TrailMap } from './components/TrailMap';
 import { ItineraryTable, PrintSheet } from './components/ItineraryTable';
 import { usePlanner } from './store';
-import { isReversible, routeEnds, TREK_LIST, TREKS } from './lib/treks';
+import { emblemUrl, isReversible, routeEnds, TREK_REGIONS, TREKS, type TrekConfig } from './lib/treks';
 import './App.css';
 
-interface PickerOption {
-  id: string;
-  name: string;
-  sub?: string;
+/** A trek's emblem on a tint of its accent color. */
+function Emblem({ trek }: { trek: TrekConfig }) {
+  return (
+    <span className="trek-emblem" style={{ '--trek-accent': trek.accent } as CSSProperties}>
+      <img src={emblemUrl(trek)} alt="" />
+    </span>
+  );
 }
 
-/** A dropdown listbox in the header: the trek picker, and the route picker when a trek has several. */
-function Picker({
-  label,
-  value,
-  options,
-  onPick,
-  notice,
-  pending,
-}: {
-  label: string;
-  value: string;
-  options: PickerOption[];
-  onPick: (id: string) => void;
-  notice?: ReactNode; // shown under the button while the menu is closed
-  pending?: string | null; // an option picked but still loading
-}) {
+/**
+ * The header's trek dropdown: treks grouped by region, each with its emblem and
+ * tagline, and the open trek's routes as chips under it when it has several.
+ */
+function TrekPicker() {
+  const trek = usePlanner(s => s.trek);
+  const route = usePlanner(s => s.route);
+  const setTrek = usePlanner(s => s.setTrek);
+  const setRoute = usePlanner(s => s.setRoute);
+  const trekError = usePlanner(s => s.trekError);
+  const pendingTrek = usePlanner(s => s.pendingTrek);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
+  // a picked trek shows at once, with a spinner until its data arrives
+  const shown = TREKS[pendingTrek ?? trek];
 
   useEffect(() => {
     if (!open) return;
@@ -44,24 +51,24 @@ function Picker({
     };
     document.addEventListener('mousedown', onDown);
     document.addEventListener('keydown', onKey);
-    // listbox semantics: focus the selected option and drive options with arrow keys
-    const opts = ref.current?.querySelector<HTMLButtonElement>('.trek-opt.on');
-    (opts ?? ref.current?.querySelector<HTMLButtonElement>('.trek-opt'))?.focus();
+    const current = ref.current?.querySelector<HTMLButtonElement>('.trek-opt[aria-current="true"]');
+    (current ?? ref.current?.querySelector<HTMLButtonElement>('.trek-opt'))?.focus();
     return () => {
       document.removeEventListener('mousedown', onDown);
       document.removeEventListener('keydown', onKey);
     };
   }, [open]);
 
+  // arrow keys move through the treks and route chips in reading order
   const onMenuKeyDown = (e: ReactKeyboardEvent) => {
-    const opts = [...ref.current!.querySelectorAll<HTMLButtonElement>('.trek-opt')];
-    const i = opts.indexOf(document.activeElement as HTMLButtonElement);
+    const items = [...ref.current!.querySelectorAll<HTMLButtonElement>('.trek-opt, .route-chip')];
+    const i = items.indexOf(document.activeElement as HTMLButtonElement);
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
-      opts[(i + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length]?.focus();
+      items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length]?.focus();
     } else if (e.key === 'Home' || e.key === 'End') {
       e.preventDefault();
-      opts[e.key === 'Home' ? 0 : opts.length - 1]?.focus();
+      items[e.key === 'Home' ? 0 : items.length - 1]?.focus();
     }
   };
 
@@ -71,13 +78,13 @@ function Picker({
         ref={btnRef}
         className="trek-btn"
         onClick={() => setOpen(o => !o)}
-        aria-haspopup="listbox"
         aria-expanded={open}
-        aria-busy={!!pending}
+        aria-controls="trek-menu"
+        aria-busy={!!pendingTrek}
       >
-        {/* a picked option shows at once, with a spinner until its data arrives */}
-        <span className="trek-btn-name">{options.find(o => o.id === (pending ?? value))?.name}</span>
-        {pending ? (
+        <Emblem trek={shown} />
+        <span className="trek-btn-name">{shown.name}</span>
+        {pendingTrek ? (
           <span className="trek-spinner" aria-hidden="true" />
         ) : (
           <svg
@@ -95,28 +102,61 @@ function Picker({
           </svg>
         )}
       </button>
-      {!open && notice}
+      {!open && trekError && (
+        <span className="trek-error" role="alert">
+          <span>Couldn't open the {TREKS[trekError].name}. Check your connection.</span>
+          <button onClick={() => setTrek(trekError)}>Try again</button>
+          {/* re-picking the open trek clears the error */}
+          <button aria-label="Dismiss" onClick={() => setTrek(trek)}>
+            ×
+          </button>
+        </span>
+      )}
       {open && (
-        <span
-          className="trek-menu"
-          role="listbox"
-          aria-label={label}
-          onKeyDown={onMenuKeyDown}
-        >
-          {options.map(o => (
-            <button
-              key={o.id}
-              role="option"
-              aria-selected={o.id === value}
-              className={`trek-opt${o.id === value ? ' on' : ''}`}
-              onClick={() => {
-                onPick(o.id);
-                setOpen(false);
-              }}
-            >
-              <span className="trek-opt-name">{o.name}</span>
-              {o.sub && <span className="trek-opt-sub">{o.sub}</span>}
-            </button>
+        <span className="trek-menu" id="trek-menu" aria-label="Treks" onKeyDown={onMenuKeyDown}>
+          {TREK_REGIONS.map(({ region, treks }) => (
+            <span key={region} className="trek-group" role="group" aria-label={region}>
+              <span className="trek-group-head" aria-hidden="true">
+                {region}
+              </span>
+              {treks.map(t => (
+                <Fragment key={t.id}>
+                  <button
+                    className="trek-opt"
+                    aria-current={t.id === trek}
+                    style={{ '--trek-accent': t.accent } as CSSProperties}
+                    onClick={() => {
+                      void setTrek(t.id);
+                      setOpen(false);
+                    }}
+                  >
+                    <Emblem trek={t} />
+                    <span className="trek-opt-text">
+                      <span className="trek-opt-name">{t.name}</span>
+                      <span className="trek-opt-sub">{t.tagline}</span>
+                    </span>
+                  </button>
+                  {t.id === trek && t.routes.length > 1 && (
+                    <span className="route-chips" role="group" aria-label={`${t.name} routes`}>
+                      {t.routes.map(r => (
+                        <button
+                          key={r.id}
+                          className="route-chip"
+                          aria-pressed={r.id === route}
+                          title={`${routeEnds(t, r.id).from} to ${routeEnds(t, r.id).to}`}
+                          onClick={() => {
+                            setRoute(r.id);
+                            setOpen(false);
+                          }}
+                        >
+                          {r.name}
+                        </button>
+                      ))}
+                    </span>
+                  )}
+                </Fragment>
+              ))}
+            </span>
           ))}
         </span>
       )}
@@ -124,50 +164,24 @@ function Picker({
   );
 }
 
-function TrekPicker() {
+/** The boot logo, which takes a short step each time the trek changes. */
+function BrandLogo() {
   const trek = usePlanner(s => s.trek);
-  const setTrek = usePlanner(s => s.setTrek);
-  const trekError = usePlanner(s => s.trekError);
-  const pendingTrek = usePlanner(s => s.pendingTrek);
+  // step on every trek change, but not on page load
+  const [prevTrek, setPrevTrek] = useState(trek);
+  const [changed, setChanged] = useState(false);
+  if (trek !== prevTrek) {
+    setPrevTrek(trek);
+    setChanged(true);
+  }
   return (
-    <Picker
-      label="Treks"
-      value={trek}
-      options={TREK_LIST.map(t => ({ id: t.id, name: t.name, sub: `${t.from} to ${t.to}` }))}
-      onPick={id => void setTrek(id)}
-      pending={pendingTrek}
-      notice={
-        trekError && (
-          <span className="trek-error" role="alert">
-            <span>Couldn't open the {TREKS[trekError].name}. Check your connection.</span>
-            <button onClick={() => setTrek(trekError)}>Try again</button>
-            {/* re-picking the open trek clears the error */}
-            <button aria-label="Dismiss" onClick={() => setTrek(trek)}>
-              ×
-            </button>
-          </span>
-        )
-      }
-    />
-  );
-}
-
-/** Second step after the trek: which of its routes to walk. Hidden for one-route treks. */
-function RoutePicker() {
-  const trek = usePlanner(s => s.trek);
-  const route = usePlanner(s => s.route);
-  const setRoute = usePlanner(s => s.setRoute);
-  const meta = TREKS[trek];
-  if (meta.routes.length < 2) return null;
-  return (
-    <Picker
-      label={`${meta.name} routes`}
-      value={route}
-      options={meta.routes.map(r => {
-        const ends = routeEnds(meta, r.id);
-        return { id: r.id, name: r.name, sub: `${ends.from} to ${ends.to}` };
-      })}
-      onPick={setRoute}
+    <img
+      key={trek} // a new element replays the step animation
+      className={`brand-logo${changed ? ' step' : ''}`}
+      src="/brand/muddy-boot.png"
+      alt=""
+      width="62"
+      height="45"
     />
   );
 }
@@ -188,15 +202,14 @@ export default function App() {
   }, [meta.name]);
 
   return (
-    <div className="app">
+    <div className="app" style={{ '--trek-accent': meta.accent } as CSSProperties}>
       <header>
         <div className="brand">
-          <img className="brand-logo" src="/brand/muddy-boot.png" alt="" width="62" height="45" />
+          <BrandLogo />
           <div className="brand-text">
             <div className="brand-title">Choose a trek:</div>
             <div className="brand-sub">
               <TrekPicker />
-              <RoutePicker />
               <span className="brand-sub-rest">
                 Inn-to-inn planner · {reversed ? `${ends.to} to ${ends.from}` : `${ends.from} to ${ends.to}`}
               </span>

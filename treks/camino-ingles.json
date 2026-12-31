@@ -1,6 +1,10 @@
 {
   "id": "camino-ingles",
   "name": "Camino Inglés",
+  "region": "Camino de Santiago",
+  "tagline": "The pilgrims' route from the sea",
+  "emblem": "scallop",
+  "accent": "#5F6E33",
   "country": ["ES"],
   "language": "gl",
   "units": "imperial",
