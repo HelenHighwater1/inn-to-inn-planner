@@ -30,3 +30,10 @@ if (typeof localStorage === 'undefined' || typeof localStorage.getItem !== 'func
     writable: true,
   });
 }
+
+// trek data loads on demand in the app; tests use every trek, so load them all
+// and activate the default, as main.tsx does before the store is created
+const { TREK_LIST, DEFAULT_TREK, loadTrekData } = await import('../lib/treks');
+const { setActiveTrek } = await import('../lib/trail');
+await Promise.all(TREK_LIST.map(t => loadTrekData(t.id)));
+setActiveTrek(DEFAULT_TREK);

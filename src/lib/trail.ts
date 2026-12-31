@@ -1,4 +1,4 @@
-import { DEFAULT_TREK, TREKS, type Trek, type TrekId } from './treks';
+import { trekData, type Trek, type TrekId } from './treks';
 
 export interface TrailPoint {
   lat: number;
@@ -37,17 +37,22 @@ const candidateStops = (pois: Poi[]) =>
   pois.filter(p => p.name && (p.kind === 'town' || p.kind === 'accommodation') && p.distToTrailM <= 2500);
 
 // The active trek's dataset. These are `let` live bindings: setActiveTrek()
-// swaps them in place so every importer sees the current trek's data.
-let active: Trek = TREKS[DEFAULT_TREK];
-export let TRAIL: TrailPoint[] = active.trail;
-export let POIS: Poi[] = active.pois;
-export let TRAIL_KM = active.trail[active.trail.length - 1].cumDistKm;
-export let CANDIDATE_STOPS: Poi[] = candidateStops(active.pois);
+// swaps them in place so every importer sees the current trek's data. They are
+// empty until the store activates the first trek (after its data has loaded).
+let active: Trek | null = null;
+export let TRAIL: TrailPoint[] = [];
+export let POIS: Poi[] = [];
+export let TRAIL_KM = 0;
+export let CANDIDATE_STOPS: Poi[] = [];
 
-export const activeTrek = (): Trek => active;
+export const activeTrek = (): Trek => {
+  if (!active) throw new Error('no active trek; call setActiveTrek() first');
+  return active;
+};
 
+/** Make a loaded trek the active dataset (see loadTrekData). */
 export function setActiveTrek(id: TrekId): void {
-  active = TREKS[id];
+  active = trekData(id);
   TRAIL = active.trail;
   POIS = active.pois;
   TRAIL_KM = TRAIL[TRAIL.length - 1].cumDistKm;

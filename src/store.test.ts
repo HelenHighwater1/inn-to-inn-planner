@@ -10,6 +10,9 @@ const b64encode = (o: object) =>
 /** Fresh store module evaluated against the current location.hash/localStorage. */
 const reloadStore = async () => {
   vi.resetModules();
+  // fresh modules start with no trek data, as on a page load: load it first, as main.tsx does
+  const { TREK_LIST, loadTrekData } = await import('./lib/treks');
+  await Promise.all(TREK_LIST.map(t => loadTrekData(t.id)));
   return (await import('./store')).usePlanner;
 };
 
