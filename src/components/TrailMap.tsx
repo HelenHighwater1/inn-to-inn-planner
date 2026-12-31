@@ -145,7 +145,14 @@ export function TrailMap() {
     }
     const body = document.createElement('div');
     const imp = usePlanner.getState().imperial;
-    body.innerHTML = `<div class="poi-name">${poi.name ?? '(unnamed)'}</div><div class="muted">${label} · ${fmtDistM(poi.distToTrailM, imp)} from trail</div>`;
+    // name and subtype are OSM tag text that anyone can edit: set as text, never HTML
+    const nameEl = document.createElement('div');
+    nameEl.className = 'poi-name';
+    nameEl.textContent = poi.name ?? '(unnamed)';
+    const meta = document.createElement('div');
+    meta.className = 'muted';
+    meta.textContent = `${label} · ${fmtDistM(poi.distToTrailM, imp)} from trail`;
+    body.append(nameEl, meta);
     if (poi.website) {
       const a = document.createElement('a');
       a.href = poi.website;

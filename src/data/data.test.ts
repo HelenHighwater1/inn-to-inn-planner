@@ -1,52 +1,69 @@
 import { describe, expect, it } from 'vitest';
-import { findCandidateByName, setActiveTrek, type Poi, type TrailPoint } from '../lib/trail';
-import { TREK_LIST, type TrekId } from '../lib/treks';
+import { findCandidateByName, kmAt, setActiveTrek, type Poi, type TrailPoint } from '../lib/trail';
+import { TREK_LIST } from '../lib/treks';
 
 // Sanity checks on the pre-generated data shipped with the app — catches a bad
-// re-run of scripts/fetch-*.mjs before it reaches the UI.
+// re-run of scripts/fetch-*.mjs before it reaches the UI. Checks are relative to
+// each trek's own data so any trail length or location passes.
 
-const BOUNDS: Record<TrekId, { latMin: number; latMax: number; lonMin: number; lonMax: number }> = {
-  speyside: { latMin: 56.5, latMax: 58.0, lonMin: -4.5, lonMax: -2.5 },
-  'great-glen-way': { latMin: 56.7, latMax: 57.6, lonMin: -5.3, lonMax: -4.1 },
-};
+// fetch-trail.mjs densifies the polyline to steps of at most 100 m
+const MAX_STEP_KM = 0.1 + 1e-6;
+// detours reach lodging up to 12 km off-trail; ~0.25° is >12 km at any latitude in reach
+const DETOUR_PAD_DEG = 0.25;
+// the from/to towns must sit within this distance of the polyline's ends
+const TRAILHEAD_KM = 3;
+
+// equirectangular distance in km; accurate to well under 1% over a few km
+const groundKm = (a: { lat: number; lon: number }, b: { lat: number; lon: number }) =>
+  Math.hypot(a.lat - b.lat, (a.lon - b.lon) * Math.cos((a.lat * Math.PI) / 180)) * 111.32;
 
 for (const trek of TREK_LIST) {
   const trailData = trek.trail as TrailPoint[];
   const poiData = trek.pois as Poi[];
-  const b = BOUNDS[trek.id];
+  const lats = trailData.map(p => p.lat);
+  const lons = trailData.map(p => p.lon);
+  // a degree of longitude shrinks toward the poles, so widen its pad to match
+  const lonPad = DETOUR_PAD_DEG / Math.cos((Math.max(...lats.map(Math.abs)) * Math.PI) / 180);
+  const bbox = {
+    latMin: Math.min(...lats) - DETOUR_PAD_DEG,
+    latMax: Math.max(...lats) + DETOUR_PAD_DEG,
+    lonMin: Math.min(...lons) - lonPad,
+    lonMax: Math.max(...lons) + lonPad,
+  };
 
   describe(`${trek.id}/trail.json`, () => {
-    it('is a dense polyline covering a plausible length', () => {
-      expect(trailData.length).toBeGreaterThan(1000);
+    it('is a densified polyline starting at km 0', () => {
+      expect(trailData.length).toBeGreaterThan(1);
       expect(trailData[0].cumDistKm).toBe(0);
-      const total = trailData[trailData.length - 1].cumDistKm;
-      expect(total).toBeGreaterThan(100);
-      expect(total).toBeLessThan(200);
-    });
-
-    it('has monotonically non-decreasing cumulative distance', () => {
       for (let i = 1; i < trailData.length; i++) {
-        expect(trailData[i].cumDistKm).toBeGreaterThanOrEqual(trailData[i - 1].cumDistKm);
+        const step = trailData[i].cumDistKm - trailData[i - 1].cumDistKm;
+        expect(step).toBeGreaterThanOrEqual(0);
+        expect(step).toBeLessThanOrEqual(MAX_STEP_KM);
       }
     });
 
-    it('starts and ends near the trailheads', () => {
-      const first = trailData[0];
-      const last = trailData[trailData.length - 1];
-      expect(first.lat).toBeGreaterThan(b.latMin);
-      expect(first.lat).toBeLessThan(b.latMax);
-      expect(last.lat).toBeGreaterThan(b.latMin);
-      expect(last.lat).toBeLessThan(b.latMax);
+    it('runs from the trek’s start town to its end town', () => {
+      setActiveTrek(trek.id);
+      const total = trailData[trailData.length - 1].cumDistKm;
+      const from = findCandidateByName(trek.from);
+      const to = findCandidateByName(trek.to);
+      expect(from, trek.from).toBeDefined();
+      expect(to, trek.to).toBeDefined();
+      expect(kmAt(from!.trailIdx)).toBeLessThan(TRAILHEAD_KM);
+      expect(total - kmAt(to!.trailIdx)).toBeLessThan(TRAILHEAD_KM);
+      // trailIdx can be stale if trail.json was rebuilt without pois.json, so
+      // also check the line's actual end points against the towns on the map
+      expect(groundKm(trailData[0], from!)).toBeLessThan(TRAILHEAD_KM);
+      expect(groundKm(trailData[trailData.length - 1], to!)).toBeLessThan(TRAILHEAD_KM);
     });
 
-    it('stays within the trek bounds with sane elevations', () => {
+    it('has valid coordinates and elevations', () => {
       for (const p of trailData) {
-        expect(p.lat).toBeGreaterThan(b.latMin);
-        expect(p.lat).toBeLessThan(b.latMax);
-        expect(p.lon).toBeGreaterThan(b.lonMin);
-        expect(p.lon).toBeLessThan(b.lonMax);
-        expect(p.ele).toBeGreaterThan(-10);
-        expect(p.ele).toBeLessThan(1500);
+        expect(Math.abs(p.lat)).toBeLessThanOrEqual(90);
+        expect(Math.abs(p.lon)).toBeLessThanOrEqual(180);
+        // catches DEM no-data values such as -32768 or 32767
+        expect(p.ele).toBeGreaterThan(-500);
+        expect(p.ele).toBeLessThan(9000);
       }
     });
   });
@@ -78,13 +95,11 @@ for (const trek of TREK_LIST) {
         expect(p.detour.distM).toBeGreaterThan(0);
         for (const c of p.detour.coords) {
           expect(c).toHaveLength(2);
-          expect(Number.isFinite(c[0])).toBe(true);
-          expect(Number.isFinite(c[1])).toBe(true);
-          // GeoJSON order is [lon, lat] — Highland bounds catch a swapped pair
-          expect(c[0]).toBeGreaterThan(-6);
-          expect(c[0]).toBeLessThan(-2);
-          expect(c[1]).toBeGreaterThan(56);
-          expect(c[1]).toBeLessThan(59);
+          // GeoJSON order is [lon, lat]: a swapped pair lands far outside the trail's area
+          expect(c[0]).toBeGreaterThan(bbox.lonMin);
+          expect(c[0]).toBeLessThan(bbox.lonMax);
+          expect(c[1]).toBeGreaterThan(bbox.latMin);
+          expect(c[1]).toBeLessThan(bbox.latMax);
         }
       }
     });

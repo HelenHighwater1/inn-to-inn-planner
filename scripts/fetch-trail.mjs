@@ -1,13 +1,15 @@
 // Builds the trail polyline for a trek (default: speyside; see treks.config.mjs).
-// Steps: assemble member ways -> densify to ~100m -> attach elevation (OpenTopoData)
-// -> smooth -> write [{lat,lng,ele,cumDistKm}]. Uses cached files in data/raw/ when
-// present; pass --refetch to update them from Overpass.
+// Steps: select main-line ways from the relation hierarchy -> assemble them ->
+// densify to ~100m -> attach elevation (OpenTopoData) -> smooth -> write
+// [{lat,lng,ele,cumDistKm}]. Uses cached files in data/raw/ when present; pass
+// --refetch to update them from Overpass.
 //
 //   node scripts/fetch-trail.mjs [trek] [--refetch]
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mainLineWayIds } from './osm-route.mjs';
 import { trekArg } from './treks.config.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -56,19 +58,35 @@ async function loadRaw() {
       ways: JSON.parse(readFileSync(waysPath, 'utf8')),
     };
   }
-  console.log('fetching relation + way geometry from Overpass...');
-  const rel = await overpass(`[out:json][timeout:90];relation(${REL_ID});out body;`);
-  const ways = await overpass(`[out:json][timeout:90];relation(${REL_ID})->.a;way(r.a);out geom;`);
+  console.log('fetching relation hierarchy + way geometry from Overpass...');
+  // the route and every relation nested under it (superroute -> stages -> parts),
+  // then the ways of all of them; mainLineWays() picks the main line
+  const tree = `relation(${REL_ID});complete{(._;rel(r););}`;
+  const rel = await overpass(`[out:json][timeout:90];${tree}out body;`);
+  const ways = await overpass(`[out:json][timeout:180];${tree}way(r);out geom;`);
   writeFileSync(relPath, JSON.stringify(rel));
   writeFileSync(waysPath, JSON.stringify(ways));
   return { rel, ways };
+}
+
+// keep only main-line ways (see osm-route.mjs); a way missing from the cached
+// ways means the two cache files are out of step or the config changed
+function mainLineWays(rel, waysData) {
+  const ids = mainLineWayIds(rel.elements, REL_ID, TREK.excludeRelations);
+  const byId = new Map(waysData.elements.filter(e => e.type === 'way').map(w => [w.id, w]));
+  const missing = ids.filter(id => !byId.has(id));
+  if (missing.length)
+    console.warn(`main-line ways missing from ${TREK.rawWays}: ${missing.join(', ')} — rerun with --refetch`);
+  const kept = ids.filter(id => byId.has(id));
+  console.log(`main line: ${kept.length} of ${byId.size} fetched ways`);
+  return { elements: kept.map(id => byId.get(id)) };
 }
 
 // Walk the endpoint graph of member ways. The ways are unordered in the relation
 // and ideally form one simple path, but a route can span several components
 // (e.g. a short mapping gap) — on a dead end we hop to the nearest unused
 // terminal and keep going toward the goal.
-function assemble(_rel, waysData) {
+function assemble(waysData) {
   const ways = waysData.elements.filter(e => e.type === 'way');
   const wayById = new Map(ways.map(w => [w.id, w]));
   const adj = new Map(); // endpoint nodeRef -> [{wayId, otherEnd}]
@@ -197,7 +215,7 @@ function smooth(pts, window = 5) {
 }
 
 const { rel, ways } = await loadRaw();
-let pts = assemble(rel, ways);
+let pts = assemble(mainLineWays(rel, ways));
 const rawKm = pts.slice(1).reduce((s, p, i) => s + dist(pts[i], p), 0);
 const maxJump = Math.max(...pts.slice(1).map((p, i) => dist(pts[i], p)));
 console.log(`raw polyline: ${pts.length} pts, ${rawKm.toFixed(1)} km, max gap ${(maxJump * 1000).toFixed(0)} m`);
