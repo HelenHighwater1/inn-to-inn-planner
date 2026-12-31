@@ -3,6 +3,7 @@
 // both use these tag lists.
 
 export const FOOD = ['restaurant', 'cafe', 'pub', 'bar', 'fast_food', 'bistro'];
+const HOSTEL_WORDS = /\b(hostel|bunkhouse|backpackers|albergue|bothy)\b/i;
 const DEFAULT_PLACES = ['city', 'town', 'village', 'hamlet'];
 const MAX_DIST_M = 2500;
 // distilleries get a wider net: they're detour destinations, not just on-trail stops
@@ -26,8 +27,11 @@ export function poiRules(trek) {
     // centre with a café is tourism=information + amenity=cafe, i.e. food
     if (lodging.includes(t.tourism)) {
       // pilgrim albergues are tagged hostel or guest_house; their name says what they are
-      const albergue = /\balbergue\b/i.test(nameOf(t) ?? '');
-      return { kind: 'accommodation', subtype: albergue ? 'albergue' : t.tourism };
+      const name = nameOf(t) ?? '';
+      if (/\balbergue\b/i.test(name)) return { kind: 'accommodation', subtype: 'albergue' };
+      // a dorm-style place mapped as a guest house is a hostel to a walker
+      if (t.tourism === 'guest_house' && HOSTEL_WORDS.test(name)) return { kind: 'accommodation', subtype: 'hostel' };
+      return { kind: 'accommodation', subtype: t.tourism };
     }
     if (FOOD.includes(t.amenity)) return { kind: 'food', subtype: t.amenity };
     if (places.includes(t.place)) return { kind: 'town', subtype: t.place };
