@@ -339,6 +339,34 @@ describe('persistence', () => {
     expect(fresh.getState().imperial).toBe(true);
   });
 
+  it('clamps a saved plan onto a trail regenerated shorter than when it was saved', async () => {
+    // e.g. a Great Glen Way plan saved before its trail lost 3 points ended at 4441 of 4438
+    const { TRAIL: trail } = await import('./lib/trail');
+    const end = trail.length - 1;
+    const blob = {
+      s: [
+        [20, 'X', 'town'],
+        [end + 3, 'Old end', 'town'],
+        [end + 9, 'Past it', 'town'], // lands on the same point once clamped: dropped
+      ],
+      r: {},
+      k: [],
+      e: {},
+      d: 0,
+      u: 0,
+    };
+    localStorage.setItem('speyside-itinerary-v1', JSON.stringify(blob));
+    const fresh = await reloadStore();
+    const { deriveSegments } = await import('./lib/itinerary');
+    const { stops } = fresh.getState();
+    expect(stops.map(s => [s.name, s.trailIdx])).toEqual([
+      ['X', 20],
+      ['Old end', end],
+    ]);
+    // the day's climb reads every trail point it spans: this threw on the stale index
+    expect(deriveSegments(stops, new Set())[0].gainM).toBeGreaterThan(0);
+  });
+
   it('falls back to defaults on a corrupt hash', async () => {
     history.replaceState(null, '', '#i=%%%not-base64%%%');
     const fresh = await reloadStore();

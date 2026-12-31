@@ -181,16 +181,19 @@ function stateFromBlob(trek: TrekId, blob: Persisted | null, route?: string): Ro
   setActiveTrek(trek, blob?.rt ?? route, Array.isArray(blob?.v) ? blob.v : []);
   const plan = { route: activePlan().route, variants: activePlan().variants };
   const reversible = isReversible(TREKS[trek]);
-  if (blob && Array.isArray(blob.s) && blob.s.length >= 2) {
-    const stops: Stop[] = blob.s
-      .map(([trailIdx, name, kind, lodgingId]) => ({
-        id: stopId(trailIdx),
-        trailIdx,
-        name,
-        kind: kind as Stop['kind'],
-        lodgingId: lodgingId || undefined,
-      }))
-      .sort(trailOrder(reversible && blob.d === 1));
+  // a plan saved before the trail data was regenerated can point past the trail's
+  // end: clamp its stops onto the current trail, dropping any that then coincide
+  const last = TRAIL.length - 1;
+  const seen = new Set<string>();
+  const stops: Stop[] = (Array.isArray(blob?.s) ? blob.s : [])
+    .filter(([trailIdx]) => Number.isFinite(trailIdx))
+    .map(([idx, name, kind, lodgingId]) => {
+      const trailIdx = Math.min(Math.max(idx, 0), last);
+      return { id: stopId(trailIdx), trailIdx, name, kind: kind as Stop['kind'], lodgingId: lodgingId || undefined };
+    })
+    .filter(st => !seen.has(st.id) && !!seen.add(st.id))
+    .sort(trailOrder(reversible && blob?.d === 1));
+  if (blob && stops.length >= 2) {
     const restAt: Record<string, number> = Array.isArray(blob.r)
       ? Object.fromEntries(blob.r.map(id => [id, 1]))
       : Object.fromEntries(
