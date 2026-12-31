@@ -391,7 +391,7 @@ export const usePlanner = create<PlannerState>((set, get) => ({
       }
       set({
         trek: id,
-        // units come with the plan: its saved choice, else the trek's default (km on the Camino)
+        // units come with the plan: its saved choice, else the trek's default
         ...loadTrekState(id),
         pendingTrek: null,
         selected: null,

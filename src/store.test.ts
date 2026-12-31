@@ -415,17 +415,15 @@ describe('setTrek', () => {
     expect(S().restAt[S().stops[1].id]).toBe(2);
   });
 
-  it('opens a trek in its own units, and a saved plan in the units it was saved with', () => {
-    expect(S().imperial).toBe(true); // Speyside defaults to miles
-    S().setTrek('camino-ingles');
-    expect(S().imperial).toBe(false); // the Camino defaults to km
-    S().setImperial(true);
-    S().setTrek('speyside');
+  it('opens a trek in its default units, and a saved plan in the units it was saved with', () => {
+    expect(S().imperial).toBe(true); // every trek defaults to miles
     S().setImperial(false);
     S().setTrek('camino-ingles');
-    expect(S().imperial).toBe(true); // its saved plan keeps the miles chosen on it
+    expect(S().imperial).toBe(true); // a trek not planned yet opens in its default, not the last trek's km
     S().setTrek('speyside');
-    expect(S().imperial).toBe(false);
+    expect(S().imperial).toBe(false); // its saved plan keeps km
+    S().setTrek('camino-ingles');
+    expect(S().imperial).toBe(true);
   });
 
   it('restores the last-viewed trek on a fresh load', async () => {
