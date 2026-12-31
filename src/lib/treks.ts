@@ -5,6 +5,10 @@ import type { Poi } from './trail';
 export interface TrekConfig {
   id: string;
   name: string;
+  region: string; // trek-picker section, e.g. "Scotland" or "Camino de Santiago"
+  tagline: string; // one line under the name in the trek picker
+  emblem: string; // icon file treks/emblems/<emblem>.svg
+  accent: string; // hex color for the trail line, the emblem's background, and picker touches
   country: string[]; // ISO 3166-1 alpha-2 codes the trail passes through
   language: string; // preferred POI name language: "gl" picks name:gl, falling back to the plain name tag
   units: 'imperial' | 'metric'; // default units for a new plan
@@ -122,3 +126,13 @@ export const TREK_LIST = Object.values(TREKS).sort((a, b) =>
   a.id === DEFAULT_TREK ? -1 : b.id === DEFAULT_TREK ? 1 : a.name.localeCompare(b.name),
 );
 export const isTrekId = (v: unknown): v is TrekId => typeof v === 'string' && v in TREKS;
+
+/** Trek-picker sections: regions in the order their first trek appears in TREK_LIST. */
+export const TREK_REGIONS = [...new Set(TREK_LIST.map(t => t.region))].map(region => ({
+  region,
+  treks: TREK_LIST.filter(t => t.region === region),
+}));
+
+const emblems = import.meta.glob<string>('../../treks/emblems/*.svg', { eager: true, query: '?url', import: 'default' });
+/** URL of a trek's emblem icon. */
+export const emblemUrl = (trek: TrekConfig): string | undefined => emblems[`../../treks/emblems/${trek.emblem}.svg`];

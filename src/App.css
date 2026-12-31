@@ -59,6 +59,26 @@ header {
   width: auto;
 }
 
+/* a short step (hop and tilt) when the trek changes */
+@media (prefers-reduced-motion: no-preference) {
+  .brand-logo.step {
+    transform-origin: 30% 100%;
+    animation: boot-step 0.5s ease-out;
+  }
+}
+
+@keyframes boot-step {
+  35% {
+    transform: translateY(-7px) rotate(-10deg);
+  }
+  65% {
+    transform: translateY(0) rotate(4deg);
+  }
+  85% {
+    transform: rotate(-1deg);
+  }
+}
+
 .brand-text {
   display: flex;
   flex-direction: column;
@@ -75,7 +95,7 @@ header {
 
 .brand-sub {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
   flex-wrap: wrap;
   font-size: 12.5px;
@@ -93,7 +113,7 @@ header {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  margin: -3px -8px;
+  margin: -3px 0 -3px -8px;
   padding: 3px 8px;
   border: 1px solid transparent;
   border-radius: 7px;
@@ -174,23 +194,71 @@ header {
   z-index: 40;
   display: flex;
   flex-direction: column;
-  min-width: 230px;
-  padding: 4px;
+  width: 320px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+  padding: 4px 6px 6px;
   background: var(--card);
   border: 1px solid var(--line-card);
-  border-radius: 10px;
+  border-radius: 12px;
   box-shadow: var(--shadow-float);
+}
+
+.trek-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.trek-group-head {
+  margin: 10px 8px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* a trek's emblem, on a tint of its own accent */
+.trek-emblem {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--trek-accent) 15%, white);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--trek-accent) 22%, transparent);
+}
+
+.trek-emblem img {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.trek-btn .trek-emblem {
+  width: 22px;
+  height: 22px;
+  margin-right: 2px;
+}
+
+.trek-btn .trek-emblem img {
+  width: 16px;
+  height: 16px;
 }
 
 .trek-opt {
   display: flex;
-  flex-direction: column;
-  gap: 1px;
-  padding: 8px 10px;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 7px 8px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 9px;
   background: transparent;
   font: inherit;
+  letter-spacing: normal;
   text-align: left;
   cursor: pointer;
   color: var(--ink);
@@ -200,23 +268,64 @@ header {
   background: var(--paper);
 }
 
-.trek-opt.on {
-  background: var(--moss-tint);
+.trek-opt[aria-current='true'] {
+  background: color-mix(in srgb, var(--trek-accent) 8%, white);
+  box-shadow: inset 3px 0 0 var(--trek-accent);
 }
 
-.trek-opt.on .trek-opt-name {
-  color: var(--forest);
+.trek-opt[aria-current='true'] .trek-opt-name {
+  color: var(--trek-accent);
   font-weight: 600;
 }
 
+.trek-opt-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
 .trek-opt-name {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
 }
 
 .trek-opt-sub {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
+}
+
+/* the open trek's routes, under its row */
+.route-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 8px 6px 50px;
+}
+
+.route-chip {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--line-btn);
+  border-radius: 999px;
+  background: var(--card);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.route-chip:hover {
+  background: var(--paper);
+}
+
+.route-chip[aria-pressed='true'] {
+  border-color: var(--trek-accent);
+  background: color-mix(in srgb, var(--trek-accent) 12%, white);
+  color: var(--trek-accent);
+  font-weight: 600;
 }
 
 .header-controls {
