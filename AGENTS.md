@@ -10,9 +10,10 @@ These mirror the CI jobs in `.github/workflows/ci.yml`:
 # Workflow
 
 - All changes to `main` go through a PR; never push straight to `main`. Greptile reviews every PR (config: `.greptile/config.json`).
-- Agents may open PRs. Helen reviews and merges every PR herself.
+- Agents may open PRs. Helen reviews every PR and merges any an agent may not.
 - Open PRs with `gh pr create` using the local `gh` auth, so the PR is authored by the user's account. NEVER create PRs through the Devin GitHub App (`app/devin-ai-integration`) — Greptile does not review app-authored PRs, and a PR's author cannot be changed after creation. If a PR was opened by the app, close it and re-open the same branch via `gh pr create`.
-- NEVER merge PRs to `main` — not with `gh pr merge`, `--auto`, or `--admin`. Open the PR, report check status, and stop. The user reviews and merges through GitHub.
+- An agent may merge a PR it opened with `gh pr merge --merge` only when CI is green on the PR's head commit and Greptile's latest review of that commit scores it 5/5. Greptile's "Greptile Review" check runs on each head commit, and it writes the score into the PR description as `<!-- greptile_confidence_score:N -->`; wait for that check to finish on the head commit before reading the score. Never use `--admin` or `--auto`, and never merge a PR the agent didn't open.
+- If Greptile scores a PR below 5/5 because of a finding the agent disagrees with, don't merge: tell Helen the finding and why you disagree, and wait for her decision. Fix findings you agree with and let Greptile re-review.
 
 # PR feedback (Greptile)
 

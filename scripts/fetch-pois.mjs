@@ -10,6 +10,7 @@ import { applyEdits, diffPois, manualId, normalizeOverrides, reviewMarkdown, sta
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { trekArg } from './treks.config.mjs';
+import { fetchWikiJson } from './wiki-fetch.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TREK = trekArg(process.argv);
@@ -289,22 +290,18 @@ async function wikidataLookup(ids) {
   for (let i = 0; i < ids.length; i += 50) {
     const chunk = ids.slice(i, i + 50).join('|');
     const url = `https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${chunk}&props=claims&format=json`;
-    try {
-      const j = await fetch(url, { headers: { 'User-Agent': UA } }).then(r => r.json());
-      for (const [id, ent] of Object.entries(j.entities ?? {})) {
-        const claims = ent.claims ?? {};
-        const sites = claims.P856 ?? [];
-        const en =
-          sites.find(c =>
-            (c.qualifiers?.P407 ?? []).some(q => q.datavalue?.value?.id === 'Q1860'),
-          ) ?? sites[0];
-        out[id] = {
-          site: en?.mainsnak?.datavalue?.value ?? null,
-          image: claims.P18?.[0]?.mainsnak?.datavalue?.value ?? null,
-        };
-      }
-    } catch {
-      // ignore — missing wikidata data just means less coverage
+    const j = await fetchWikiJson(url, { headers: { 'User-Agent': UA } }); // throws after retries
+    for (const [id, ent] of Object.entries(j.entities ?? {})) {
+      const claims = ent.claims ?? {};
+      const sites = claims.P856 ?? [];
+      const en =
+        sites.find(c =>
+          (c.qualifiers?.P407 ?? []).some(q => q.datavalue?.value?.id === 'Q1860'),
+        ) ?? sites[0];
+      out[id] = {
+        site: en?.mainsnak?.datavalue?.value ?? null,
+        image: claims.P18?.[0]?.mainsnak?.datavalue?.value ?? null,
+      };
     }
   }
   return out;
@@ -337,13 +334,10 @@ async function wikipediaThumb(tag) {
   const title = rest.join(':');
   if (!title) return null;
   const url = `https://${lang}.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(title)}&prop=pageimages&piprop=thumbnail&pithumbsize=400&format=json&origin=*`;
-  try {
-    const j = await fetch(url, { headers: { 'User-Agent': UA } }).then(r => r.json());
-    const page = Object.values(j.query?.pages ?? {})[0];
-    return page?.thumbnail?.source ?? null;
-  } catch {
-    return null;
-  }
+  // a page without a lead image is a normal null; a failed lookup throws after retries
+  const j = await fetchWikiJson(url, { headers: { 'User-Agent': UA } });
+  const page = Object.values(j.query?.pages ?? {})[0];
+  return page?.thumbnail?.source ?? null;
 }
 
 async function ogImage(site) {
