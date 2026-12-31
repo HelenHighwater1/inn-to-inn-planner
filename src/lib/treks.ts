@@ -81,7 +81,7 @@ export function loadTrekData(id: TrekId): Promise<Trek> {
         new Error(`trek "${id}" has no generated data; run scripts/fetch-trail.mjs and fetch-pois.mjs ${id}`),
       );
     p = Promise.all([network(), pois()]).then(([network, pois]) => {
-      const trek = { ...TREKS[id], network, pois: openPois(pois) };
+      const trek = { ...TREKS[id], network, pois };
       ready.set(id, trek);
       return trek;
     });
