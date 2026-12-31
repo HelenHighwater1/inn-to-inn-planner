@@ -34,6 +34,7 @@ interface PlannerState {
   showPois: { accommodation: boolean; food: boolean; town: boolean; distillery: boolean };
   hoverPois: string[] | null; // poi ids to highlight on the map (e.g. lunch hover)
   hoverTrail: number | null; // trail index hovered in a day's elevation chart
+  pendingTrek: TrekId | null; // a trek the user picked whose data is still downloading
   trekError: TrekId | null; // a trek the user picked whose data failed to download
   setTrek: (id: TrekId) => Promise<void>;
   selectDay: (key: string) => void;
@@ -209,7 +210,6 @@ function loadInitial(): RouteState & { trek: TrekId } {
 }
 
 const initial = loadInitial();
-let pendingTrek: TrekId | null = null;
 
 export const usePlanner = create<PlannerState>((set, get) => ({
   ...initial,
@@ -219,6 +219,7 @@ export const usePlanner = create<PlannerState>((set, get) => ({
   showPois: { accommodation: true, food: true, town: false, distillery: false },
   hoverPois: null,
   hoverTrail: null,
+  pendingTrek: null,
   trekError: null,
 
   // switch treks: fetch the new trek's data (instant once cached), flush the
@@ -227,12 +228,11 @@ export const usePlanner = create<PlannerState>((set, get) => ({
     if (!(id in TREKS)) return Promise.resolve();
     // the latest pick wins, even a pick of the trek already open: it cancels a
     // pick still downloading
-    pendingTrek = id;
-    if (get().trekError) set({ trekError: null });
+    const pending = id === get().trek || isTrekLoaded(id) ? null : id;
+    set({ pendingTrek: pending, trekError: null });
     if (id === get().trek) return Promise.resolve();
     const switchTo = () => {
-      if (pendingTrek !== id) return; // a later pick won while this one loaded
-      pendingTrek = null;
+      if (get().pendingTrek !== pending) return; // a later pick won while this one loaded
       const s = get();
       try {
         localStorage.setItem(lsKey(s.trek), JSON.stringify(serialize(s)));
@@ -243,20 +243,20 @@ export const usePlanner = create<PlannerState>((set, get) => ({
         trek: id,
         ...loadTrekState(id),
         imperial: s.imperial,
+        pendingTrek: null,
         selected: null,
         focusSeg: null,
         focusStop: null,
       });
       persist(get()); // flush now — a fast reload must not see the old trek in the hash
     };
-    if (isTrekLoaded(id)) {
+    if (!pending) {
       switchTo();
       return Promise.resolve();
     }
     return loadTrekData(id).then(switchTo, () => {
-      if (pendingTrek !== id) return; // the user has moved on; nothing to report
-      pendingTrek = null;
-      set({ trekError: id }); // the current plan stays open; App offers a retry
+      if (get().pendingTrek !== id) return; // the user has moved on; nothing to report
+      set({ pendingTrek: null, trekError: id }); // the current plan stays open; App offers a retry
     });
   },
 

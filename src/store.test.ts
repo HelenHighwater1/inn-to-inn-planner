@@ -438,9 +438,11 @@ describe('setTrek', () => {
       const done = G().setTrek('great-glen-way');
       expect(downloads.map(d => d.id)).toEqual(['great-glen-way']);
       expect(G().trek).toBe('speyside');
+      expect(G().pendingTrek).toBe('great-glen-way');
       downloads[0].resolve();
       await done;
       expect(G().trek).toBe('great-glen-way');
+      expect(G().pendingTrek).toBeNull();
       expect(G().stops.map(s => s.name)).toEqual(GGW_DEFAULTS);
       expect(G().trekError).toBeNull();
     });
@@ -449,6 +451,7 @@ describe('setTrek', () => {
       const { G, downloads } = await gatedStore();
       const first = G().setTrek('great-glen-way');
       await G().setTrek('speyside');
+      expect(G().pendingTrek).toBeNull();
       downloads[0].resolve();
       await first;
       expect(G().trek).toBe('speyside');
@@ -472,6 +475,7 @@ describe('setTrek', () => {
       await failed;
       expect(G().trek).toBe('speyside');
       expect(G().trekError).toBe('great-glen-way');
+      expect(G().pendingTrek).toBeNull();
       expect(G().restAt[G().stops[1].id]).toBe(2);
 
       const retry = G().setTrek('great-glen-way');

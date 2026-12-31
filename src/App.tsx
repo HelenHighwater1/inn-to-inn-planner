@@ -9,6 +9,7 @@ function TrekPicker() {
   const trek = usePlanner(s => s.trek);
   const setTrek = usePlanner(s => s.setTrek);
   const trekError = usePlanner(s => s.trekError);
+  const pendingTrek = usePlanner(s => s.pendingTrek);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -55,21 +56,28 @@ function TrekPicker() {
         onClick={() => setOpen(o => !o)}
         aria-haspopup="listbox"
         aria-expanded={open}
+        aria-busy={!!pendingTrek}
+        title={pendingTrek ? `Opening the ${TREKS[pendingTrek].name}…` : undefined}
       >
-        {TREKS[trek].name}
-        <svg
-          width="11"
-          height="11"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m6 9 6 6 6-6" />
-        </svg>
+        {/* a picked trek shows at once, with a spinner until its data arrives */}
+        {TREKS[pendingTrek ?? trek].name}
+        {pendingTrek ? (
+          <span className="trek-spinner" aria-hidden="true" />
+        ) : (
+          <svg
+            width="11"
+            height="11"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        )}
       </button>
       {trekError && !open && (
         <span className="trek-error" role="alert">
