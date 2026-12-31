@@ -1,0 +1,49 @@
+import { describe, expect, it } from 'vitest';
+import { poiRules } from './poi-rules.mjs';
+
+const scottish = {
+  language: 'en',
+  lodging: ['hotel', 'guest_house', 'hostel'],
+  poiKinds: ['accommodation', 'food', 'town', 'distillery'],
+};
+const camino = {
+  language: 'gl',
+  lodging: ['hotel', 'guest_house', 'hostel'],
+  poiKinds: ['accommodation', 'food', 'town'],
+  placeTypes: ['city', 'town', 'village'],
+  poiMaxDistM: { food: 500 },
+};
+
+describe('poiRules', () => {
+  it('shows only the place types a trail lists, defaulting to hamlets and up', () => {
+    expect(poiRules(scottish).classify({ place: 'hamlet', name: 'Tomnavoulin' })).toEqual({ kind: 'town', subtype: 'hamlet' });
+    expect(poiRules(camino).classify({ place: 'hamlet', name: 'Sarandóns' })).toBeNull();
+    expect(poiRules(camino).classify({ place: 'village', name: 'Neda' })).toEqual({ kind: 'town', subtype: 'village' });
+  });
+
+  it('tightens only the distance caps a trail sets', () => {
+    const s = poiRules(scottish), c = poiRules(camino);
+    expect([s.maxDistM('food'), s.maxDistM('accommodation'), s.maxDistM('distillery')]).toEqual([2500, 2500, 5000]);
+    expect([c.maxDistM('food'), c.maxDistM('accommodation')]).toEqual([500, 2500]);
+  });
+
+  it('labels lodging named Albergue as an albergue, whether tagged hostel or guest_house', () => {
+    const c = poiRules(camino);
+    expect(c.classify({ tourism: 'hostel', name: 'Albergue de Peregrinos de Neda' }).subtype).toBe('albergue');
+    expect(c.classify({ tourism: 'guest_house', name: 'Albergue Río Eume' }).subtype).toBe('albergue');
+    expect(c.classify({ tourism: 'hostel', name: 'Hostel Sigüeiro' }).subtype).toBe('hostel');
+    // a word inside another word does not count
+    expect(c.classify({ tourism: 'hostel', name: 'Mundoalbergues' }).subtype).toBe('hostel');
+  });
+
+  it('names a POI in the trail language, falling back to the plain name tag', () => {
+    const c = poiRules(camino);
+    expect(c.nameOf({ name: 'A Coruña', 'name:es': 'La Coruña', 'name:gl': 'A Coruña' })).toBe('A Coruña');
+    expect(c.nameOf({ name: 'Betanzos', 'name:es': 'Betanzos de los Caballeros' })).toBe('Betanzos');
+  });
+
+  it('drops kinds the trail has no layer for', () => {
+    expect(poiRules(camino).classify({ craft: 'distillery', name: 'Destilería' })).toBeNull();
+    expect(poiRules(scottish).classify({ craft: 'distillery', name: 'Cardhu' })).toEqual({ kind: 'distillery', subtype: 'whisky distillery' });
+  });
+});

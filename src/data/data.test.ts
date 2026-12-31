@@ -6,6 +6,11 @@ import { routeEnds, TREK_LIST, trekData } from '../lib/treks';
 // re-run of scripts/fetch-*.mjs before it reaches the UI. Checks are relative to
 // each trek's own data so any trail length or location passes.
 
+const overrides = import.meta.glob<{ keep?: Record<string, string> }>('../../data/overrides.*.json', {
+  eager: true,
+  import: 'default',
+});
+
 // fetch-trail.mjs densifies the polyline to steps of at most 100 m
 const MAX_STEP_KM = 0.1 + 1e-6;
 // detours reach lodging up to 12 km off-trail; ~0.25° is >12 km at any latitude in reach
@@ -101,6 +106,16 @@ for (const trek of TREK_LIST) {
       for (const p of poiData) {
         expect(kinds.has(p.kind)).toBe(true);
       }
+    });
+
+    it('keeps only the place types and off-trail distances its config allows', () => {
+      // POIs added or kept by hand in data/overrides.<id>.json may sit anywhere
+      const keep = overrides[`../../data/overrides.${trek.id}.json`]?.keep ?? {};
+      const fetched = poiData.filter(p => /^[nwr]\d+$/.test(p.id) && !(p.id in keep));
+      if (trek.placeTypes)
+        for (const p of fetched.filter(p => p.kind === 'town')) expect(trek.placeTypes, p.id).toContain(p.subtype);
+      for (const [kind, maxM] of Object.entries(trek.poiMaxDistM ?? {}))
+        for (const p of fetched.filter(p => p.kind === kind)) expect(p.distToTrailM, p.id).toBeLessThanOrEqual(maxM);
     });
 
     it('references in-bounds segment positions and non-negative distances', () => {
