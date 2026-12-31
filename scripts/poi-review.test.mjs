@@ -31,9 +31,36 @@ describe('diffPois', () => {
     expect(d.changed[0].fields[0]).toMatchObject({ from: '1', to: '2' });
   });
 
+  it('reports a new or changed walking route, a popularity flag, and a big change in distance to trail', () => {
+    const route = distM => ({ distM, coords: [[-3, 57], [-3.01, 57.01]] });
+    const prev = [poi('n1'), poi('n2', { detour: route(2600) }), poi('n3'), poi('n4', { distToTrailM: 100 })];
+    const next = [
+      poi('n1', { detour: route(2500) }),
+      poi('n2', { detour: route(3100) }),
+      poi('n3', { popular: true }),
+      poi('n4', { distToTrailM: 180 }), // under 100 m of change: noise
+    ];
+    expect(diffPois(prev, next).changed.map(c => [c.poi.id, c.fields])).toEqual([
+      ['n1', [{ field: 'walking route', from: null, to: '2500 m walk' }]],
+      ['n2', [{ field: 'walking route', from: '2600 m walk', to: '3100 m walk' }]],
+      ['n3', [{ field: 'popular', from: null, to: true }]],
+    ]);
+    const far = diffPois([poi('n5', { distToTrailM: 100 })], [poi('n5', { distToTrailM: 1400 })]);
+    expect(far.changed[0].fields).toEqual([{ field: 'to trail', from: '100 m', to: '1400 m' }]);
+  });
+
   it('counts a field that appears or disappears as a change', () => {
     const d = diffPois([poi('n1', { website: 'https://a.example' })], [poi('n1')]);
     expect(d.changed[0].fields).toEqual([{ field: 'website', from: 'https://a.example', to: null }]);
+  });
+});
+
+describe('normalizeOverrides', () => {
+  it('fills in missing keys and rejects an edit that would move a POI', () => {
+    expect(normalizeOverrides({ exclude: { n1: 'closed' } })).toEqual({ exclude: { n1: 'closed' }, keep: {}, edit: {}, add: [] });
+    expect(() => normalizeOverrides({ edit: { n1: { name: 'Fine' }, n2: { lat: 57.1, lon: -3.2 } } })).toThrow(
+      /edit n2 changes lat, lon/,
+    );
   });
 });
 
@@ -63,6 +90,14 @@ describe('suspiciousPois', () => {
     ];
     expect(suspiciousPois(pois).map(p => p.id)).toEqual(['n1', 'n2']);
   });
+
+  it('ignores a spam word that is part of the own name of the POI, but not other spam words', () => {
+    const pois = [
+      poi('n1', { name: 'Café Casino', website: 'https://cafecasino.gal/' }),
+      poi('n2', { name: 'Casino Bar', website: 'https://casinobar.example/', imageUrl: 'https://x.example/poker.png' }),
+    ];
+    expect(suspiciousPois(pois).map(p => p.id)).toEqual(['n2']);
+  });
 });
 
 describe('reviewMarkdown', () => {
@@ -85,5 +120,15 @@ describe('reviewMarkdown', () => {
     expect(md).toContain('| name | P n1 | Renamed |');
     expect(md).toContain('## Links to check');
     expect(md).toContain('- keep `n8`');
+  });
+
+  it('escapes names that would break a table cell or a link label', () => {
+    const prev = [poi('n1', { name: 'Old' })];
+    const pois = [poi('n1', { name: 'Bar | Grill [closed]' })];
+    const md = reviewMarkdown({ ...base, pois, prev, diff: diffPois(prev, pois) });
+    const row = md.split('\n').find(l => l.includes('n1') && l.includes('| name |'));
+    expect(row).toContain('[Bar \\| Grill \\[closed\\]](https://www.openstreetmap.org/node/1)');
+    // escaped pipes don't split the row: 5 cells
+    expect(row.replaceAll('\\|', '').split('|')).toHaveLength(7);
   });
 });

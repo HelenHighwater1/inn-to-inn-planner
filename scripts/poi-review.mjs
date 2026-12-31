@@ -4,14 +4,30 @@
 // overrides.<trek>.json (every key optional; ids are POI ids such as "n123"):
 //   exclude: { id: reason }        drop a POI OSM still has (closed, wrong, duplicate)
 //   keep:    { id: reason }        keep a POI the distance catchment would drop
-//   edit:    { id: { field: value, reason } }  patch fields after enrichment; null removes one
+//   edit:    { id: { field: value, reason } }  patch fields after enrichment; null removes one.
+//            Not lat/lon: to move a POI, exclude it and add it at the right place.
 //   add:     [ { name, kind, subtype?, lat, lon, website?, phone?, imageUrl?, id? } ]
 //            POIs OSM lacks; ids default to "m-<name>"
 
-const FIELDS = ['name', 'kind', 'subtype', 'website', 'phone', 'imageUrl'];
+const FIELDS = ['name', 'kind', 'subtype', 'website', 'phone', 'imageUrl', 'popular'];
 const MOVED_M = 50; // a position change smaller than this is noise
+const TO_TRAIL_M = 100; // likewise for the distance to the trail
+// a walked detour, summarised: its geometry would flood the report
+const walk = p => (p.detour ? `${p.detour.distM} m walk` : null);
 
-export const normalizeOverrides = (o = {}) => ({ exclude: {}, keep: {}, edit: {}, add: [], ...o });
+// fields fixed by where the POI sits; an edit would move the pin but not its trail position
+const POSITION = ['lat', 'lon', 'seg', 'segIdx', 'distToTrailM', 'alt'];
+
+/** The overrides with every key present; throws on an edit that would move a POI. */
+export function normalizeOverrides(o = {}) {
+  const out = { exclude: {}, keep: {}, edit: {}, add: [], ...o };
+  for (const [id, fields] of Object.entries(out.edit)) {
+    const bad = Object.keys(fields).filter(k => POSITION.includes(k));
+    if (bad.length)
+      throw new Error(`overrides: edit ${id} changes ${bad.join(', ')}; to move a POI, exclude it and add it at the right place`);
+  }
+  return out;
+}
 
 export const manualId = m => m.id ?? `m-${m.name.toLowerCase().replace(/\W+/g, '-')}`;
 
@@ -44,10 +60,17 @@ export function staleOverrides(o, pois, fetched) {
 }
 
 // gambling spam is what a lapsed small-business domain usually turns into
-const SPAM = /casino|gamstop|gambl|\bslots?\b|rtpslot|poker|betting|sportsbook|\bwin88\b|togel|judi/i;
+const SPAM = /casino|gamstop|gambl|\bslots?\b|rtpslot|poker|betting|sportsbook|\bwin88\b|togel|judi/gi;
 
-/** POIs whose website or photo looks like a hijacked domain: a person should check them. */
-export const suspiciousPois = pois => pois.filter(p => SPAM.test(`${p.website ?? ''} ${p.imageUrl ?? ''}`));
+/**
+ * POIs whose website or photo looks like a hijacked domain: a person should check
+ * them. A word that is also in the POI's name doesn't count (Café Casino's own site).
+ */
+export const suspiciousPois = pois =>
+  pois.filter(p => {
+    const name = (p.name ?? '').toLowerCase();
+    return [...`${p.website ?? ''} ${p.imageUrl ?? ''}`.matchAll(SPAM)].some(m => !name.includes(m[0].toLowerCase()));
+  });
 
 const metres = (a, b) => {
   const k = 111320;
@@ -73,6 +96,9 @@ export function diffPois(prev, next) {
     }));
     const moved = Math.round(metres(p, q));
     if (moved >= MOVED_M) fields.push({ field: 'position', from: null, to: `moved ${moved} m` });
+    if (Math.abs(p.distToTrailM - q.distToTrailM) >= TO_TRAIL_M)
+      fields.push({ field: 'to trail', from: `${q.distToTrailM} m`, to: `${p.distToTrailM} m` });
+    if (walk(p) !== walk(q)) fields.push({ field: 'walking route', from: walk(q), to: walk(p) });
     if (fields.length) changed.push({ poi: p, fields });
   }
   return { added, removed, changed };
@@ -82,12 +108,14 @@ const osmUrl = id => {
   const type = { n: 'node', w: 'way', r: 'relation' }[id[0]];
   return type && /^\d+$/.test(id.slice(1)) ? `https://www.openstreetmap.org/${type}/${id.slice(1)}` : null;
 };
+// OSM names and URLs can hold characters that end a table cell or a link label
+const md = v => String(v).replace(/[\\|[\]]/g, '\\$&');
 const ref = p => {
   const url = osmUrl(p.id);
-  const label = p.name ? `${p.name}` : '(unnamed)';
+  const label = p.name ? md(p.name) : '(unnamed)';
   return url ? `[${label}](${url})` : `${label} (\`${p.id}\`)`;
 };
-const cell = v => (v === null ? '–' : String(v).replaceAll('|', '\\|'));
+const cell = v => (v === null ? '–' : md(v));
 const row = p => `| ${ref(p)} | \`${p.id}\` | ${p.kind}${p.subtype ? ` (${p.subtype})` : ''} | ${p.distToTrailM} m |`;
 const table = list => ['| POI | id | Kind | To trail |', '| --- | --- | --- | --- |', ...list.map(row)];
 
