@@ -1,6 +1,6 @@
 # Inn-to-Inn Planner
 
-An interactive planner for walking long-distance trails inn to inn. It currently covers two Scottish trails: the [Speyside Way](https://www.speysideway.org/) (Buckie to Newtonmore) and the [Great Glen Way](https://www.highland.gov.uk/greatglenway) (Fort William to Inverness). Pick your overnight stops on the map and it builds a day-by-day itinerary with distances, climbing, and lodging/food options along the route.
+An interactive planner for walking long-distance trails inn to inn. It currently covers the [Speyside Way](https://www.speysideway.org/) (Buckie to Newtonmore), the [Great Glen Way](https://www.highland.gov.uk/greatglenway) (Fort William to Inverness), and the [Camino Inglés](https://www.caminodesantiago.gal/en/plan/the-routes/english-way) (Ferrol or A Coruña to Santiago de Compostela). Pick your overnight stops on the map and it builds a day-by-day itinerary with distances, climbing, and lodging/food options along the route.
 
 Built with React, TypeScript, Vite, and [MapLibre GL](https://maplibre.org/). All map and POI data comes from OpenStreetMap — no Google APIs required.
 

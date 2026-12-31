@@ -415,6 +415,19 @@ describe('setTrek', () => {
     expect(S().restAt[S().stops[1].id]).toBe(2);
   });
 
+  it('opens a trek in its own units, and a saved plan in the units it was saved with', () => {
+    expect(S().imperial).toBe(true); // Speyside defaults to miles
+    S().setTrek('camino-ingles');
+    expect(S().imperial).toBe(false); // the Camino defaults to km
+    S().setImperial(true);
+    S().setTrek('speyside');
+    S().setImperial(false);
+    S().setTrek('camino-ingles');
+    expect(S().imperial).toBe(true); // its saved plan keeps the miles chosen on it
+    S().setTrek('speyside');
+    expect(S().imperial).toBe(false);
+  });
+
   it('restores the last-viewed trek on a fresh load', async () => {
     S().setTrek('great-glen-way');
     S().setRestDays(S().stops[1].id, 1);
