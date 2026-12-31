@@ -196,7 +196,7 @@ function stateFromBlob(blob: Persisted | null): RouteState {
     extras: {},
     lunch: {},
     reversed: false,
-    imperial: true,
+    imperial: activeTrek().units === 'imperial',
   };
 }
 

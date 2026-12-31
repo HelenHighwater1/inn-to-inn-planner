@@ -16,7 +16,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const RAW = join(ROOT, 'data', 'raw');
 const TREK = trekArg(process.argv);
 const OUT = join(ROOT, TREK.trailOut);
-const REL_ID = TREK.relationId;
+// the trail's main route (multi-route trails are built per route later)
+const ROUTE = TREK.routes[0];
+const REL_ID = ROUTE.relation;
 const OVERPASS_MIRRORS = [
   'https://overpass-api.de/api/interpreter',
   'https://overpass.kumi.systems/api/interpreter',
@@ -72,7 +74,7 @@ async function loadRaw() {
 // keep only main-line ways (see osm-route.mjs); a way missing from the cached
 // ways means the two cache files are out of step or the config changed
 function mainLineWays(rel, waysData) {
-  const ids = mainLineWayIds(rel.elements, REL_ID, TREK.excludeRelations);
+  const ids = mainLineWayIds(rel.elements, REL_ID, ROUTE.excludeRelations);
   const byId = new Map(waysData.elements.filter(e => e.type === 'way').map(w => [w.id, w]));
   const missing = ids.filter(id => !byId.has(id));
   if (missing.length)
@@ -108,7 +110,7 @@ function assemble(waysData) {
     nodePos.set(w.nodes[w.nodes.length - 1], w.geometry[w.geometry.length - 1]);
   }
   terminals.sort(
-    (a, b) => dist(nodePos.get(a), TREK.start) - dist(nodePos.get(b), TREK.start),
+    (a, b) => dist(nodePos.get(a), ROUTE.start) - dist(nodePos.get(b), ROUTE.start),
   );
   let at = terminals[0];
   const goal = terminals[terminals.length - 1];

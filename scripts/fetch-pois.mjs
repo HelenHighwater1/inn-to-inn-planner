@@ -31,17 +31,19 @@ const pad = 0.04; // ~4km
 const bbox = `${Math.min(...lats) - pad},${Math.min(...lons) - pad},${Math.max(...lats) + pad},${Math.max(...lons) + pad}`;
 // Tag values per kind. The query and classify() both use these sets, and the
 // query regexes are anchored: unanchored, `pub` matched `public_bookcase`.
-const LODGING = ['hotel', 'guest_house', 'hostel', 'bed_and_breakfast', 'alpine_hut', 'camp_site', 'caravan_site', 'chalet'];
+// Lodging (tourism=*) values come from the trail config, e.g. albergues later.
+const LODGING = TREK.lodging;
+const KINDS = new Set(TREK.poiKinds);
 const FOOD = ['restaurant', 'cafe', 'pub', 'bar', 'fast_food', 'bistro'];
 const PLACES = ['city', 'town', 'village', 'hamlet'];
 const anyOf = values => `^(${values.join('|')})$`;
 const QUERY = `[out:json][timeout:120];(
   nwr["tourism"~"${anyOf(LODGING)}"](${bbox});
   nwr["amenity"~"${anyOf(FOOD)}"](${bbox});
-  nwr["craft"="distillery"](${bbox});
+${KINDS.has('distillery') ? `  nwr["craft"="distillery"](${bbox});
   nwr["man_made"="distillery"](${bbox});
   nwr["distillery"](${bbox});
-  nwr["place"~"${anyOf(PLACES)}"](${bbox});
+` : ''}  nwr["place"~"${anyOf(PLACES)}"](${bbox});
 );out center tags;`;
 
 async function loadRaw() {
@@ -99,8 +101,15 @@ function positionAt(fracIdx) {
   return { lat: a.lat + (b.lat - a.lat) * t, lon: a.lon + (b.lon - a.lon) * t };
 }
 
+// prefer the name in the trail's configured language, e.g. name:en, over `name`
+const nameOf = t => t[`name:${TREK.language}`] ?? t.name ?? null;
+
 function classify(e) {
-  const t = e.tags || {};
+  const c = classifyTags(e.tags || {});
+  return c && KINDS.has(c.kind) ? c : null;
+}
+
+function classifyTags(t) {
   // distilleries first: many also carry tourism=attraction / amenity tags
   if (t.craft === 'distillery' || t.man_made === 'distillery' || (t.distillery && t.distillery !== 'no')) {
     const subtype = !t.product || t.product === 'whisky' ? 'whisky distillery' : `${t.product} distillery`;
@@ -145,7 +154,7 @@ for (const e of raw.elements) {
   if (!c) continue;
   const lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon;
   if (lat == null || lon == null) continue;
-  const key = `${c.kind}:${e.tags?.name ?? `${e.type}${e.id}`}`;
+  const key = `${c.kind}:${nameOf(e.tags ?? {}) ?? `${e.type}${e.id}`}`;
   if (c.kind === 'town' && seen.has(key)) continue; // dedupe town labels
   seen.add(key);
   const { fracIdx, distM } = nearestOnTrail(lat, lon);
@@ -165,7 +174,7 @@ for (const e of raw.elements) {
     c.kind === 'distillery' && !!(t.tourism || website || t.wikipedia || t.wikidata);
   const poi = {
     id: `${e.type[0]}${e.id}`,
-    name: t.name ?? null,
+    name: nameOf(t),
     kind: c.kind,
     subtype: c.subtype,
     lat: +lat.toFixed(6),

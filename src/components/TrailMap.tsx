@@ -11,6 +11,7 @@ import {
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {
+  activeTrek,
   fmtDistM,
   kmAt,
   lunchPois,
@@ -113,6 +114,14 @@ function lunchLeg(poiId: string) {
     ) ?? null
   );
 }
+
+// map layer toggles, shown only for the POI kinds the trek's config lists
+const POI_CHIPS: { kind: Poi['kind']; label: string; swatch: string }[] = [
+  { kind: 'town', label: 'Towns', swatch: 'swatch-town' },
+  { kind: 'accommodation', label: 'Lodging', swatch: 'swatch-lodging' },
+  { kind: 'food', label: 'Food', swatch: 'swatch-food' },
+  { kind: 'distillery', label: 'Distilleries', swatch: 'swatch-distillery' },
+];
 
 export function TrailMap() {
   const ref = useRef<HTMLDivElement>(null);
@@ -725,30 +734,17 @@ export function TrailMap() {
 
       <div className="map-chips" role="group" aria-label="Show on map">
         <span className="map-chips-label">Show</span>
-        <button className={chip(showPois.town)} aria-pressed={showPois.town} onClick={() => togglePoi('town')}>
-          <span className="swatch swatch-town" />
-          Towns
-        </button>
-        <button
-          className={chip(showPois.accommodation)}
-          aria-pressed={showPois.accommodation}
-          onClick={() => togglePoi('accommodation')}
-        >
-          <span className="swatch swatch-lodging" />
-          Lodging
-        </button>
-        <button className={chip(showPois.food)} aria-pressed={showPois.food} onClick={() => togglePoi('food')}>
-          <span className="swatch swatch-food" />
-          Food
-        </button>
-        <button
-          className={chip(showPois.distillery)}
-          aria-pressed={showPois.distillery}
-          onClick={() => togglePoi('distillery')}
-        >
-          <span className="swatch swatch-distillery" />
-          Distilleries
-        </button>
+        {POI_CHIPS.filter(c => activeTrek().poiKinds.includes(c.kind)).map(c => (
+          <button
+            key={c.kind}
+            className={chip(showPois[c.kind])}
+            aria-pressed={showPois[c.kind]}
+            onClick={() => togglePoi(c.kind)}
+          >
+            <span className={`swatch ${c.swatch}`} />
+            {c.label}
+          </button>
+        ))}
       </div>
 
       <div className="map-zoom" role="group" aria-label="Map controls">

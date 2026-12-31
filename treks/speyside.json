@@ -1,0 +1,22 @@
+{
+  "id": "speyside",
+  "name": "Speyside Way",
+  "country": ["GB"],
+  "language": "en",
+  "units": "imperial",
+  "from": "Buckie",
+  "to": "Newtonmore",
+  "direction": { "forward": "Sea to hills", "reverse": "Hills to sea" },
+  "defaultStops": ["Buckie", "Fochabers", "Craigellachie", "Ballindalloch", "Grantown-on-Spey", "Aviemore", "Newtonmore"],
+  "routes": [
+    {
+      "id": "main",
+      "name": "Speyside Way",
+      "relation": 1026251,
+      "start": { "lat": 57.677, "lon": -2.968 },
+      "excludeRelations": [1754431]
+    }
+  ],
+  "lodging": ["hotel", "guest_house", "hostel", "bed_and_breakfast", "alpine_hut", "camp_site", "caravan_site", "chalet"],
+  "poiKinds": ["accommodation", "food", "town", "distillery"]
+}
