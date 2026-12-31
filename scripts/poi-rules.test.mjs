@@ -36,6 +36,16 @@ describe('poiRules', () => {
     expect(c.classify({ tourism: 'hostel', name: 'Mundoalbergues' }).subtype).toBe('hostel');
   });
 
+  it('relabels a guest house named like a hostel as a hostel', () => {
+    const s = poiRules(scottish);
+    for (const name of ['Newtonmore Hostel', 'Aviemore Bunkhouse', 'Inverness Backpackers', 'Glen Feshie Bothy'])
+      expect(s.classify({ tourism: 'guest_house', name }).subtype, name).toBe('hostel');
+    expect(s.classify({ tourism: 'guest_house', name: 'Hostelry House' }).subtype).toBe('guest_house'); // whole words only
+    expect(s.classify({ tourism: 'hotel', name: 'Bothy Hotel' }).subtype).toBe('hotel'); // only guest houses
+    // the Camino's pilgrim label stays more specific than hostel
+    expect(poiRules(camino).classify({ tourism: 'guest_house', name: 'Albergue Río Eume' }).subtype).toBe('albergue');
+  });
+
   it('names a POI in the trail language, falling back to the plain name tag', () => {
     const c = poiRules(camino);
     expect(c.nameOf({ name: 'A Coruña', 'name:es': 'La Coruña', 'name:gl': 'A Coruña' })).toBe('A Coruña');
