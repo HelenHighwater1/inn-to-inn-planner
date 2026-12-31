@@ -1,46 +1,117 @@
 # Speyside Way POI review
 
-OSM data as of 2026-09-26T21:20:34Z. 427 POIs: 109 food, 27 distillery, 72 town, 219 accommodation. 53 have no name.
+OSM data as of 2026-09-26T21:20:34Z. 328 POIs: 109 food, 27 distillery, 72 town, 120 accommodation. 14 have no name.
 
-Since the previous data: 0 added, 0 removed, 34 changed.
+Since the previous data: 0 added, 99 removed, 1 changed.
+
+## Removed
+
+| POI | id | Kind | To trail |
+| --- | --- | --- | --- |
+| [(unnamed)](https://www.openstreetmap.org/way/1287604080) | `w1287604080` | accommodation (chalet) | 2487 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1287604081) | `w1287604081` | accommodation (chalet) | 2477 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1287604082) | `w1287604082` | accommodation (chalet) | 2467 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1287604083) | `w1287604083` | accommodation (chalet) | 2457 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1287604084) | `w1287604084` | accommodation (chalet) | 2447 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1287604085) | `w1287604085` | accommodation (chalet) | 2438 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1287604086) | `w1287604086` | accommodation (chalet) | 2428 m |
+| [47 Yardie](https://www.openstreetmap.org/way/791556166) | `w791556166` | accommodation (chalet) | 14 m |
+| [Taighsona Bothy](https://www.openstreetmap.org/way/641673237) | `w641673237` | accommodation (chalet) | 2189 m |
+| [Rhynagarrie Mill](https://www.openstreetmap.org/way/911146118) | `w911146118` | accommodation (chalet) | 1006 m |
+| [Snug in Grantown](https://www.openstreetmap.org/node/6375727317) | `n6375727317` | accommodation (chalet) | 441 m |
+| [Butterfly Cottage](https://www.openstreetmap.org/way/804273091) | `w804273091` | accommodation (chalet) | 278 m |
+| [Moray Lodge](https://www.openstreetmap.org/node/13462952446) | `n13462952446` | accommodation (chalet) | 751 m |
+| [The Pines House](https://www.openstreetmap.org/way/805409420) | `w805409420` | accommodation (chalet) | 391 m |
+| [Inverallan House](https://www.openstreetmap.org/way/798005889) | `w798005889` | accommodation (chalet) | 229 m |
+| [Craggan Mill](https://www.openstreetmap.org/way/798005874) | `w798005874` | accommodation (chalet) | 677 m |
+| [The Grey House](https://www.openstreetmap.org/way/767367658) | `w767367658` | accommodation (chalet) | 195 m |
+| [Old Smithy](https://www.openstreetmap.org/way/111491084) | `w111491084` | accommodation (chalet) | 996 m |
+| [The Ben](https://www.openstreetmap.org/way/111491085) | `w111491085` | accommodation (chalet) | 975 m |
+| [Creggan](https://www.openstreetmap.org/way/111491086) | `w111491086` | accommodation (chalet) | 970 m |
+| [Travellers Cottage](https://www.openstreetmap.org/way/770330234) | `w770330234` | accommodation (chalet) | 1522 m |
+| [Big Husky Lodge](https://www.openstreetmap.org/node/8145818561) | `n8145818561` | accommodation (chalet) | 1874 m |
+| [Westcroftmore Holiday Cottage](https://www.openstreetmap.org/node/1574363836) | `n1574363836` | accommodation (chalet) | 1622 m |
+| [Kincardine Cottage](https://www.openstreetmap.org/way/798959357) | `w798959357` | accommodation (chalet) | 2124 m |
+| [Milton Cottage](https://www.openstreetmap.org/node/1574370894) | `n1574370894` | accommodation (chalet) | 2373 m |
+| [Dorran 1 Holiday Cottage](https://www.openstreetmap.org/node/1574345696) | `n1574345696` | accommodation (chalet) | 1066 m |
+| [Dorran 2 Holiday Cottage](https://www.openstreetmap.org/node/1574350069) | `n1574350069` | accommodation (chalet) | 1073 m |
+| [Pityoulish Cottage](https://www.openstreetmap.org/node/1574351782) | `n1574351782` | accommodation (chalet) | 1156 m |
+| [Pityoulish Lodge](https://www.openstreetmap.org/node/1574357879) | `n1574357879` | accommodation (chalet) | 1179 m |
+| [The Grieves Holiday Cottage](https://www.openstreetmap.org/node/1574360377) | `n1574360377` | accommodation (chalet) | 1206 m |
+| [Loch Cottage](https://www.openstreetmap.org/node/1574355170) | `n1574355170` | accommodation (chalet) | 1138 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1324984886) | `w1324984886` | accommodation (chalet) | 504 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1324984887) | `w1324984887` | accommodation (chalet) | 515 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1324984888) | `w1324984888` | accommodation (chalet) | 526 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1324984889) | `w1324984889` | accommodation (chalet) | 538 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1324984890) | `w1324984890` | accommodation (chalet) | 550 m |
+| [The Lookout](https://www.openstreetmap.org/way/721278072) | `w721278072` | accommodation (chalet) | 452 m |
+| [Lochnagar Lodge](https://www.openstreetmap.org/way/721278073) | `w721278073` | accommodation (chalet) | 420 m |
+| [Arisaig House](https://www.openstreetmap.org/way/721278075) | `w721278075` | accommodation (chalet) | 466 m |
+| [North Star Lodge](https://www.openstreetmap.org/way/721278071) | `w721278071` | accommodation (chalet) | 427 m |
+| [Snowmass Lodge](https://www.openstreetmap.org/way/721278065) | `w721278065` | accommodation (chalet) | 452 m |
+| [Craigellachie Retreat](https://www.openstreetmap.org/way/721278033) | `w721278033` | accommodation (chalet) | 462 m |
+| [Burnside House](https://www.openstreetmap.org/way/721278037) | `w721278037` | accommodation (chalet) | 475 m |
+| [Beaver Creek Lodge](https://www.openstreetmap.org/way/721278038) | `w721278038` | accommodation (chalet) | 540 m |
+| [Bracken House](https://www.openstreetmap.org/way/721278023) | `w721278023` | accommodation (chalet) | 490 m |
+| [The Shelter Stone](https://www.openstreetmap.org/way/579530468) | `w579530468` | accommodation (chalet) | 28 m |
+| [(unnamed)](https://www.openstreetmap.org/way/800850910) | `w800850910` | accommodation (chalet) | 260 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1332184114) | `w1332184114` | accommodation (chalet) | 256 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1332184128) | `w1332184128` | accommodation (chalet) | 208 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1332184129) | `w1332184129` | accommodation (chalet) | 228 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1332184134) | `w1332184134` | accommodation (chalet) | 201 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1332184130) | `w1332184130` | accommodation (chalet) | 231 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1332184132) | `w1332184132` | accommodation (chalet) | 222 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1332184133) | `w1332184133` | accommodation (chalet) | 206 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1332184135) | `w1332184135` | accommodation (chalet) | 172 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1332184136) | `w1332184136` | accommodation (chalet) | 184 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1332184141) | `w1332184141` | accommodation (chalet) | 99 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1332184137) | `w1332184137` | accommodation (chalet) | 177 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1332184139) | `w1332184139` | accommodation (chalet) | 149 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1332184131) | `w1332184131` | accommodation (chalet) | 212 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1332184140) | `w1332184140` | accommodation (chalet) | 123 m |
+| [(unnamed)](https://www.openstreetmap.org/way/1332184138) | `w1332184138` | accommodation (chalet) | 193 m |
+| [(unnamed)](https://www.openstreetmap.org/way/579530693) | `w579530693` | accommodation (chalet) | 94 m |
+| [(unnamed)](https://www.openstreetmap.org/way/579530690) | `w579530690` | accommodation (chalet) | 81 m |
+| [(unnamed)](https://www.openstreetmap.org/way/579530689) | `w579530689` | accommodation (chalet) | 68 m |
+| [(unnamed)](https://www.openstreetmap.org/way/579530679) | `w579530679` | accommodation (chalet) | 56 m |
+| [(unnamed)](https://www.openstreetmap.org/way/579530681) | `w579530681` | accommodation (chalet) | 44 m |
+| [Pinebank Chalets](https://www.openstreetmap.org/node/6010877262) | `n6010877262` | accommodation (chalet) | 76 m |
+| [Lurchers Cabin](https://www.openstreetmap.org/node/6258651614) | `n6258651614` | accommodation (chalet) | 107 m |
+| [(unnamed)](https://www.openstreetmap.org/way/579530685) | `w579530685` | accommodation (chalet) | 64 m |
+| [(unnamed)](https://www.openstreetmap.org/way/579530695) | `w579530695` | accommodation (chalet) | 99 m |
+| [(unnamed)](https://www.openstreetmap.org/way/579530683) | `w579530683` | accommodation (chalet) | 48 m |
+| [Aviemore Holiday Park](https://www.openstreetmap.org/way/113806012) | `w113806012` | accommodation (chalet) | 244 m |
+| [Alvie House](https://www.openstreetmap.org/way/225620615) | `w225620615` | accommodation (chalet) | 914 m |
+| [Cairngorm Christian Centre](https://www.openstreetmap.org/way/225617444) | `w225617444` | accommodation (chalet) | 248 m |
+| [Glenfeshie House](https://www.openstreetmap.org/node/11591859670) | `n11591859670` | accommodation (chalet) | 799 m |
+| [Balnacraig Lodge](https://www.openstreetmap.org/way/800773071) | `w800773071` | accommodation (chalet) | 964 m |
+| [Ruthven House Holiday Cottages](https://www.openstreetmap.org/way/308118275) | `w308118275` | accommodation (chalet) | 134 m |
+| [Old Distillery Lodge](https://www.openstreetmap.org/way/577555055) | `w577555055` | accommodation (chalet) | 212 m |
+| [Arden House](https://www.openstreetmap.org/way/576697496) | `w576697496` | accommodation (chalet) | 32 m |
+| [Glenspey](https://www.openstreetmap.org/way/576697276) | `w576697276` | accommodation (chalet) | 27 m |
+| [(unnamed)](https://www.openstreetmap.org/way/577555223) | `w577555223` | accommodation (chalet) | 74 m |
+| [Te Bheag](https://www.openstreetmap.org/way/198590532) | `w198590532` | accommodation (chalet) | 58 m |
+| [(unnamed)](https://www.openstreetmap.org/way/642266998) | `w642266998` | accommodation (chalet) | 581 m |
+| [(unnamed)](https://www.openstreetmap.org/way/642266999) | `w642266999` | accommodation (chalet) | 593 m |
+| [Einich](https://www.openstreetmap.org/way/198580191) | `w198580191` | accommodation (chalet) | 102 m |
+| [Beagle Cottage](https://www.openstreetmap.org/way/198509083) | `w198509083` | accommodation (chalet) | 95 m |
+| [Squirrel View](https://www.openstreetmap.org/node/5934195175) | `n5934195175` | accommodation (chalet) | 363 m |
+| [Netherwood](https://www.openstreetmap.org/node/5934200994) | `n5934200994` | accommodation (chalet) | 480 m |
+| [Fronthill](https://www.openstreetmap.org/way/198509151) | `w198509151` | accommodation (chalet) | 954 m |
+| [Balvatin Cottages](https://www.openstreetmap.org/way/198580084) | `w198580084` | accommodation (chalet) | 817 m |
+| [Erindearn](https://www.openstreetmap.org/way/198580119) | `w198580119` | accommodation (chalet) | 646 m |
+| [The Old Station](https://www.openstreetmap.org/way/198580153) | `w198580153` | accommodation (chalet) | 735 m |
+| [The Signal Box](https://www.openstreetmap.org/way/198580168) | `w198580168` | accommodation (chalet) | 700 m |
+| [Woodlands](https://www.openstreetmap.org/way/198580188) | `w198580188` | accommodation (chalet) | 600 m |
+| [Thistle Dubh](https://www.openstreetmap.org/way/198580194) | `w198580194` | accommodation (chalet) | 274 m |
+| [Glenthorne Cottage](https://www.openstreetmap.org/way/225785071) | `w225785071` | accommodation (chalet) | 199 m |
+| [Ptarmigan Lodge](https://www.openstreetmap.org/way/275566238) | `w275566238` | accommodation (chalet) | 2452 m |
+| [East Croftroy](https://www.openstreetmap.org/way/617654371) | `w617654371` | accommodation (chalet) | 787 m |
 
 ## Changed
 
 | POI | id | Field | Before | After |
 | --- | --- | --- | --- | --- |
-| [Mosstodloch](https://www.openstreetmap.org/node/1506296966) | `n1506296966` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Mosstodloch_-_geograph.org.uk_-_411250.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Mosstodloch_-_geograph.org.uk_-_411250.jpg/500px-Mosstodloch_-_geograph.org.uk_-_411250.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Dipple](https://www.openstreetmap.org/node/5305182944) | `n5305182944` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Crofts_of_Dipple.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Crofts_of_Dipple.jpg/500px-Crofts_of_Dipple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Fochabers](https://www.openstreetmap.org/node/470930074) | `n470930074` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Fochabers_and_the_Spey.JPG?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Fochabers_and_the_Spey.JPG/500px-Fochabers_and_the_Spey.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Auchroisk Distillery](https://www.openstreetmap.org/way/755056698) | `w755056698` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Auchroisk_Distillery.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Auchroisk_Distillery.jpg/500px-Auchroisk_Distillery.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Glentauchers Distillery](https://www.openstreetmap.org/way/561646125) | `w561646125` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Glentauchers_Distillery_-_geograph.org.uk_-_7021.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Glentauchers_distillery_-_geograph.org.uk_-_3457816.jpg/500px-Glentauchers_distillery_-_geograph.org.uk_-_3457816.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Speyburn](https://www.openstreetmap.org/node/13052881979) | `n13052881979` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Speyburn_Distillery_-_geograph.org.uk_-_6568.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/The_delightfully_located_Speyburn_Distillery_-_geograph.org.uk_-_3457103.jpg/500px-The_delightfully_located_Speyburn_Distillery_-_geograph.org.uk_-_3457103.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Rothes](https://www.openstreetmap.org/node/1137852388) | `n1137852388` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/High_Street%2C_Rothes_-_geograph.org.uk_-_1528207.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Rothes_High_Street.jpg/500px-Rothes_High_Street.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Glen Grant distillery](https://www.openstreetmap.org/way/98352187) | `w98352187` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/GlenGrant2.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/01-Glen-Grant.jpg/500px-01-Glen-Grant.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Maggieknockater](https://www.openstreetmap.org/node/8285195820) | `n8285195820` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Maggieknockater_in_2007.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Maggieknockater_in_2007.jpg/500px-Maggieknockater_in_2007.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Craigellachie Distillery](https://www.openstreetmap.org/way/895958715) | `w895958715` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Craigellachie_Distillery_-_geograph.org.uk_-_3457835.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Craigellachie_Distillery_-_geograph.org.uk_-_589148.jpg/500px-Craigellachie_Distillery_-_geograph.org.uk_-_589148.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Craigellachie](https://www.openstreetmap.org/node/440135798) | `n440135798` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Craigellachie_from_Old_Bridge.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Craigellachie_from_Old_Bridge.jpg/500px-Craigellachie_from_Old_Bridge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Macallan Distillery](https://www.openstreetmap.org/way/125083076) | `w125083076` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Approach_to_the_Macallan_Distillery_%26_Visitor_Centre-geograph-6189211-by-Peter-Moore.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/The_Macallan_malt_whisky_Distillery_-_geograph.org.uk_-_112253.jpg/500px-The_Macallan_malt_whisky_Distillery_-_geograph.org.uk_-_112253.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Aberlour](https://www.openstreetmap.org/node/861976141) | `n861976141` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Aberlour_Highland_Games_2026_(2).jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Aberlour_Highland_Games_2026_%282%29.jpg/500px-Aberlour_Highland_Games_2026_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Aberlour Distillery](https://www.openstreetmap.org/way/115917853) | `w115917853` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Aberlour_Distillery_2.JPG?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Aberlour_Distillery_-_panoramio.jpg/500px-Aberlour_Distillery_-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Glenallachie distillery](https://www.openstreetmap.org/way/321329491) | `w321329491` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Glenallachie_Distillery_-_geograph.org.uk_-_741359.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Glenallachie_Distillery_-_geograph.org.uk_-_741359.jpg/500px-Glenallachie_Distillery_-_geograph.org.uk_-_741359.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Benrinnes Distillery](https://www.openstreetmap.org/relation/6930399) | `r6930399` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Benrinnes_Distillery_-_geograph.org.uk_-_1070557.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Benrinnes_Distillery_-_geograph.org.uk_-_1070557.jpg/500px-Benrinnes_Distillery_-_geograph.org.uk_-_1070557.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Dailuaine Distillery](https://www.openstreetmap.org/way/470467584) | `w470467584` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Dailuaine_Distillery_-_geograph.org.uk_-_6578.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Dailuaine_Distillery_-_geograph.org.uk_-_1627046.jpg/500px-Dailuaine_Distillery_-_geograph.org.uk_-_1627046.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Knockando Distillery](https://www.openstreetmap.org/way/125021858) | `w125021858` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Knockando_Distillery_-_geograph.org.uk_-_539251.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Knockando_Distillery_-_geograph.org.uk_-_539251.jpg/500px-Knockando_Distillery_-_geograph.org.uk_-_539251.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Tamdhu distillery](https://www.openstreetmap.org/way/125021860) | `w125021860` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Tamdhu_Entrance_-_geograph.org.uk_-_1070533.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Tamdhu_Distillery_-_geograph.org.uk_-_3457031.jpg/500px-Tamdhu_Distillery_-_geograph.org.uk_-_3457031.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Glenfarclas Distillery](https://www.openstreetmap.org/way/125083742) | `w125083742` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Glenfarclas_Visitor_Centre.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Copper_still_at_Glenfarclas_distillery_-_geograph.org.uk_-_3237457.jpg/500px-Copper_still_at_Glenfarclas_distillery_-_geograph.org.uk_-_3237457.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Advie](https://www.openstreetmap.org/node/6018402629) | `n6018402629` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Advie_Church.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Advie_Church.jpg/500px-Advie_Church.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Cromdale](https://www.openstreetmap.org/node/915725565) | `n915725565` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Cromdale.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Cromdale.jpg/500px-Cromdale.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Grantown-on-Spey](https://www.openstreetmap.org/node/802019069) | `n802019069` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Grantown_on_Spey_Winter.JPG?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Grantown_on_Spey_Winter.JPG/500px-Grantown_on_Spey_Winter.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Dulnain Bridge](https://www.openstreetmap.org/node/5305610905) | `n5305610905` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/The_Dulnain_Bridge.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/The_Dulnain_Bridge.jpg/500px-The_Dulnain_Bridge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Nethy Bridge](https://www.openstreetmap.org/node/802019070) | `n802019070` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Nethy_Bridge_-_geograph.org.uk_-_134042.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Nethy_Bridge_-_geograph.org.uk_-_134042.jpg/500px-Nethy_Bridge_-_geograph.org.uk_-_134042.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Boat of Garten](https://www.openstreetmap.org/node/26500571) | `n26500571` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Boat_of_Garten_-_geograph.org.uk_-_364041.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Boat_of_Garten_-_geograph.org.uk_-_364041.jpg/500px-Boat_of_Garten_-_geograph.org.uk_-_364041.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Aviemore](https://www.openstreetmap.org/node/26500540) | `n26500540` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Grampian_Road%2C_Aviemore_Town_Centre_-_geograph.org.uk_-_243991.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Main_street%2C_Aviemore_-_geograph.org.uk_-_1771572.jpg/500px-Main_street%2C_Aviemore_-_geograph.org.uk_-_1771572.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Coylumbridge](https://www.openstreetmap.org/node/206344710) | `n206344710` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Badenoch_and_Strathspey_UK_location_map.svg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/View_down_the_hill_toward_Badaguish_Outdoor_Centre_-_geograph.org.uk_-_1629.jpg/500px-View_down_the_hill_toward_Badaguish_Outdoor_Centre_-_geograph.org.uk_-_1629.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Inverdruie](https://www.openstreetmap.org/node/3665715199) | `n3665715199` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/The_Scottish_Episcopal_Church_St_John_the_Baptist_Rothiemurchus_1.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Inverdruie_1.jpg/500px-Inverdruie_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Alvie](https://www.openstreetmap.org/node/6021759427) | `n6021759427` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Loch_Alvie_-_geograph.org.uk_-_214042.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Loch_Alvie_-_geograph.org.uk_-_214042.jpg/500px-Loch_Alvie_-_geograph.org.uk_-_214042.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Kincraig](https://www.openstreetmap.org/node/254146736) | `n254146736` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Kincraig_Stores_-_geograph.org.uk_-_350864.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Autumn_colour_at_Kincraig_-_geograph.org.uk_-_1527095.jpg/500px-Autumn_colour_at_Kincraig_-_geograph.org.uk_-_1527095.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Insh](https://www.openstreetmap.org/node/513956337) | `n513956337` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Insh.jpg?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Insh.jpg/500px-Insh.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Kingussie](https://www.openstreetmap.org/node/26512339) | `n26512339` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Kingussie_market_cross.gif?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Kingussie_market_cross.gif/500px-Kingussie_market_cross.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
-| [Newtonmore](https://www.openstreetmap.org/node/26512564) | `n26512564` | imageUrl | https://commons.wikimedia.org/wiki/Special:FilePath/Newtonmore2.gif?width=400 | https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Newtonmore2.gif/500px-Newtonmore2.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail |
+| [Aviemore Glamping](https://www.openstreetmap.org/node/6258651615) | `n6258651615` | subtype | chalet | hostel |
 
 To drop, keep, or fix a POI, add its id to `data/overrides.speyside.json` and fetch again.

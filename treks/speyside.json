@@ -17,6 +17,6 @@
       "excludeRelations": [1754431]
     }
   ],
-  "lodging": ["hotel", "guest_house", "hostel", "bed_and_breakfast", "alpine_hut", "camp_site", "caravan_site", "chalet"],
+  "lodging": ["hotel", "guest_house", "hostel", "bed_and_breakfast", "alpine_hut", "camp_site", "caravan_site"],
   "poiKinds": ["accommodation", "food", "town", "distillery"]
 }

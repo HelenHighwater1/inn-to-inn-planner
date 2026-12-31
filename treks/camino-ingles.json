@@ -27,7 +27,7 @@
       "defaultStops": ["A Coruña", "Bruma", "Sigüeiro", "Santiago de Compostela"]
     }
   ],
-  "lodging": ["hotel", "guest_house", "hostel", "bed_and_breakfast", "apartment", "camp_site"],
+  "lodging": ["hotel", "guest_house", "hostel", "bed_and_breakfast", "camp_site"],
   "placeTypes": ["city", "town", "village"],
   "poiMaxDistM": { "food": 500 },
   "poiKinds": ["accommodation", "food", "town"]

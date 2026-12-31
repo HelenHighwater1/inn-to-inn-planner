@@ -108,6 +108,11 @@ for (const trek of TREK_LIST) {
       }
     });
 
+    it('lists no self-catering lets as lodging', () => {
+      for (const p of poiData.filter(p => p.kind === 'accommodation'))
+        expect(['chalet', 'apartment'], `${p.id} ${p.name}`).not.toContain(p.subtype);
+    });
+
     it('keeps only the place types and off-trail distances its config allows', () => {
       // POIs added or kept by hand in data/overrides.<id>.json may sit anywhere
       const keep = overrides[`../../data/overrides.${trek.id}.json`]?.keep ?? {};
