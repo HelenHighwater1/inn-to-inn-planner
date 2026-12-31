@@ -107,6 +107,43 @@ header {
   border-color: var(--line-btn);
 }
 
+/* a picked trek whose data failed to download */
+.trek-error {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: -1px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 12px;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--amber-text);
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-float);
+}
+
+.trek-error button {
+  padding: 3px 9px;
+  border: 1px solid var(--amber-border);
+  border-radius: 7px;
+  background: var(--card);
+  font: inherit;
+  font-weight: 600;
+  color: var(--amber-text);
+  cursor: pointer;
+}
+
+.trek-error button[aria-label='Dismiss'] {
+  border-color: transparent;
+  background: transparent;
+  font-size: 15px;
+  line-height: 1;
+}
+
 .trek-menu {
   position: absolute;
   top: calc(100% + 6px);

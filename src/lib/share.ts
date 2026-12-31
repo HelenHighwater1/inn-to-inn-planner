@@ -13,7 +13,7 @@ export function b64decode(s: string): object {
 }
 
 /** The itinerary blob in a `#i=` share link, if the URL has a valid one. */
-export function readHashBlob(): { t?: unknown } | null {
+function readHashBlob(): { t?: unknown } | null {
   try {
     const h = location.hash;
     return h.startsWith('#i=') ? (b64decode(h.slice(3)) as { t?: unknown }) : null;
@@ -23,10 +23,9 @@ export function readHashBlob(): { t?: unknown } | null {
 }
 
 /** The trek to open: the share link's, else the last viewed, else the default. */
-export function requestedTrek(): TrekId {
-  const blob = readHashBlob();
+function requestedTrek(hash: { t?: unknown } | null): TrekId {
   // a share link without a trek id predates multi-trek support and is Speyside
-  if (blob) return isTrekId(blob.t) ? blob.t : DEFAULT_TREK;
+  if (hash) return isTrekId(hash.t) ? hash.t : DEFAULT_TREK;
   let last: string | null = null;
   try {
     last = localStorage.getItem(LS_TREK);
@@ -34,4 +33,19 @@ export function requestedTrek(): TrekId {
     /* blocked storage — fall through to the default trek */
   }
   return isTrekId(last) ? last : DEFAULT_TREK;
+}
+
+let startup: { trek: TrekId; hash: { t?: unknown } | null } | undefined;
+
+/**
+ * What the page opens with, decided once: main.tsx downloads this trek and the
+ * store opens it. Re-reading later could pick another trek (another tab writes
+ * the last-viewed key mid-download) whose data isn't loaded.
+ */
+export function startupRequest() {
+  if (!startup) {
+    const hash = readHashBlob();
+    startup = { trek: requestedTrek(hash), hash };
+  }
+  return startup;
 }
