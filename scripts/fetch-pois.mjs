@@ -444,6 +444,13 @@ async function enrichImages(list) {
 await enrichFromWikidata(pois);
 await enrichImages(pois);
 applyEdits(pois, overrides.edit); // after enrichment, so an edit can clear a bad photo
+// Google place IDs from google-place-ids.mjs, for the app's Google details card
+const GOOGLE_IDS = join(ROOT, TREK.googleIds);
+if (existsSync(GOOGLE_IDS)) {
+  const googleIds = JSON.parse(readFileSync(GOOGLE_IDS, 'utf8'));
+  for (const p of pois) if (googleIds[p.id]) p.googlePlaceId = googleIds[p.id];
+  console.log('with Google place IDs:', pois.filter(p => p.googlePlaceId).length);
+}
 console.log('with photos:', pois.filter(p => p.imageUrl).length);
 const counts = pois.reduce((m, p) => ((m[p.kind] = (m[p.kind] || 0) + 1), m), {});
 console.log(`kept ${pois.length} POIs:`, counts);

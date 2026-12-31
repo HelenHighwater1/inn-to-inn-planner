@@ -35,6 +35,7 @@ function withPaths(cfg) {
     rawPois: `data/raw/${id}-pois-osm.json`,
     overrides: `data/overrides.${id}.json`,
     review: `data/review/${id}.md`,
+    googleIds: `data/raw/${id}-google-ids.json`,
   };
 }
 

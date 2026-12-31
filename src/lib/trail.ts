@@ -31,6 +31,7 @@ export interface Poi {
   beds?: number; // albergues: places in the official register
   publicAlbergue?: boolean; // part of Galicia's public Xacobeo albergue network
   closedUntil?: string; // YYYY-MM-DD: temporarily closed, hidden until this date (set by an override)
+  googlePlaceId?: string; // Google place ID, for the Google card in popups (scripts/google-place-ids.mjs)
   detour?: { distM: number; coords: [number, number][] }; // foot-routed spur from the best trail junction
 }
 

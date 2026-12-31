@@ -30,6 +30,7 @@ import {
 } from '../lib/trail';
 import { deriveDays, deriveSegments } from '../lib/itinerary';
 import { variantDeltaKm } from '../lib/network';
+import { googleCard } from '../lib/google';
 import { usePlanner } from '../store';
 import { AMBER, COPPER, COPPER_TEXT, dayColor, HEATHER, PAPER, PIN_FILL, SKIPPED } from '../lib/colors';
 import { MAP_STYLE } from '../lib/mapStyle';
@@ -238,6 +239,8 @@ export function TrailMap() {
       body.appendChild(a);
     }
     el.appendChild(body);
+    const card = googleCard(poi);
+    if (card) el.appendChild(card);
 
     const st = usePlanner.getState();
     const action = (label: string, secondary: boolean, run: () => void) => {
@@ -275,7 +278,7 @@ export function TrailMap() {
     }
 
     popupRef.current?.remove();
-    const popup = new Popup({ closeButton: true, maxWidth: '280px' })
+    const popup = new Popup({ closeButton: true, maxWidth: card ? '320px' : '280px' })
       .setLngLat([poi.lon, poi.lat])
       .setDOMContent(el)
       .addTo(map);
@@ -360,10 +363,14 @@ export function TrailMap() {
       fitBoundsOptions: { padding: 60 },
       attributionControl: {
         compact: false,
-        // CC BY-SA 4.0 asks for credit where the albergue register's data is shown
-        ...(activeTrek().xuntaAlbergues
-          ? { customAttribution: '<a href="https://abertos.xunta.gal/" target="_blank" rel="noopener">Albergues: Xunta de Galicia</a>' }
-          : {}),
+        customAttribution: [
+          // CC BY-SA 4.0 asks for credit where the albergue register's data is shown
+          ...(activeTrek().xuntaAlbergues
+            ? ['<a href="https://abertos.xunta.gal/" target="_blank" rel="noopener">Albergues: Xunta de Galicia</a>']
+            : []),
+          '<a href="/terms.html" target="_blank">Terms</a>',
+          '<a href="/privacy.html" target="_blank">Privacy</a>',
+        ],
       },
     });
     mapRef.current = map;
