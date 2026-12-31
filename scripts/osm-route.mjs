@@ -12,7 +12,7 @@ const OFF_MAIN_ROLES = new Set(['alternative', 'excursion', 'approach', 'connect
  * `relations` holds every relation in the hierarchy (Overpass `out body`
  * elements); `excludeIds` drops child relations mistagged as main members.
  */
-export function mainLineWayIds(relations, rootId, excludeIds = []) {
+export function mainLineWayIds(relations, rootId, excludeIds = [], role = '') {
   const byId = new Map(relations.filter(e => e.type === 'relation').map(r => [r.id, r]));
   const excluded = new Set(excludeIds);
   const visited = new Set();
@@ -24,9 +24,9 @@ export function mainLineWayIds(relations, rootId, excludeIds = []) {
     const rel = byId.get(id);
     if (!rel) throw new Error(`relation ${id} is missing from the hierarchy; rerun with --refetch`);
     for (const m of rel.members ?? []) {
-      if (OFF_MAIN_ROLES.has(m.role)) continue;
-      if (m.type === 'relation') walk(m.ref);
-      else if (m.type === 'way' && !seenWays.has(m.ref)) {
+      if (m.type === 'relation') {
+        if (!OFF_MAIN_ROLES.has(m.role)) walk(m.ref);
+      } else if (m.type === 'way' && (role ? m.role === role : !OFF_MAIN_ROLES.has(m.role)) && !seenWays.has(m.ref)) {
         seenWays.add(m.ref);
         ways.push(m.ref);
       }
@@ -34,6 +34,36 @@ export function mainLineWayIds(relations, rootId, excludeIds = []) {
   };
   walk(rootId);
   return ways;
+}
+
+/**
+ * The ways connected (by shared nodes) to the one passing nearest `start`.
+ * A relation's role-tagged ways are usually several unrelated stretches, such
+ * as the Camino Inglés's A Coruña start plus two short local alternatives near
+ * Ferrol; a route built from them wants only the stretch at its own start.
+ */
+export function nearestComponent(ways, start) {
+  if (!ways.length) return ways;
+  const parent = ways.map((_, i) => i);
+  const find = i => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+  const owner = new Map();
+  ways.forEach((w, i) => {
+    for (const n of w.nodes) {
+      if (owner.has(n)) parent[find(i)] = find(owner.get(n));
+      else owner.set(n, i);
+    }
+  });
+  const d2 = p => (p.lat - start.lat) ** 2 + ((p.lon - start.lon) * Math.cos((start.lat * Math.PI) / 180)) ** 2;
+  let best = 0;
+  let bestD = Infinity;
+  ways.forEach((w, i) => {
+    for (const p of w.geometry) {
+      const d = d2(p);
+      if (d < bestD) [best, bestD] = [i, d];
+    }
+  });
+  const root = find(best);
+  return ways.filter((_, i) => find(i) === root);
 }
 
 // ---- network: routes, variants, and shared sections as segments ----

@@ -23,3 +23,13 @@ describe('loadTrekData', () => {
     expect(trek.pois.length).toBeGreaterThan(0);
   });
 });
+
+describe('a trek config without generated data', () => {
+  it('rejects with a message naming the fetch scripts instead of crashing', async () => {
+    vi.resetModules();
+    const { loadTrekData, TREKS } = await import('./treks');
+    // a config id with no src/data/<id>/ folder, as when a config lands before its data
+    TREKS['new-trail'] = { ...TREKS.speyside, id: 'new-trail' };
+    await expect(loadTrekData('new-trail')).rejects.toThrow(/no generated data.*fetch-trail/);
+  });
+});

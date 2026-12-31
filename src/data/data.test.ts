@@ -141,11 +141,13 @@ for (const trek of TREK_LIST) {
   });
 
   describe(`${trek.id} default itinerary towns`, () => {
-    it('resolves every default stop name to a candidate', () => {
-      setActiveTrek(trek.id);
-      for (const name of routeEnds(trek).defaultStops) {
-        expect(findCandidateByName(name), name).toBeDefined();
-      }
-    });
+    for (const route of trek.routes) {
+      it(`resolves every default stop name of route ${route.id} to a candidate`, () => {
+        setActiveTrek(trek.id, route.id);
+        for (const name of routeEnds(trek, route.id).defaultStops) {
+          expect(findCandidateByName(name), name).toBeDefined();
+        }
+      });
+    }
   });
 }
