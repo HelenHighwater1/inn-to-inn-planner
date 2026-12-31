@@ -9,7 +9,7 @@
 //   add:     [ { name, kind, subtype, lat, lon, website?, phone?, imageUrl?, id? } ]
 //            POIs OSM lacks; ids default to "m-<name>"
 
-const FIELDS = ['name', 'kind', 'subtype', 'website', 'phone', 'imageUrl', 'popular'];
+const FIELDS = ['name', 'kind', 'subtype', 'website', 'phone', 'imageUrl', 'popular', 'beds', 'publicAlbergue'];
 const MOVED_M = 50; // a position change smaller than this is noise
 const TO_TRAIL_M = 100; // likewise for the distance to the trail
 // a walked detour, summarised: its geometry would flood the report

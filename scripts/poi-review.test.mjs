@@ -49,6 +49,15 @@ describe('diffPois', () => {
     expect(far.changed[0].fields).toEqual([{ field: 'to trail', from: '100 m', to: '1400 m' }]);
   });
 
+  it('reports an albergue whose register beds or public-network status changed', () => {
+    const prev = [poi('n1', { beds: 26, publicAlbergue: true }), poi('n2', { beds: 20 })];
+    const next = [poi('n1', { beds: 30, publicAlbergue: true }), poi('n2', { beds: 20, publicAlbergue: true })];
+    expect(diffPois(prev, next).changed.map(c => [c.poi.id, c.fields])).toEqual([
+      ['n1', [{ field: 'beds', from: 26, to: 30 }]],
+      ['n2', [{ field: 'publicAlbergue', from: null, to: true }]],
+    ]);
+  });
+
   it('counts a field that appears or disappears as a change', () => {
     const d = diffPois([poi('n1', { website: 'https://a.example' })], [poi('n1')]);
     expect(d.changed[0].fields).toEqual([{ field: 'website', from: 'https://a.example', to: null }]);

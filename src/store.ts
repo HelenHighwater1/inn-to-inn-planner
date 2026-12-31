@@ -7,17 +7,17 @@ import {
   LODGING_SNAP_KM,
   lunchPois,
   POIS,
+  poiLayer,
   setActiveTrek,
   snapCandidatePreferTown,
   TRAIL,
   type Poi,
+  type PoiLayer,
   type Stop,
 } from './lib/trail';
 import { b64encode, LS_TREK, startupRequest } from './lib/share';
 import { pathSegments, segmentAt } from './lib/network';
 import { isReversible, isTrekLoaded, loadTrekData, routeEnds, TREKS, type TrekId } from './lib/treks';
-
-export type PoiLayer = Poi['kind'] | 'otherLodging';
 
 /** A visit/note added to a specific day — a POI reference or free text. */
 export interface Extra {
@@ -447,11 +447,17 @@ export const usePlanner = create<PlannerState>((set, get) => ({
 
   focusSegment: key => set(s => ({ focusSeg: { key, seq: (s.focusSeg?.seq ?? 0) + 1 } })),
   // zooming to a stop is for choosing where to sleep, so make sure lodging is on the map
+  // (and the chosen lodging's own layer, e.g. a hotel under "Other lodging" on the Camino)
   openStop: id =>
-    set(s => ({
-      focusStop: { id, seq: (s.focusStop?.seq ?? 0) + 1 },
-      showPois: s.showPois.accommodation ? s.showPois : { ...s.showPois, accommodation: true },
-    })),
+    set(s => {
+      const lodgingId = s.stops.find(st => st.id === id)?.lodgingId;
+      const chosen = lodgingId ? POIS.find(p => p.id === lodgingId) : undefined;
+      const layer = chosen ? poiLayer(chosen) : 'accommodation';
+      return {
+        focusStop: { id, seq: (s.focusStop?.seq ?? 0) + 1 },
+        showPois: { ...s.showPois, accommodation: true, [layer]: true },
+      };
+    }),
 
   setLodging: (stopId, poiId) =>
     set(s => ({

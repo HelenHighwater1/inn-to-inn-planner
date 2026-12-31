@@ -229,8 +229,15 @@ if (TREK.xuntaAlbergues) {
   // OSM lodging a register entry can describe: not a hotel (Monte do Gozo has both), and each OSM place once
   const lodging = pois.filter(p => p.kind === 'accommodation' && !/\bhotel\b/i.test(p.name ?? ''));
   const taken = new Set();
-  // the same place: the nearby candidate whose name is most alike, or a nameless one right next to it
+  // phone numbers as their last 9 digits; OSM may list several, separated by ";"
+  const phones = s => new Set((s ?? '').split(/[;,]/).map(n => n.replace(/\D/g, '').slice(-9)).filter(n => n.length === 9));
+  // the same place: one sharing its phone within 1 km (the two sources' pins can sit
+  // hundreds of metres apart), else the nearby candidate whose name is most alike,
+  // else a nameless one right next to it
   const sameAs = a => {
+    const tel = phones(a.phone);
+    const byPhone = lodging.find(p => !taken.has(p.id) && metres(p, a) <= 1000 && [...phones(p.phone)].some(n => tel.has(n)));
+    if (byPhone) return byPhone;
     const near = lodging.filter(p => !taken.has(p.id) && metres(p, a) <= 150);
     const byName = near.map(p => [p, likeness(p.name, a.name)]).filter(([, n]) => n > 0);
     if (byName.length) return byName.sort(([p, n], [q, m]) => m - n || metres(p, a) - metres(q, a))[0][0];

@@ -33,6 +33,15 @@ export interface Poi {
   detour?: { distM: number; coords: [number, number][] }; // foot-routed spur from the best trail junction
 }
 
+/** A map layer: a POI kind, or lodging outside a trek's primaryLodging (e.g. hotels on the Camino). */
+export type PoiLayer = Poi['kind'] | 'otherLodging';
+
+/** Which map layer (and chip) shows a POI. */
+export function poiLayer(p: Poi): PoiLayer {
+  const primary = activeTrek().primaryLodging;
+  return p.kind === 'accommodation' && primary && !primary.subtypes.includes(p.subtype) ? 'otherLodging' : p.kind;
+}
+
 export interface Stop {
   id: string;
   trailIdx: number;

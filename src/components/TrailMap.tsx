@@ -19,16 +19,18 @@ import {
   LODGING_SNAP_KM,
   lunchPois,
   POIS,
+  poiLayer,
   positionAt,
   TRAIL,
   trailBounds,
   trailSlice,
   type Poi,
+  type PoiLayer,
   type Stop,
 } from '../lib/trail';
 import { deriveDays, deriveSegments } from '../lib/itinerary';
 import { variantDeltaKm } from '../lib/network';
-import { usePlanner, type PoiLayer } from '../store';
+import { usePlanner } from '../store';
 import { AMBER, COPPER, COPPER_TEXT, dayColor, HEATHER, PAPER, PIN_FILL, SKIPPED } from '../lib/colors';
 import { MAP_STYLE } from '../lib/mapStyle';
 
@@ -151,12 +153,6 @@ function poiChips() {
         ]
       : [c],
   );
-}
-
-/** Which chip shows a POI: lodging outside the trek's primary subtypes is "other lodging". */
-function poiLayer(p: Poi): PoiLayer {
-  const primary = activeTrek().primaryLodging;
-  return p.kind === 'accommodation' && primary && !primary.subtypes.includes(p.subtype) ? 'otherLodging' : p.kind;
 }
 
 export function TrailMap() {
@@ -668,7 +664,7 @@ export function TrailMap() {
       features: stops.flatMap(s => {
         const p = s.lodgingId ? POIS.find(x => x.id === s.lodgingId) : null;
         return p
-          ? [{ type: 'Feature' as const, properties: {}, geometry: { type: 'Point' as const, coordinates: [p.lon, p.lat] } }]
+          ? [{ type: 'Feature' as const, properties: { layer: poiLayer(p) }, geometry: { type: 'Point' as const, coordinates: [p.lon, p.lat] } }]
           : [];
       }),
     });
@@ -750,8 +746,9 @@ export function TrailMap() {
       })),
     };
     (map.getSource('pois') as GeoJSONSource)?.setData(fc);
+    // a chosen lodging's ring shows with its pin, i.e. when that pin's layer is on
     if (map.getLayer('poi-chosen'))
-      map.setLayoutProperty('poi-chosen', 'visibility', showPois.accommodation || showPois.otherLodging ? 'visible' : 'none');
+      map.setFilter('poi-chosen', ['in', ['get', 'layer'], ['literal', (Object.keys(showPois) as PoiLayer[]).filter(l => showPois[l])]]);
   }, [showPois, variants, ready]);
 
   // ring-highlight POIs hovered from a day card
