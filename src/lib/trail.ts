@@ -57,6 +57,13 @@ export let POIS: Poi[] = [];
 export let TRAIL_KM = 0;
 export let CANDIDATE_STOPS: Poi[] = [];
 
+/** The active trail's bounding box as [west, south, east, north]. */
+export const trailBounds = (): [number, number, number, number] => {
+  const lons = TRAIL.map(p => p.lon);
+  const lats = TRAIL.map(p => p.lat);
+  return [Math.min(...lons), Math.min(...lats), Math.max(...lons), Math.max(...lats)];
+};
+
 export const activeTrek = (): Trek => {
   if (!active) throw new Error('no active trek; call setActiveTrek() first');
   return active;

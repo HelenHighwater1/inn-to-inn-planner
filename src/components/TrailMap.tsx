@@ -21,6 +21,7 @@ import {
   POIS,
   positionAt,
   TRAIL,
+  trailBounds,
   trailSlice,
   type Poi,
   type Stop,
@@ -77,17 +78,6 @@ const trailLine = () => ({
   properties: {},
   geometry: { type: 'LineString' as const, coordinates: TRAIL.map(p => [p.lon, p.lat]) },
 });
-
-const trailBounds = (): LngLatBoundsLike => {
-  const lons = TRAIL.map(p => p.lon);
-  const lats = TRAIL.map(p => p.lat);
-  return [
-    Math.min(...lons),
-    Math.min(...lats),
-    Math.max(...lons),
-    Math.max(...lats),
-  ];
-};
 
 /** Day number (as shown in the sidebar) for each segment key. */
 function dayNumBySeg(): Map<string, number> {
@@ -347,15 +337,14 @@ export function TrailMap() {
     const map = new MLMap({
       container: ref.current,
       style: MAP_STYLE,
-      center: [-3.4, 57.4],
-      zoom: 8,
+      // open on the active trek's trail, wherever in the world it is
+      bounds: trailBounds(),
+      fitBoundsOptions: { padding: 60 },
       attributionControl: { compact: false },
     });
     mapRef.current = map;
 
     map.on('load', () => {
-      map.fitBounds(trailBounds(), { padding: 60 });
-
       map.addSource('trail', { type: 'geojson', data: trailLine() });
       map.addSource('variants', { type: 'geojson', data: inactiveVariantFeatures() });
       map.addSource('segments', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });

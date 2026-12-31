@@ -23,7 +23,7 @@ describe('ItineraryTable', () => {
   it('renders a day card per segment with the trip summary', () => {
     const { container } = render(<ItineraryTable />);
     expect(screen.getByText('Your itinerary')).toBeInTheDocument();
-    expect(screen.getByText('6 days, sea to hills')).toBeInTheDocument();
+    expect(screen.getByText('6 days · Sea to hills')).toBeInTheDocument();
     expect(dayCards(container)).toHaveLength(6);
     expect(screen.getByText(/Buckie/)).toBeInTheDocument();
     expect(screen.getByText(/Newtonmore/)).toBeInTheDocument();
@@ -224,7 +224,7 @@ describe('PrintSheet', () => {
     const { container } = render(<PrintSheet />);
     expect(screen.getByText('Speyside Way — inn-to-inn itinerary')).toBeInTheDocument();
     expect(container.querySelectorAll('section')).toHaveLength(6);
-    expect(screen.getByText(/Buckie → Newtonmore \(sea to hills\)/)).toBeInTheDocument();
+    expect(screen.getByText(/Buckie → Newtonmore \(Sea to hills\)/)).toBeInTheDocument();
   });
 
   it('labels skipped segments as taxi days in print too', () => {

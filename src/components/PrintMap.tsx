@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GeoJSONSource, Map as MLMap, type LngLatBoundsLike } from 'maplibre-gl';
 import { deriveDays, deriveSegments } from '../lib/itinerary';
-import { POIS, positionAt, trailSlice } from '../lib/trail';
+import { POIS, positionAt, trailBounds, trailSlice } from '../lib/trail';
 import { dayColor, HEATHER, INK, PAPER, PIN_FILL, SKIPPED } from '../lib/colors';
 import { MAP_STYLE } from '../lib/mapStyle';
 import { usePlanner } from '../store';
@@ -28,8 +28,7 @@ export function PrintMap() {
     const map = new MLMap({
       container: ref.current,
       style: MAP_STYLE,
-      center: [-3.4, 57.4],
-      zoom: 8,
+      bounds: trailBounds(), // refitted to the itinerary before capture
       interactive: false,
       attributionControl: false,
       fadeDuration: 0,
