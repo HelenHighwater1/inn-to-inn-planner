@@ -6,7 +6,7 @@
 //   keep:    { id: reason }        keep a POI the distance catchment would drop
 //   edit:    { id: { field: value, reason } }  patch fields after enrichment; null removes one.
 //            Not lat/lon: to move a POI, exclude it and add it at the right place.
-//   add:     [ { name, kind, subtype?, lat, lon, website?, phone?, imageUrl?, id? } ]
+//   add:     [ { name, kind, subtype, lat, lon, website?, phone?, imageUrl?, id? } ]
 //            POIs OSM lacks; ids default to "m-<name>"
 
 const FIELDS = ['name', 'kind', 'subtype', 'website', 'phone', 'imageUrl', 'popular'];
@@ -18,9 +18,16 @@ const walk = p => (p.detour ? `${p.detour.distM} m walk` : null);
 // fields fixed by where the POI sits; an edit would move the pin but not its trail position
 const POSITION = ['lat', 'lon', 'seg', 'segIdx', 'distToTrailM', 'alt'];
 
-/** The overrides with every key present; throws on an edit that would move a POI. */
+// what an added POI needs: the app's popups read every one of these
+const ADD_REQUIRED = ['name', 'kind', 'subtype', 'lat', 'lon'];
+
+/** The overrides with every key present; throws on an edit that would move a POI or an incomplete add. */
 export function normalizeOverrides(o = {}) {
   const out = { exclude: {}, keep: {}, edit: {}, add: [], ...o };
+  for (const m of out.add) {
+    const missing = ADD_REQUIRED.filter(k => m[k] == null || m[k] === '');
+    if (missing.length) throw new Error(`overrides: add "${m.name ?? '?'}" is missing ${missing.join(', ')}`);
+  }
   for (const [id, fields] of Object.entries(out.edit)) {
     const bad = Object.keys(fields).filter(k => POSITION.includes(k));
     if (bad.length)

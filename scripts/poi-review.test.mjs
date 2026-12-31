@@ -62,6 +62,12 @@ describe('normalizeOverrides', () => {
       /edit n2 changes lat, lon/,
     );
   });
+
+  it('rejects an added POI without the fields the app reads', () => {
+    const add = { name: 'Old Manse', kind: 'accommodation', subtype: 'bed_and_breakfast', lat: 57.37, lon: -3.35 };
+    expect(normalizeOverrides({ add: [add] }).add).toEqual([add]);
+    expect(() => normalizeOverrides({ add: [{ ...add, subtype: undefined }] })).toThrow(/add "Old Manse" is missing subtype/);
+  });
 });
 
 describe('staleOverrides', () => {
