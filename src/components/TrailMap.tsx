@@ -278,10 +278,34 @@ export function TrailMap() {
     }
 
     popupRef.current?.remove();
-    const popup = new Popup({ closeButton: true, maxWidth: card ? '320px' : '280px' })
+    const popup = new Popup({ closeButton: true, maxWidth: card ? '320px' : '280px', className: 'poi-popup-wrap' })
       .setLngLat([poi.lon, poi.lat])
       .setDOMContent(el)
       .addTo(map);
+    // a tall popup (photo, Google card, stay options) scrolls within the map, which is
+    // short on phones, and the map pans to keep all of it in view as its photos load
+    const content = popup.getElement().querySelector<HTMLElement>('.maplibregl-popup-content');
+    if (content) {
+      // clear of the layer chips along the top and the attribution along the bottom
+      const TOP = 70, BOTTOM = 44, SIDE = 8, TIP = 12;
+      content.style.maxHeight = `${Math.max(160, map.getContainer().clientHeight - TOP - BOTTOM - TIP)}px`;
+      const keepInView = () => {
+        if (!popup.isOpen()) return;
+        const m = map.getContainer().getBoundingClientRect();
+        const p = popup.getElement().getBoundingClientRect();
+        // how far to pan so [lo, hi] fits in [min, max], keeping lo in view if it can't fit
+        const over = (lo: number, hi: number, min: number, max: number) =>
+          lo < min ? lo - min : hi > max ? Math.min(hi - max, lo - min) : 0;
+        const dx = over(p.left, p.right, m.left + SIDE, m.right - SIDE);
+        const dy = over(p.top, p.bottom, m.top + TOP, m.bottom - BOTTOM);
+        if (dx || dy) map.panBy([dx, dy], { duration: 200 });
+      };
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(keepInView);
+        ro.observe(content);
+        popup.on('close', () => ro.disconnect());
+      } else keepInView();
+    }
     popupRef.current = popup;
   }
 

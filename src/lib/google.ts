@@ -6,25 +6,39 @@
 
 const KEY: string | undefined = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 
-let loading: Promise<void> | null = null;
+type GoogleWindow = Window & Record<string, unknown> & { google: { maps: { importLibrary(l: string): Promise<unknown> } } };
 
-/** Load the Maps JavaScript API's places library once, on the first card. */
-function loadPlaces(key: string): Promise<void> {
-  loading ??= new Promise<void>((resolve, reject) => {
+// each is cached while it works and cleared when it fails, so the next card retries
+let script: Promise<void> | null = null;
+let places: Promise<void> | null = null;
+
+/** Add the Maps JavaScript API's script tag once. */
+function loadScript(key: string): Promise<void> {
+  script ??= new Promise<void>((resolve, reject) => {
     const callback = '__innToInnGoogleReady';
-    const w = window as unknown as Record<string, unknown> & { google: { maps: { importLibrary(l: string): Promise<unknown> } } };
-    w[callback] = () => w.google.maps.importLibrary('places').then(() => resolve(), reject);
+    (window as unknown as GoogleWindow)[callback] = () => resolve();
     const s = document.createElement('script');
     s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&v=weekly&loading=async&callback=${callback}`;
     s.async = true;
     s.onerror = () => {
-      loading = null; // retry on the next card
+      script = null;
       s.remove();
       reject(new Error('Google Maps did not load'));
     };
     document.head.appendChild(s);
   });
-  return loading;
+  return script;
+}
+
+/** Load the places library, which defines the card's elements, on the first card. */
+function loadPlaces(key: string): Promise<void> {
+  if (!places) {
+    places = loadScript(key)
+      .then(() => (window as unknown as GoogleWindow).google.maps.importLibrary('places'))
+      .then(() => undefined);
+    places.catch(() => (places = null));
+  }
+  return places;
 }
 
 /**

@@ -29,4 +29,25 @@ describe('googleCard', () => {
     expect(link.searchParams.get('query_place_id')).toBe('ChIJabc');
     expect(googleScripts()).toHaveLength(1);
   });
+
+  it('tries the places library again on the next card after it failed to load', async () => {
+    vi.resetModules();
+    vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', 'test-key');
+    const { googleCard } = await import('./google');
+    const importLibrary = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue({});
+    const w = window as unknown as Record<string, unknown>;
+    w.google = { maps: { importLibrary } };
+
+    const first = document.body.appendChild(googleCard({ name: 'The Mash Tun', googlePlaceId: 'ChIJabc' })!);
+    (w.__innToInnGoogleReady as () => void)(); // the script has loaded
+    await vi.waitFor(() => expect(first.isConnected).toBe(false));
+
+    const second = document.body.appendChild(googleCard({ name: 'Craigellachie Hotel', googlePlaceId: 'ChIJdef' })!);
+    await vi.waitFor(() => expect(importLibrary).toHaveBeenCalledTimes(2));
+    await Promise.resolve();
+    expect(second.isConnected).toBe(true);
+    expect(googleScripts()).toHaveLength(1); // the script itself loaded, so it isn't added again
+    second.remove();
+    delete w.google;
+  });
 });
