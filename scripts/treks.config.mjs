@@ -1,32 +1,43 @@
-// Per-trek pipeline config shared by fetch-trail.mjs and fetch-pois.mjs.
-// `start` is a coordinate near the desired km-0 trailhead: the assembled
-// polyline begins at whichever graph terminal is closest to it. `relationId`
-// may be a route or a superroute; nested stage relations are followed.
+// Loads the per-trail config files in treks/<id>.json for the fetch scripts and
+// derives each trail's data paths from its id. The app reads the same files
+// (src/lib/treks.ts), so a trail is defined in exactly one place.
+//
+// Each route's `start` is a coordinate near the desired km-0 trailhead: the
+// assembled polyline begins at whichever graph terminal is closest to it.
+// `relation` may be a route or a superroute; nested stage relations are
+// followed, except those listed in `excludeRelations`.
 
-export const TREKS = {
-  speyside: {
-    relationId: 1026251, // Speyside Way main line — Buckie to Newtonmore
-    start: { lat: 57.677, lon: -2.968 }, // Buckie
-    // child relations to leave off the main line though OSM tags them as main members
-    excludeRelations: [1754431], // Tomintoul Spur: a side branch, member role ""
-    trailOut: 'src/data/speyside/trail.json',
-    poisOut: 'src/data/speyside/pois.json',
-    rawRel: 'data/raw/speyside-rel.json',
-    rawWays: 'data/raw/speyside-ways.json',
-    rawPois: 'data/raw/speyside-pois-osm.json',
-    manualPois: 'data/manual-pois.speyside.json',
-  },
-  'great-glen-way': {
-    relationId: 126572, // Great Glen Way — Fort William to Inverness
-    start: { lat: 56.819, lon: -5.104 }, // Fort William
-    trailOut: 'src/data/great-glen-way/trail.json',
-    poisOut: 'src/data/great-glen-way/pois.json',
-    rawRel: 'data/raw/great-glen-way-rel.json',
-    rawWays: 'data/raw/great-glen-way-ways.json',
-    rawPois: 'data/raw/great-glen-way-pois-osm.json',
-    manualPois: 'data/manual-pois.great-glen-way.json',
-  },
-};
+import { readdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const TREKS_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'treks');
+
+export function loadTreks(dir = TREKS_DIR) {
+  return Object.fromEntries(
+    readdirSync(dir)
+      .filter(f => f.endsWith('.json'))
+      .map(f => {
+        const cfg = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+        return [cfg.id, withPaths(cfg)];
+      }),
+  );
+}
+
+function withPaths(cfg) {
+  const id = cfg.id;
+  return {
+    ...cfg,
+    trailOut: `src/data/${id}/trail.json`,
+    poisOut: `src/data/${id}/pois.json`,
+    rawRel: `data/raw/${id}-rel.json`,
+    rawWays: `data/raw/${id}-ways.json`,
+    rawPois: `data/raw/${id}-pois-osm.json`,
+    manualPois: `data/manual-pois.${id}.json`,
+  };
+}
+
+export const TREKS = loadTreks();
 
 export function trekArg(argv, treks = TREKS) {
   const id = argv.slice(2).find(a => !a.startsWith('-')) ?? 'speyside';
@@ -35,5 +46,5 @@ export function trekArg(argv, treks = TREKS) {
     console.error(`unknown trek "${id}" — expected one of: ${Object.keys(treks).join(', ')}`);
     process.exit(1);
   }
-  return { id, ...cfg };
+  return cfg;
 }

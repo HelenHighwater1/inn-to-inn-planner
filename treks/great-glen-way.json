@@ -1,0 +1,21 @@
+{
+  "id": "great-glen-way",
+  "name": "Great Glen Way",
+  "country": ["GB"],
+  "language": "en",
+  "units": "imperial",
+  "from": "Fort William",
+  "to": "Inverness",
+  "direction": { "forward": "Fort William to Inverness", "reverse": "Inverness to Fort William" },
+  "defaultStops": ["Fort William", "Gairlochy", "South Laggan", "Fort Augustus", "Invermoriston", "Drumnadrochit", "Inverness"],
+  "routes": [
+    {
+      "id": "main",
+      "name": "Great Glen Way",
+      "relation": 126572,
+      "start": { "lat": 56.819, "lon": -5.104 }
+    }
+  ],
+  "lodging": ["hotel", "guest_house", "hostel", "bed_and_breakfast", "alpine_hut", "camp_site", "caravan_site", "chalet"],
+  "poiKinds": ["accommodation", "food", "town", "distillery"]
+}

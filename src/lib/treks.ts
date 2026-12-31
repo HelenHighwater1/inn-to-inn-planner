@@ -1,64 +1,48 @@
-import speysideTrail from '../data/speyside/trail.json';
-import speysidePois from '../data/speyside/pois.json';
-import greatGlenWayTrail from '../data/great-glen-way/trail.json';
-import greatGlenWayPois from '../data/great-glen-way/pois.json';
 import type { Poi, TrailPoint } from './trail';
 
-export type TrekId = 'speyside' | 'great-glen-way';
-
-export interface Trek {
-  id: TrekId;
+/** One trail's config file, treks/<id>.json (also read by the fetch scripts). */
+export interface TrekConfig {
+  id: string;
   name: string;
+  country: string[]; // ISO 3166-1 alpha-2 codes the trail passes through
+  language: string; // preferred POI name language, e.g. "en" picks name:en over name
+  units: 'imperial' | 'metric'; // default units for a new plan
   from: string; // start of the forward direction
   to: string; // end of the forward direction
-  dirForward: string; // direction-toggle label when hiking from -> to
-  dirReverse: string;
+  direction: { forward: string; reverse: string }; // direction-toggle labels
   defaultStops: string[]; // names resolved against the trek's candidate stops
+  routes: {
+    id: string;
+    name: string;
+    relation: number; // OSM route or superroute
+    start: { lat: number; lon: number };
+    excludeRelations?: number[]; // child relations OSM mis-tags as main line
+  }[];
+  lodging: string[]; // tourism=* values that count as lodging
+  poiKinds: Poi['kind'][]; // which POI layers the trail has
+}
+
+export type TrekId = string;
+
+export interface Trek extends TrekConfig {
   trail: TrailPoint[];
   pois: Poi[];
 }
 
-export const TREKS: Record<TrekId, Trek> = {
-  speyside: {
-    id: 'speyside',
-    name: 'Speyside Way',
-    from: 'Buckie',
-    to: 'Newtonmore',
-    dirForward: 'Sea to hills',
-    dirReverse: 'Hills to sea',
-    defaultStops: [
-      'Buckie',
-      'Fochabers',
-      'Craigellachie',
-      'Ballindalloch',
-      'Grantown-on-Spey',
-      'Aviemore',
-      'Newtonmore',
-    ],
-    trail: speysideTrail as TrailPoint[],
-    pois: speysidePois as Poi[],
-  },
-  'great-glen-way': {
-    id: 'great-glen-way',
-    name: 'Great Glen Way',
-    from: 'Fort William',
-    to: 'Inverness',
-    dirForward: 'Fort William to Inverness',
-    dirReverse: 'Inverness to Fort William',
-    defaultStops: [
-      'Fort William',
-      'Gairlochy',
-      'South Laggan',
-      'Fort Augustus',
-      'Invermoriston',
-      'Drumnadrochit',
-      'Inverness',
-    ],
-    trail: greatGlenWayTrail as TrailPoint[],
-    pois: greatGlenWayPois as Poi[],
-  },
-};
+const configs = import.meta.glob<TrekConfig>('../../treks/*.json', { eager: true, import: 'default' });
+const trails = import.meta.glob<TrailPoint[]>('../data/*/trail.json', { eager: true, import: 'default' });
+const pois = import.meta.glob<Poi[]>('../data/*/pois.json', { eager: true, import: 'default' });
 
-export const TREK_LIST = Object.values(TREKS);
+export const TREKS: Record<TrekId, Trek> = Object.fromEntries(
+  Object.values(configs).map(cfg => [
+    cfg.id,
+    { ...cfg, trail: trails[`../data/${cfg.id}/trail.json`], pois: pois[`../data/${cfg.id}/pois.json`] },
+  ]),
+);
+
 export const DEFAULT_TREK: TrekId = 'speyside';
+// the default trek first, then the rest by name
+export const TREK_LIST = Object.values(TREKS).sort((a, b) =>
+  a.id === DEFAULT_TREK ? -1 : b.id === DEFAULT_TREK ? 1 : a.name.localeCompare(b.name),
+);
 export const isTrekId = (v: unknown): v is TrekId => typeof v === 'string' && v in TREKS;

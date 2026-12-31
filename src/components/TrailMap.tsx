@@ -11,6 +11,7 @@ import {
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {
+  activeTrek,
   fmtDistM,
   kmAt,
   lunchPois,
@@ -741,14 +742,16 @@ export function TrailMap() {
           <span className="swatch swatch-food" />
           Food
         </button>
-        <button
-          className={chip(showPois.distillery)}
-          aria-pressed={showPois.distillery}
-          onClick={() => togglePoi('distillery')}
-        >
-          <span className="swatch swatch-distillery" />
-          Distilleries
-        </button>
+        {activeTrek().poiKinds.includes('distillery') && (
+          <button
+            className={chip(showPois.distillery)}
+            aria-pressed={showPois.distillery}
+            onClick={() => togglePoi('distillery')}
+          >
+            <span className="swatch swatch-distillery" />
+            Distilleries
+          </button>
+        )}
       </div>
 
       <div className="map-zoom" role="group" aria-label="Map controls">

@@ -105,6 +105,16 @@ for (const trek of TREK_LIST) {
     });
   });
 
+  describe(`treks/${trek.id}.json`, () => {
+    it('has its generated data and a usable config', () => {
+      expect(trailData, 'src/data/<id>/trail.json').toBeDefined();
+      expect(poiData, 'src/data/<id>/pois.json').toBeDefined();
+      expect(trek.routes.length).toBeGreaterThan(0);
+      expect(['imperial', 'metric']).toContain(trek.units);
+      expect(trek.lodging.length).toBeGreaterThan(0);
+    });
+  });
+
   describe(`${trek.id} default itinerary towns`, () => {
     it('resolves every default stop name to a candidate', () => {
       setActiveTrek(trek.id);

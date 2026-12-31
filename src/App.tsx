@@ -160,7 +160,7 @@ export default function App() {
               <path d="m7 21-4-4 4-4" />
               <path d="M3 17h13" />
             </svg>
-            <span>{reversed ? meta.dirReverse : meta.dirForward}</span>
+            <span>{reversed ? meta.direction.reverse : meta.direction.forward}</span>
           </button>
           <button className="print-btn" onClick={() => window.print()} aria-label="Print itinerary">
             <svg

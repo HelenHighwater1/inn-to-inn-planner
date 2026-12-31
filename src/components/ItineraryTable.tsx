@@ -180,7 +180,7 @@ export function ItineraryTable() {
         <div className="eyebrow">Your itinerary</div>
         <h2 className="side-title">
           {days.length} day{days.length === 1 ? '' : 's'},{' '}
-          {reversed ? meta.dirReverse.toLowerCase() : meta.dirForward.toLowerCase()}
+          {reversed ? meta.direction.reverse.toLowerCase() : meta.direction.forward.toLowerCase()}
         </h2>
         <div className="stat-strip">
           <div className="stat">
@@ -423,8 +423,8 @@ export function PrintSheet() {
       <h1>{meta.name} — inn-to-inn itinerary</h1>
       <p className="ps-sub">
         {reversed
-          ? `${meta.to} → ${meta.from} (${meta.dirReverse.toLowerCase()})`
-          : `${meta.from} → ${meta.to} (${meta.dirForward.toLowerCase()})`}{' '}
+          ? `${meta.to} → ${meta.from} (${meta.direction.reverse.toLowerCase()})`
+          : `${meta.from} → ${meta.to} (${meta.direction.forward.toLowerCase()})`}{' '}
         ·{' '}
         {days.length} days · {fmtKm(walkKm, imperial)} walking · {fmtM(gainM, imperial)} climbing ·{' '}
         {fmtM(lossM, imperial)} descent
