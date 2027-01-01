@@ -66,6 +66,115 @@ export function nearestComponent(ways, start) {
   return ways.filter((_, i) => find(i) === root);
 }
 
+/**
+ * The line through a relation's ways from `start` to its far end, as
+ * [{ lat, lon }]. Ways are unordered and often more than one simple path: spurs
+ * and parallel stretches (the Portugués Central has ~70 km of them), and gaps,
+ * such as a ferry crossing that lands mid-way along the next piece. So this
+ * takes the shortest walk over the ways' nodes from the line end nearest
+ * `start` (or, with `midway`, the node nearest it) to the line end farthest
+ * from it, hopping from a line end to the nearest node of another piece where
+ * they are at most `maxHopKm` apart. `hops` lists each hop in metres.
+ */
+export function assembleWays(ways, start, { maxHopKm = 2, midway = false } = {}) {
+  const pos = new Map();
+  const adj = new Map();
+  const link = (a, b, w) => {
+    if (!adj.has(a)) adj.set(a, []);
+    adj.get(a).push({ to: b, w });
+  };
+  for (const way of ways)
+    way.nodes.forEach((n, i) => {
+      pos.set(n, way.geometry[i]);
+      if (i > 0 && way.nodes[i - 1] !== n) {
+        const w = metres(way.geometry[i - 1], way.geometry[i]);
+        link(way.nodes[i - 1], n, w);
+        link(n, way.nodes[i - 1], w);
+      }
+    });
+  const nodes = [...pos.keys()];
+  if (!nodes.length) throw new Error('no ways to assemble');
+  // connected pieces, to know which line ends may hop to which nodes
+  const piece = new Map();
+  for (const n of nodes) {
+    if (piece.has(n)) continue;
+    const todo = [n];
+    piece.set(n, n);
+    while (todo.length)
+      for (const { to } of adj.get(todo.pop()) ?? [])
+        if (!piece.has(to)) {
+          piece.set(to, n);
+          todo.push(to);
+        }
+  }
+  const ends = nodes.filter(n => new Set((adj.get(n) ?? []).map(e => e.to)).size === 1);
+  const hopEdges = new Set();
+  for (const t of ends) {
+    const nearest = new Map(); // piece -> nearest node in it
+    for (const n of nodes) {
+      if (piece.get(n) === piece.get(t)) continue;
+      const d = metres(pos.get(t), pos.get(n));
+      if (d <= maxHopKm * 1000 && d < (nearest.get(piece.get(n))?.d ?? Infinity)) nearest.set(piece.get(n), { n, d });
+    }
+    // a hop costs more than walking the same distance, so a real way wins when there is one
+    for (const { n, d } of nearest.values()) {
+      link(t, n, d * 3);
+      link(n, t, d * 3);
+      hopEdges.add(`${t}>${n}`).add(`${n}>${t}`);
+    }
+  }
+  const byDist = (list, p) => [...list].sort((x, y) => metres(pos.get(x), p) - metres(pos.get(y), p));
+  const from = byDist(midway ? nodes : ends.length ? ends : nodes, start)[0];
+  const goal = byDist(ends.length ? ends : nodes, start).at(-1);
+
+  // the shortest walk from node a to node b: Dijkstra with a binary heap of [cost, node]
+  const shortest = (a, b) => {
+    const cost = new Map([[a, 0]]);
+    const prev = new Map();
+    const heap = [[0, a]];
+    const up = i => {
+      for (let p = (i - 1) >> 1; i > 0 && heap[p][0] > heap[i][0]; i = p, p = (i - 1) >> 1) [heap[p], heap[i]] = [heap[i], heap[p]];
+    };
+    const down = i => {
+      for (;;) {
+        const l = 2 * i + 1, r = l + 1;
+        let m = i;
+        if (l < heap.length && heap[l][0] < heap[m][0]) m = l;
+        if (r < heap.length && heap[r][0] < heap[m][0]) m = r;
+        if (m === i) return;
+        [heap[m], heap[i]] = [heap[i], heap[m]];
+        i = m;
+      }
+    };
+    while (heap.length) {
+      const [c, n] = heap[0];
+      const last = heap.pop();
+      if (heap.length) {
+        heap[0] = last;
+        down(0);
+      }
+      if (n === b) break;
+      if (c > cost.get(n)) continue;
+      for (const { to, w } of adj.get(n) ?? [])
+        if (c + w < (cost.get(to) ?? Infinity)) {
+          cost.set(to, c + w);
+          prev.set(to, n);
+          heap.push([c + w, to]);
+          up(heap.length - 1);
+        }
+    }
+    if (!cost.has(b)) throw new Error(`no line from the start to the far end with gaps of at most ${maxHopKm} km; check the relation`);
+    const path = [b];
+    while (path[0] !== a) path.unshift(prev.get(path[0]));
+    return path;
+  };
+
+  const path = shortest(from, goal);
+  const hops = [];
+  path.forEach((n, i) => i && hopEdges.has(`${path[i - 1]}>${n}`) && hops.push(Math.round(metres(pos.get(path[i - 1]), pos.get(n)))));
+  return { pts: path.map(n => ({ lat: pos.get(n).lat, lon: pos.get(n).lon })), hops };
+}
+
 // ---- network: routes, variants, and shared sections as segments ----
 
 // a variant or joining route must meet its route within this distance
@@ -93,6 +202,8 @@ function nearestVertex(pts, p) {
  * routes:   [{ id, name, pts, continueOn? }] — pts run from the route's start to
  *           its end; `continueOn` names a route this one joins at its end and
  *           follows to that route's end (e.g. the Primitivo at Melide)
+ *           or [{ id, name, startOn, start }] — a later start on another route,
+ *           walked from its point nearest `start` to its end (e.g. from Sarria)
  * variants: [{ id, name, route, pts }] — an alternative between two points of
  *           its route's main line, in either direction
  *
@@ -102,8 +213,9 @@ function nearestVertex(pts, p) {
  * route, replaces, path }] }, where paths list segment ids in walking order.
  */
 export function buildNetwork(routes, variants = []) {
-  const byId = new Map(routes.map(r => [r.id, { ...r, pts: [...r.pts], cuts: new Set() }]));
-  const ids = [...byId.keys(), ...variants.map(v => v.id)];
+  const later = routes.filter(r => r.startOn);
+  const byId = new Map(routes.filter(r => !r.startOn).map(r => [r.id, { ...r, pts: [...r.pts], cuts: new Set() }]));
+  const ids = [...routes.map(r => r.id), ...variants.map(v => v.id)];
   const dup = ids.find((id, i) => ids.indexOf(id) !== i);
   if (dup) throw new Error(`route and variant ids must be unique: "${dup}"`);
 
@@ -113,6 +225,14 @@ export function buildNetwork(routes, variants = []) {
       throw new Error(`${what} is ${Math.round(hit.dM)} m from route "${route.id}" (max ${MAX_JOIN_M} m)`);
     return hit.i;
   };
+
+  const starts = later.map(r => {
+    const q = byId.get(r.startOn);
+    if (!q) throw new Error(`route "${r.id}" starts on "${r.startOn}", which is not a route with its own line`);
+    const k = attach(q, r.start, `the start of route "${r.id}"`);
+    q.cuts.add(k);
+    return { route: r, on: q.id, at: k };
+  });
 
   const joins = [];
   for (const r of byId.values()) {
@@ -169,6 +289,13 @@ export function buildNetwork(routes, variants = []) {
     if (join) path.push(...pieces.get(join.onto).filter(p => p.start >= join.at).map(p => p.id));
     return { id: r.id, name: r.name, path };
   });
+  // a later start walks the rest of its route's path from the cut at its start
+  for (const { route, on, at } of starts) {
+    const skip = new Set(pieces.get(on).filter(p => p.start < at).map(p => p.id));
+    const path = outRoutes.find(r => r.id === on).path.filter(id => !skip.has(id));
+    outRoutes.push({ id: route.id, name: route.name, path });
+  }
+  outRoutes.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id)); // in config order
 
   const outVariants = vinfo.map(v => {
     segments[v.id] = v.pts;

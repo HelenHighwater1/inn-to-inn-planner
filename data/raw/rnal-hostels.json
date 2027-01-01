@@ -1,0 +1,6966 @@
+{
+ "source": "https://geo.turismodeportugal.pt/server/rest/services/TDP/OpenData_AL/MapServer/6",
+ "licence": "CC BY 4.0, Turismo de Portugal",
+ "hostels": [
+  {
+   "id": "311",
+   "name": "Hostel Portalegre",
+   "hostel": true,
+   "beds": 28,
+   "lat": 39.2922050004492,
+   "lon": -7.43211600039827,
+   "reliable": true,
+   "municipality": "Portalegre"
+  },
+  {
+   "id": "448",
+   "name": "Lagos City Center - Guest House",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.098833807251,
+   "lon": -8.67301434122735,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "665",
+   "name": "Alqueva Hostel",
+   "hostel": true,
+   "beds": 38,
+   "lat": 38.2150693151884,
+   "lon": -7.53842750670431,
+   "reliable": true,
+   "municipality": "Portel"
+  },
+  {
+   "id": "793",
+   "name": "Funride",
+   "hostel": true,
+   "beds": 14,
+   "lat": 37.0818785615235,
+   "lon": -8.91188206656573,
+   "reliable": false,
+   "municipality": "Vila do Bispo"
+  },
+  {
+   "id": "1244",
+   "name": "Aljezur Villas Hostel",
+   "hostel": true,
+   "beds": 16,
+   "lat": 37.3097670011646,
+   "lon": -8.85237199958253,
+   "reliable": false,
+   "municipality": "Aljezur"
+  },
+  {
+   "id": "1329",
+   "name": "Casa Boa Vida Social Club",
+   "hostel": true,
+   "beds": 14,
+   "lat": 37.3097670011646,
+   "lon": -8.85237199958253,
+   "reliable": false,
+   "municipality": "Aljezur"
+  },
+  {
+   "id": "1346",
+   "name": "Amazigh",
+   "hostel": true,
+   "beds": 46,
+   "lat": 37.3171865878193,
+   "lon": -8.8037323954956,
+   "reliable": false,
+   "municipality": "Aljezur"
+  },
+  {
+   "id": "1473",
+   "name": "Baixa Terrace Hostel",
+   "hostel": true,
+   "beds": 39,
+   "lat": 37.0176381186898,
+   "lon": -7.93168281121754,
+   "reliable": true,
+   "municipality": "Faro"
+  },
+  {
+   "id": "1592",
+   "name": "Hostel Casa D´Alagoa",
+   "hostel": true,
+   "beds": 48,
+   "lat": 37.0153134831225,
+   "lon": -7.93147355128615,
+   "reliable": true,
+   "municipality": "Faro"
+  },
+  {
+   "id": "1653",
+   "name": "Hostel 33",
+   "hostel": true,
+   "beds": 30,
+   "lat": 37.0187910005572,
+   "lon": -7.93883699971184,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "1695",
+   "name": "Pensao Residencial Luso-Brasileira",
+   "hostel": true,
+   "beds": 40,
+   "lat": 41.1885226631185,
+   "lon": -8.69891992658047,
+   "reliable": false,
+   "municipality": "Matosinhos"
+  },
+  {
+   "id": "2009",
+   "name": "Santarém Hostel",
+   "hostel": true,
+   "beds": 36,
+   "lat": 39.2355379976914,
+   "lon": -8.68520765169822,
+   "reliable": true,
+   "municipality": "Santarém"
+  },
+  {
+   "id": "2189",
+   "name": "YES! Lisbon Hostel",
+   "hostel": true,
+   "beds": 108,
+   "lat": 38.7091660995025,
+   "lon": -9.13760758767316,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "2550",
+   "name": "Guimarães Living",
+   "hostel": true,
+   "beds": 22,
+   "lat": 41.4464048463663,
+   "lon": -8.29396343337323,
+   "reliable": false,
+   "municipality": "Guimarães"
+  },
+  {
+   "id": "2689",
+   "name": "TMHostel 1",
+   "hostel": true,
+   "beds": 33,
+   "lat": 41.4276000013796,
+   "lon": -8.26378113335264,
+   "reliable": false,
+   "municipality": "Guimarães"
+  },
+  {
+   "id": "2829",
+   "name": "Hostel On The Hill",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.0645530007808,
+   "lon": -8.8775225004533,
+   "reliable": false,
+   "municipality": "Vila do Bispo"
+  },
+  {
+   "id": "2906",
+   "name": "Hostel Cruz Vermelha",
+   "hostel": true,
+   "beds": 17,
+   "lat": 41.1344756080523,
+   "lon": -8.61060700507588,
+   "reliable": false,
+   "municipality": "Vila Nova de Gaia"
+  },
+  {
+   "id": "3344",
+   "name": "Lagos City Center - Guest House & Hostel A.L.",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.098833807251,
+   "lon": -8.67301434122735,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "3365",
+   "name": "Urban Garden Hostel",
+   "hostel": true,
+   "beds": 123,
+   "lat": 38.72445274,
+   "lon": -9.14693912,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "3617",
+   "name": "Lost Inn Lisbon Hostel",
+   "hostel": true,
+   "beds": 48,
+   "lat": 38.7082440080177,
+   "lon": -9.14404580295163,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "3633",
+   "name": "Furadouro Terrace Hostel",
+   "hostel": true,
+   "beds": 24,
+   "lat": 40.872146291668,
+   "lon": -8.67564173501898,
+   "reliable": false,
+   "municipality": "Ovar"
+  },
+  {
+   "id": "3900",
+   "name": "Captain's Log House",
+   "hostel": true,
+   "beds": 20,
+   "lat": 39.3711023468931,
+   "lon": -9.32983128170194,
+   "reliable": true,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "4034",
+   "name": "N1 Hostel Apartments and suites",
+   "hostel": true,
+   "beds": 86,
+   "lat": 39.2330691681718,
+   "lon": -8.69032732080239,
+   "reliable": true,
+   "municipality": "Santarém"
+  },
+  {
+   "id": "4198",
+   "name": "SPIN Hostel",
+   "hostel": true,
+   "beds": 24,
+   "lat": 38.7700907638279,
+   "lon": -9.18876890600125,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "4276",
+   "name": "70's Hostel",
+   "hostel": true,
+   "beds": 12,
+   "lat": 38.9673352221875,
+   "lon": -9.41785479832483,
+   "reliable": false,
+   "municipality": "Mafra"
+  },
+  {
+   "id": "4442",
+   "name": "Inn Possible Lisbon Hostel",
+   "hostel": true,
+   "beds": 44,
+   "lat": 38.7122959277026,
+   "lon": -9.13587112314195,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "4525",
+   "name": "Casa do Peregrino",
+   "hostel": false,
+   "beds": 6,
+   "lat": 37.321875001306,
+   "lon": -8.8504600002313,
+   "reliable": false,
+   "municipality": "Aljezur"
+  },
+  {
+   "id": "4541",
+   "name": "Urban Garden Porto Central Hostel",
+   "hostel": true,
+   "beds": 40,
+   "lat": 41.1508581037397,
+   "lon": -8.60468388450475,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "4575",
+   "name": "Repouso do Peregrino",
+   "hostel": false,
+   "beds": 47,
+   "lat": 41.8881840008079,
+   "lon": -8.62595000000147,
+   "reliable": false,
+   "municipality": "Paredes de Coura"
+  },
+  {
+   "id": "4595",
+   "name": "Ericeira Surf Camp",
+   "hostel": true,
+   "beds": 23,
+   "lat": 38.9338024872185,
+   "lon": -9.41105343902428,
+   "reliable": false,
+   "municipality": "Mafra"
+  },
+  {
+   "id": "4674",
+   "name": "Justgo",
+   "hostel": true,
+   "beds": 22,
+   "lat": 41.5487404029584,
+   "lon": -8.42134404121784,
+   "reliable": false,
+   "municipality": "Braga"
+  },
+  {
+   "id": "4719",
+   "name": "João Paulo Oliveira Correia",
+   "hostel": true,
+   "beds": 15,
+   "lat": 37.0985962553387,
+   "lon": -8.67272297760227,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "4903",
+   "name": "Hostel & Surfcamp 55",
+   "hostel": true,
+   "beds": 22,
+   "lat": 38.9589707405393,
+   "lon": -9.41477474925939,
+   "reliable": false,
+   "municipality": "Mafra"
+  },
+  {
+   "id": "5092",
+   "name": "The Community Hostel",
+   "hostel": true,
+   "beds": 25,
+   "lat": 39.0067274873495,
+   "lon": -9.41875910190276,
+   "reliable": false,
+   "municipality": "Mafra"
+  },
+  {
+   "id": "5465",
+   "name": "Latitudes & Magias Albergaria",
+   "hostel": true,
+   "beds": 42,
+   "lat": 41.9125333461299,
+   "lon": -8.56298267729819,
+   "reliable": false,
+   "municipality": "Paredes de Coura"
+  },
+  {
+   "id": "5971",
+   "name": "Peniche Surf Camp",
+   "hostel": true,
+   "beds": 54,
+   "lat": 39.3717438898888,
+   "lon": -9.33247461746671,
+   "reliable": true,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "6312",
+   "name": "Pilot Hostel",
+   "hostel": true,
+   "beds": 60,
+   "lat": 41.1502679253649,
+   "lon": -8.61481548296584,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "6524",
+   "name": "Rivoli Cinema Hostel",
+   "hostel": true,
+   "beds": 42,
+   "lat": 41.1476026935479,
+   "lon": -8.60975548984501,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "6530",
+   "name": "Malacuna Peniche",
+   "hostel": true,
+   "beds": 108,
+   "lat": 39.3687414980539,
+   "lon": -9.32538369179269,
+   "reliable": true,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "6643",
+   "name": "Baleal Guest House",
+   "hostel": true,
+   "beds": 8,
+   "lat": 39.371442590937,
+   "lon": -9.32990834300975,
+   "reliable": true,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "6664",
+   "name": "Avenue Hostel & Suites",
+   "hostel": true,
+   "beds": 34,
+   "lat": 38.7241062401187,
+   "lon": -9.14743969537199,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "6682",
+   "name": "Liv'in Lisbon Hostel II",
+   "hostel": true,
+   "beds": 18,
+   "lat": 38.723442943343,
+   "lon": -9.14580108922485,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "6686",
+   "name": "So Cool Hostel",
+   "hostel": true,
+   "beds": 48,
+   "lat": 41.1567827288181,
+   "lon": -8.62251456547017,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "6693",
+   "name": "Liv'in Lisbon Hostel",
+   "hostel": true,
+   "beds": 22,
+   "lat": 38.723442943343,
+   "lon": -9.14580108922485,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "6849",
+   "name": "Supernova",
+   "hostel": true,
+   "beds": 59,
+   "lat": 41.1524729188692,
+   "lon": -8.60762749004979,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "6871",
+   "name": "Next Level Surf Camp",
+   "hostel": true,
+   "beds": 16,
+   "lat": 39.3382422295996,
+   "lon": -9.35392712664587,
+   "reliable": true,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "6970",
+   "name": "Baga de Sal",
+   "hostel": true,
+   "beds": 24,
+   "lat": 40.6435144605119,
+   "lon": -8.65069645834944,
+   "reliable": false,
+   "municipality": "Aveiro"
+  },
+  {
+   "id": "7073",
+   "name": "Aveiro Rossio Hostel",
+   "hostel": true,
+   "beds": 45,
+   "lat": 40.6426860445483,
+   "lon": -8.65652109348011,
+   "reliable": false,
+   "municipality": "Aveiro"
+  },
+  {
+   "id": "7309",
+   "name": "Avenue Hostel & Suites I",
+   "hostel": true,
+   "beds": 34,
+   "lat": 38.7241062401187,
+   "lon": -9.14743969537199,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "7420",
+   "name": "Boutique Taghostel",
+   "hostel": true,
+   "beds": 40,
+   "lat": 37.1034417902991,
+   "lon": -8.67302824131361,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "7883",
+   "name": "Peniche Hostelbackpakers",
+   "hostel": true,
+   "beds": 12,
+   "lat": 39.3596104878821,
+   "lon": -9.37881493221498,
+   "reliable": true,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "8123",
+   "name": "Home Moel",
+   "hostel": true,
+   "beds": 48,
+   "lat": 39.7566277821041,
+   "lon": -9.03100582800756,
+   "reliable": true,
+   "municipality": "Marinha Grande"
+  },
+  {
+   "id": "8357",
+   "name": "Martin's Lodge",
+   "hostel": true,
+   "beds": 10,
+   "lat": 39.358187197468,
+   "lon": -9.36784223638626,
+   "reliable": true,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "8359",
+   "name": "Rising Cock",
+   "hostel": true,
+   "beds": 37,
+   "lat": 37.098799248927,
+   "lon": -8.67261109121469,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "8854",
+   "name": "Kiala Hostel",
+   "hostel": true,
+   "beds": 50,
+   "lat": 38.7109783904132,
+   "lon": -9.14805844579853,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "8875",
+   "name": "Amar Hostel & Suites",
+   "hostel": true,
+   "beds": 43,
+   "lat": 38.9638016033214,
+   "lon": -9.41637296779346,
+   "reliable": false,
+   "municipality": "Mafra"
+  },
+  {
+   "id": "9116",
+   "name": "People Hostel",
+   "hostel": true,
+   "beds": 16,
+   "lat": 38.801054402586,
+   "lon": -9.38377153697907,
+   "reliable": false,
+   "municipality": "Sintra"
+  },
+  {
+   "id": "9152",
+   "name": "Naturconvivio",
+   "hostel": true,
+   "beds": 50,
+   "lat": 41.4418761268028,
+   "lon": -8.51692315926721,
+   "reliable": false,
+   "municipality": "Vila Nova de Famalicão"
+  },
+  {
+   "id": "9338",
+   "name": "Eco Hostel",
+   "hostel": true,
+   "beds": 17,
+   "lat": 39.3637800375209,
+   "lon": -9.31616426154989,
+   "reliable": true,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "9343",
+   "name": "Planet Surf Portugal",
+   "hostel": true,
+   "beds": 23,
+   "lat": 39.3715023955602,
+   "lon": -9.31791621075744,
+   "reliable": true,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "9769",
+   "name": "Hostel 2300 Thomar",
+   "hostel": true,
+   "beds": 44,
+   "lat": 39.6043227963375,
+   "lon": -8.41257411356711,
+   "reliable": false,
+   "municipality": "Tomar"
+  },
+  {
+   "id": "10195",
+   "name": "Sulhostel",
+   "hostel": true,
+   "beds": 34,
+   "lat": 38.5257559102599,
+   "lon": -8.89084548217307,
+   "reliable": false,
+   "municipality": "Setúbal"
+  },
+  {
+   "id": "10287",
+   "name": "Rilhadas Bike Hostel",
+   "hostel": true,
+   "beds": 48,
+   "lat": 41.425575000664,
+   "lon": -8.214713000315,
+   "reliable": false,
+   "municipality": "Fafe"
+  },
+  {
+   "id": "10288",
+   "name": "Rilhadas Golfe Hostel",
+   "hostel": true,
+   "beds": 88,
+   "lat": 41.4293280006796,
+   "lon": -8.20985749966908,
+   "reliable": false,
+   "municipality": "Fafe"
+  },
+  {
+   "id": "10358",
+   "name": "Embrace Évora",
+   "hostel": true,
+   "beds": 20,
+   "lat": 38.5694482895094,
+   "lon": -7.90963847149729,
+   "reliable": false,
+   "municipality": "Évora"
+  },
+  {
+   "id": "10617",
+   "name": "Alameda Hostel",
+   "hostel": true,
+   "beds": 20,
+   "lat": 37.1396913036354,
+   "lon": -8.53717459639842,
+   "reliable": false,
+   "municipality": "Portimão"
+  },
+  {
+   "id": "10623",
+   "name": "Covilhã Hostel",
+   "hostel": true,
+   "beds": 10,
+   "lat": 40.2787500012487,
+   "lon": -7.5076864998499,
+   "reliable": false,
+   "municipality": "Covilhã"
+  },
+  {
+   "id": "10737",
+   "name": "Amarante Hostel",
+   "hostel": true,
+   "beds": 20,
+   "lat": 41.2682322558115,
+   "lon": -8.07455081706563,
+   "reliable": true,
+   "municipality": "Amarante"
+  },
+  {
+   "id": "10739",
+   "name": "Portuguese Hostel Sintra",
+   "hostel": true,
+   "beds": 16,
+   "lat": 38.801054402586,
+   "lon": -9.38377153697907,
+   "reliable": false,
+   "municipality": "Sintra"
+  },
+  {
+   "id": "11177",
+   "name": "Pirata Hostel",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.7690950005031,
+   "lon": -8.74966739869657,
+   "reliable": false,
+   "municipality": "Odemira"
+  },
+  {
+   "id": "11282",
+   "name": "Lisboa Central Hostel",
+   "hostel": true,
+   "beds": 24,
+   "lat": 38.7244480903051,
+   "lon": -9.14773971511988,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "11305",
+   "name": "Hostel Alegria",
+   "hostel": true,
+   "beds": 15,
+   "lat": 41.1598155815159,
+   "lon": -8.60098230979521,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "11489",
+   "name": "Lemon Tree House",
+   "hostel": true,
+   "beds": 10,
+   "lat": 39.2648015271123,
+   "lon": -9.32977747487572,
+   "reliable": false,
+   "municipality": "Lourinhã"
+  },
+  {
+   "id": "11513",
+   "name": "Gui´s Beach House Hostel",
+   "hostel": true,
+   "beds": 20,
+   "lat": 38.5893476897906,
+   "lon": -9.19341452732916,
+   "reliable": true,
+   "municipality": "Almada"
+  },
+  {
+   "id": "11521",
+   "name": "18th Street Hostel",
+   "hostel": true,
+   "beds": 17,
+   "lat": 41.0089999999466,
+   "lon": -8.64066666649346,
+   "reliable": true,
+   "municipality": "Espinho"
+  },
+  {
+   "id": "11537",
+   "name": "A.r Surf House Peniche",
+   "hostel": true,
+   "beds": 14,
+   "lat": 39.3646981348668,
+   "lon": -9.33561468553271,
+   "reliable": true,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "12241",
+   "name": "Coimbra Portagem Hostel",
+   "hostel": true,
+   "beds": 48,
+   "lat": 40.2070662876572,
+   "lon": -8.42911014726466,
+   "reliable": false,
+   "municipality": "Coimbra"
+  },
+  {
+   "id": "12817",
+   "name": "Rossio Hostel",
+   "hostel": true,
+   "beds": 46,
+   "lat": 38.7136904817047,
+   "lon": -9.14000818682761,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "12826",
+   "name": "Good Morning Hostel",
+   "hostel": true,
+   "beds": 84,
+   "lat": 38.7157182294109,
+   "lon": -9.14102471879214,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "12877",
+   "name": "Welcome Hostel",
+   "hostel": true,
+   "beds": 58,
+   "lat": 38.7153491323228,
+   "lon": -9.13801788287823,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "13050",
+   "name": "Sardines & Friends Hostel",
+   "hostel": true,
+   "beds": 6,
+   "lat": 41.3786073803465,
+   "lon": -8.76255125065035,
+   "reliable": false,
+   "municipality": "Póvoa de Varzim"
+  },
+  {
+   "id": "13059",
+   "name": "Pensão O Catraio",
+   "hostel": true,
+   "beds": 42,
+   "lat": 38.7044748038497,
+   "lon": -8.97565839662184,
+   "reliable": true,
+   "municipality": "Montijo"
+  },
+  {
+   "id": "13357",
+   "name": "Urban House",
+   "hostel": true,
+   "beds": 16,
+   "lat": 38.5301018882028,
+   "lon": -8.89843718297317,
+   "reliable": false,
+   "municipality": "Setúbal"
+  },
+  {
+   "id": "13454",
+   "name": "In seventies",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.1022622274415,
+   "lon": -8.67282314521506,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "13971",
+   "name": "Hostel Rossio Alcobaça",
+   "hostel": true,
+   "beds": 30,
+   "lat": 39.5481460690866,
+   "lon": -8.98155888143433,
+   "reliable": true,
+   "municipality": "Alcobaça"
+  },
+  {
+   "id": "14017",
+   "name": "Gota Dágua Surfcamp",
+   "hostel": true,
+   "beds": 20,
+   "lat": 38.6630359340978,
+   "lon": -9.24153055146576,
+   "reliable": false,
+   "municipality": "Almada"
+  },
+  {
+   "id": "14279",
+   "name": "Chalé Sobre o Douro",
+   "hostel": true,
+   "beds": 8,
+   "lat": 41.1430020008105,
+   "lon": -7.34347249977546,
+   "reliable": false,
+   "municipality": "São João da Pesqueira"
+  },
+  {
+   "id": "14387",
+   "name": "Periquito Hostel",
+   "hostel": true,
+   "beds": 8,
+   "lat": 41.2707104154715,
+   "lon": -8.06240905916822,
+   "reliable": true,
+   "municipality": "Amarante"
+  },
+  {
+   "id": "14633",
+   "name": "Omassim Guesthouse",
+   "hostel": true,
+   "beds": 7,
+   "lat": 38.9995000793406,
+   "lon": -9.41281858793882,
+   "reliable": false,
+   "municipality": "Mafra"
+  },
+  {
+   "id": "15159",
+   "name": "Hostel Paradise-Zambeachouse",
+   "hostel": true,
+   "beds": 30,
+   "lat": 39.264792601184,
+   "lon": -9.33224096211294,
+   "reliable": false,
+   "municipality": "Lourinhã"
+  },
+  {
+   "id": "15233",
+   "name": "Almadita Hostel",
+   "hostel": true,
+   "beds": 14,
+   "lat": 38.685715001787,
+   "lon": -9.14973413542069,
+   "reliable": false,
+   "municipality": "Almada"
+  },
+  {
+   "id": "15792",
+   "name": "Wot Lisbon Nomad",
+   "hostel": true,
+   "beds": 180,
+   "lat": 38.7318974577516,
+   "lon": -9.1483126485724,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "15884",
+   "name": "Casa da Tocha",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.1387248235842,
+   "lon": -8.53519102291558,
+   "reliable": false,
+   "municipality": "Portimão"
+  },
+  {
+   "id": "16110",
+   "name": "Cloud 9 Hostel",
+   "hostel": true,
+   "beds": 32,
+   "lat": 37.1007900010782,
+   "lon": -8.67188556455669,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "16118",
+   "name": "Caparica Sun Centre",
+   "hostel": true,
+   "beds": 95,
+   "lat": 38.6589282398498,
+   "lon": -9.23944166291012,
+   "reliable": false,
+   "municipality": "Almada"
+  },
+  {
+   "id": "16217",
+   "name": "Mayla Surf House",
+   "hostel": true,
+   "beds": 17,
+   "lat": 37.3097670011646,
+   "lon": -8.85237199958253,
+   "reliable": false,
+   "municipality": "Aljezur"
+  },
+  {
+   "id": "16645",
+   "name": "Freesurf Camp & Hostel",
+   "hostel": true,
+   "beds": 26,
+   "lat": 39.3710115866122,
+   "lon": -9.31826790782952,
+   "reliable": true,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "16861",
+   "name": "Casa O Palmeiral",
+   "hostel": true,
+   "beds": 14,
+   "lat": 37.2437880012546,
+   "lon": -8.61067700027939,
+   "reliable": false,
+   "municipality": "Portimão"
+  },
+  {
+   "id": "17046",
+   "name": "Meeting Hostel",
+   "hostel": true,
+   "beds": 43,
+   "lat": 40.1506348036751,
+   "lon": -8.86229784123662,
+   "reliable": true,
+   "municipality": "Figueira da Foz"
+  },
+  {
+   "id": "17077",
+   "name": "Cosme Guesthouse",
+   "hostel": true,
+   "beds": 30,
+   "lat": 41.1452854387391,
+   "lon": -8.59894119658829,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "17302",
+   "name": "Shangrila",
+   "hostel": true,
+   "beds": 34,
+   "lat": 38.7248960568646,
+   "lon": -9.13425789268247,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "17593",
+   "name": "Atlas Hostel",
+   "hostel": true,
+   "beds": 38,
+   "lat": 39.7446720986402,
+   "lon": -8.80927139345319,
+   "reliable": false,
+   "municipality": "Leiria"
+  },
+  {
+   "id": "17841",
+   "name": "Good Feeling",
+   "hostel": true,
+   "beds": 30,
+   "lat": 37.0818785615235,
+   "lon": -8.91188206656573,
+   "reliable": false,
+   "municipality": "Vila do Bispo"
+  },
+  {
+   "id": "18001",
+   "name": "The Sun Hostel",
+   "hostel": true,
+   "beds": 22,
+   "lat": 37.1954118832468,
+   "lon": -7.41564550070522,
+   "reliable": false,
+   "municipality": "Vila Real de Santo António"
+  },
+  {
+   "id": "18053",
+   "name": "Santa Beach House",
+   "hostel": true,
+   "beds": 33,
+   "lat": 39.1329727440253,
+   "lon": -9.37866828529969,
+   "reliable": false,
+   "municipality": "Torres Vedras"
+  },
+  {
+   "id": "18081",
+   "name": "Racing Mackerel",
+   "hostel": true,
+   "beds": 16,
+   "lat": 37.0985920941754,
+   "lon": -8.67272438232309,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "18401",
+   "name": "Manta Guest",
+   "hostel": true,
+   "beds": 47,
+   "lat": 37.1703660008481,
+   "lon": -7.51485050050258,
+   "reliable": false,
+   "municipality": "Vila Real de Santo António"
+  },
+  {
+   "id": "18785",
+   "name": "Ambiente Hostel",
+   "hostel": true,
+   "beds": 39,
+   "lat": 38.7292364331157,
+   "lon": -9.13448607640304,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "18990",
+   "name": "Entreyfik",
+   "hostel": true,
+   "beds": 23,
+   "lat": 40.6868440242724,
+   "lon": -7.4721761518232,
+   "reliable": true,
+   "municipality": "Fornos de Algodres"
+  },
+  {
+   "id": "19163",
+   "name": "Lisbon Angels Hoistel",
+   "hostel": true,
+   "beds": 13,
+   "lat": 38.7249283,
+   "lon": -9.13489417,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "19202",
+   "name": "Airporto Hostel",
+   "hostel": true,
+   "beds": 20,
+   "lat": 41.2362043959193,
+   "lon": -8.66230389245092,
+   "reliable": true,
+   "municipality": "Maia"
+  },
+  {
+   "id": "19266",
+   "name": "Be Lisbon Hostel Estefânia",
+   "hostel": true,
+   "beds": 45,
+   "lat": 38.7315468625353,
+   "lon": -9.13999816754561,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "19432",
+   "name": "Stone Farm Hostel",
+   "hostel": true,
+   "beds": 36,
+   "lat": 41.3154024765856,
+   "lon": -8.20359646454915,
+   "reliable": true,
+   "municipality": "Felgueiras"
+  },
+  {
+   "id": "19911",
+   "name": "Pausa Curiosa",
+   "hostel": true,
+   "beds": 23,
+   "lat": 38.7114001806333,
+   "lon": -9.12801328092917,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "19928",
+   "name": "Wot New Lisbon",
+   "hostel": true,
+   "beds": 170,
+   "lat": 38.7145917351012,
+   "lon": -9.14748107396024,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "20147",
+   "name": "Best Guest Hostel",
+   "hostel": true,
+   "beds": 66,
+   "lat": 41.1443804291988,
+   "lon": -8.61200776810484,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "20206",
+   "name": "Fishtail Sea House",
+   "hostel": true,
+   "beds": 20,
+   "lat": 41.1817087732266,
+   "lon": -8.69166896923105,
+   "reliable": false,
+   "municipality": "Matosinhos"
+  },
+  {
+   "id": "20457",
+   "name": "Russos Hostel",
+   "hostel": true,
+   "beds": 18,
+   "lat": 38.5229325757373,
+   "lon": -8.89565743387222,
+   "reliable": false,
+   "municipality": "Setúbal"
+  },
+  {
+   "id": "20735",
+   "name": "Lisbon Hostel",
+   "hostel": true,
+   "beds": 39,
+   "lat": 38.7292069775196,
+   "lon": -9.13602764931661,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "20835",
+   "name": "Lisbon TOP Hostel",
+   "hostel": true,
+   "beds": 24,
+   "lat": 38.7293203521735,
+   "lon": -9.14944909376966,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "21212",
+   "name": "Sunset Destination Hostel",
+   "hostel": true,
+   "beds": 78,
+   "lat": 38.706694577892,
+   "lon": -9.14391347365421,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "21337",
+   "name": "Lisbon Destination Hostel",
+   "hostel": true,
+   "beds": 94,
+   "lat": 38.7142251410693,
+   "lon": -9.14079330642015,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "21824",
+   "name": "Barril Hostel",
+   "hostel": true,
+   "beds": 38,
+   "lat": 41.1898437712553,
+   "lon": -8.49771984253157,
+   "reliable": false,
+   "municipality": "Valongo"
+  },
+  {
+   "id": "21922",
+   "name": "be Old Square Hostel",
+   "hostel": true,
+   "beds": 16,
+   "lat": 40.2094080727804,
+   "lon": -8.42949443990193,
+   "reliable": false,
+   "municipality": "Coimbra"
+  },
+  {
+   "id": "22149",
+   "name": "Hostel 402",
+   "hostel": true,
+   "beds": 20,
+   "lat": 40.1485373723829,
+   "lon": -8.86212458798128,
+   "reliable": true,
+   "municipality": "Figueira da Foz"
+  },
+  {
+   "id": "22258",
+   "name": "Paintshop Hostel & Bar",
+   "hostel": true,
+   "beds": 16,
+   "lat": 40.1511858273396,
+   "lon": -8.85601644359321,
+   "reliable": false,
+   "municipality": "Figueira da Foz"
+  },
+  {
+   "id": "22751",
+   "name": "Home Host",
+   "hostel": true,
+   "beds": 47,
+   "lat": 38.7239212586725,
+   "lon": -9.13420550811481,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "23521",
+   "name": "Hostel Seven Hills",
+   "hostel": true,
+   "beds": 25,
+   "lat": 38.7272773172485,
+   "lon": -9.13465488289592,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "23542",
+   "name": "Doorm - Student Housing",
+   "hostel": true,
+   "beds": 206,
+   "lat": 38.70944582294,
+   "lon": -9.15090342787692,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "23970",
+   "name": "Being Porto Hostel",
+   "hostel": true,
+   "beds": 43,
+   "lat": 41.1427105989442,
+   "lon": -8.61559882107372,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "24019",
+   "name": "This is Lisbon Hostel",
+   "hostel": true,
+   "beds": 32,
+   "lat": 38.7148381187215,
+   "lon": -9.13353823219739,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "24145",
+   "name": "Blue Coast Hostel",
+   "hostel": true,
+   "beds": 48,
+   "lat": 38.5254600006099,
+   "lon": -8.89177400037769,
+   "reliable": false,
+   "municipality": "Setúbal"
+  },
+  {
+   "id": "24326",
+   "name": "Gspot Hostel Lisbon",
+   "hostel": true,
+   "beds": 89,
+   "lat": 38.716233183091,
+   "lon": -9.14398476676414,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "24380",
+   "name": "Next Level Surf Camp 2",
+   "hostel": true,
+   "beds": 14,
+   "lat": 39.3383185778462,
+   "lon": -9.35390092751707,
+   "reliable": true,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "24436",
+   "name": "Arrabid'in",
+   "hostel": true,
+   "beds": 15,
+   "lat": 38.5244482954828,
+   "lon": -8.89912915255969,
+   "reliable": false,
+   "municipality": "Setúbal"
+  },
+  {
+   "id": "24480",
+   "name": "Lisbon Angels Hostel",
+   "hostel": true,
+   "beds": 26,
+   "lat": 38.7249283,
+   "lon": -9.13489417,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "24623",
+   "name": "The Salty Pelican",
+   "hostel": true,
+   "beds": 36,
+   "lat": 38.7081903791549,
+   "lon": -9.40997723454926,
+   "reliable": false,
+   "municipality": "Cascais"
+  },
+  {
+   "id": "24654",
+   "name": "Residencial O Paradouro",
+   "hostel": true,
+   "beds": 60,
+   "lat": 38.7309421301668,
+   "lon": -9.13432995656209,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "25262",
+   "name": "Lisboa Central Hostel",
+   "hostel": true,
+   "beds": 16,
+   "lat": 38.7244480903051,
+   "lon": -9.14773971511988,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "25344",
+   "name": "Hi Arrifana Destination Hostel ( Pousada da Juventude da Arrifana)",
+   "hostel": true,
+   "beds": 74,
+   "lat": 37.2947190005787,
+   "lon": -8.86459399976558,
+   "reliable": false,
+   "municipality": "Aljezur"
+  },
+  {
+   "id": "25779",
+   "name": "Convento Senhora da Vitoria",
+   "hostel": true,
+   "beds": 32,
+   "lat": 39.4754650008677,
+   "lon": -7.48689023878879,
+   "reliable": false,
+   "municipality": "Castelo de Vide"
+  },
+  {
+   "id": "25808",
+   "name": "33 Hostel",
+   "hostel": true,
+   "beds": 32,
+   "lat": 39.3630113208,
+   "lon": -9.31304753864277,
+   "reliable": true,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "26008",
+   "name": "Hostel Albergue Albergaria-a-Nova",
+   "hostel": true,
+   "beds": 20,
+   "lat": 40.7356640901171,
+   "lon": -8.48799958352014,
+   "reliable": true,
+   "municipality": "Albergaria-A-Velha"
+  },
+  {
+   "id": "26117",
+   "name": "Brickoven Palace",
+   "hostel": true,
+   "beds": 136,
+   "lat": 38.7238308050448,
+   "lon": -9.13214595131693,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "26292",
+   "name": "Orange Terrece Hostel",
+   "hostel": true,
+   "beds": 34,
+   "lat": 37.0885386225735,
+   "lon": -8.25436685267128,
+   "reliable": false,
+   "municipality": "Albufeira"
+  },
+  {
+   "id": "26501",
+   "name": "Lisbon Calling Hostel",
+   "hostel": true,
+   "beds": 24,
+   "lat": 38.708048456647,
+   "lon": -9.14501430976216,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "26889",
+   "name": "Stone Óbidos Hostel",
+   "hostel": true,
+   "beds": 26,
+   "lat": 39.36527248575,
+   "lon": -9.14919857715038,
+   "reliable": true,
+   "municipality": "Óbidos"
+  },
+  {
+   "id": "27416",
+   "name": "Moka Surfhouse",
+   "hostel": true,
+   "beds": 21,
+   "lat": 38.9330340010027,
+   "lon": -9.39793850005073,
+   "reliable": false,
+   "municipality": "Mafra"
+  },
+  {
+   "id": "27694",
+   "name": "Casa Azul Hostel",
+   "hostel": true,
+   "beds": 11,
+   "lat": 38.8029930005118,
+   "lon": -9.38100050002231,
+   "reliable": false,
+   "municipality": "Sintra"
+  },
+  {
+   "id": "28129",
+   "name": "Setúbal Bay Hostel e Suites",
+   "hostel": true,
+   "beds": 50,
+   "lat": 38.5225156603215,
+   "lon": -8.89199789061665,
+   "reliable": false,
+   "municipality": "Setúbal"
+  },
+  {
+   "id": "28237",
+   "name": "Buddha Bee Hostel",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.0989326484673,
+   "lon": -8.67368859736604,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "28942",
+   "name": "Music Hall Lisbon Hostel",
+   "hostel": true,
+   "beds": 25,
+   "lat": 38.7309390430999,
+   "lon": -9.15079455816826,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "29088",
+   "name": "Conii Hostel & Suites",
+   "hostel": true,
+   "beds": 58,
+   "lat": 37.0701492023746,
+   "lon": -8.10699836467253,
+   "reliable": false,
+   "municipality": "Loulé"
+  },
+  {
+   "id": "29357",
+   "name": "Albergue Peregrinos Porto",
+   "hostel": true,
+   "beds": 44,
+   "lat": 41.1597721474647,
+   "lon": -8.62081086371503,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "29579",
+   "name": "Hostel Down Town ptm",
+   "hostel": true,
+   "beds": 50,
+   "lat": 37.1415743130743,
+   "lon": -8.53738696087306,
+   "reliable": false,
+   "municipality": "Portimão"
+  },
+  {
+   "id": "29729",
+   "name": "Mussiene House - Cpsbm",
+   "hostel": true,
+   "beds": 9,
+   "lat": 37.2583770011502,
+   "lon": -8.28916099981873,
+   "reliable": false,
+   "municipality": "Silves"
+  },
+  {
+   "id": "29876",
+   "name": "Nice Way Porto",
+   "hostel": true,
+   "beds": 160,
+   "lat": 41.1468000013702,
+   "lon": -8.6104205003046,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "30137",
+   "name": "Most Art Boutique Hostel",
+   "hostel": true,
+   "beds": 31,
+   "lat": 39.7407020102917,
+   "lon": -8.80222876081467,
+   "reliable": false,
+   "municipality": "Leiria"
+  },
+  {
+   "id": "30430",
+   "name": "Queens Inn Villa",
+   "hostel": true,
+   "beds": 50,
+   "lat": 37.1512128919349,
+   "lon": -8.22818929982663,
+   "reliable": false,
+   "municipality": "Albufeira"
+  },
+  {
+   "id": "30843",
+   "name": "Gallery Hostel",
+   "hostel": true,
+   "beds": 41,
+   "lat": 41.149830311353,
+   "lon": -8.6195773815453,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "30944",
+   "name": "Surf in Chado Hostel",
+   "hostel": true,
+   "beds": 40,
+   "lat": 38.7104285541048,
+   "lon": -9.14454797970774,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "31326",
+   "name": "Alex Surf Hostel",
+   "hostel": true,
+   "beds": 10,
+   "lat": 39.3709311419609,
+   "lon": -9.32913229140508,
+   "reliable": true,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "31528",
+   "name": "Ocean House Ericeira",
+   "hostel": true,
+   "beds": 14,
+   "lat": 38.9988060005759,
+   "lon": -9.41532650053693,
+   "reliable": false,
+   "municipality": "Mafra"
+  },
+  {
+   "id": "31716",
+   "name": "Lisbon Soul Hostel",
+   "hostel": true,
+   "beds": 32,
+   "lat": 38.7135837787736,
+   "lon": -9.13054690423725,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "31907",
+   "name": "UAU! In a Wave",
+   "hostel": true,
+   "beds": 42,
+   "lat": 40.1623638532145,
+   "lon": -8.86828247290136,
+   "reliable": true,
+   "municipality": "Figueira da Foz"
+  },
+  {
+   "id": "31971",
+   "name": "Bragas House",
+   "hostel": true,
+   "beds": 30,
+   "lat": 41.1527205484789,
+   "lon": -8.61498754395309,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "31983",
+   "name": "Manuel' Steps - Porto AL",
+   "hostel": true,
+   "beds": 10,
+   "lat": 41.1467280006316,
+   "lon": -8.60541199949211,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "32632",
+   "name": "Hostel Two Double One",
+   "hostel": true,
+   "beds": 6,
+   "lat": 41.3565626410381,
+   "lon": -8.74431571793739,
+   "reliable": true,
+   "municipality": "Vila do Conde"
+  },
+  {
+   "id": "32666",
+   "name": "Good Mood Hostel",
+   "hostel": true,
+   "beds": 25,
+   "lat": 38.5742130008182,
+   "lon": -7.91000899970526,
+   "reliable": false,
+   "municipality": "Évora"
+  },
+  {
+   "id": "33048",
+   "name": "Residencial Real",
+   "hostel": true,
+   "beds": 58,
+   "lat": 38.8265639479198,
+   "lon": -9.46955829732899,
+   "reliable": false,
+   "municipality": "Sintra"
+  },
+  {
+   "id": "33069",
+   "name": "Aloha Hostel",
+   "hostel": true,
+   "beds": 20,
+   "lat": 37.1378157814108,
+   "lon": -8.53734831049539,
+   "reliable": false,
+   "municipality": "Portimão"
+  },
+  {
+   "id": "33071",
+   "name": "Hostel Montanha",
+   "hostel": true,
+   "beds": 72,
+   "lat": 41.5596807749529,
+   "lon": -6.88168575623857,
+   "reliable": true,
+   "municipality": "Macedo de Cavaleiros"
+  },
+  {
+   "id": "33741",
+   "name": "Hostel Namasté",
+   "hostel": true,
+   "beds": 12,
+   "lat": 38.5691190010023,
+   "lon": -7.90588700023982,
+   "reliable": false,
+   "municipality": "Évora"
+  },
+  {
+   "id": "33960",
+   "name": "Almancil Hostel",
+   "hostel": true,
+   "beds": 29,
+   "lat": 37.085497401554,
+   "lon": -8.04247081442155,
+   "reliable": false,
+   "municipality": "Loulé"
+  },
+  {
+   "id": "34035",
+   "name": "Hospedaria Praia Mar",
+   "hostel": true,
+   "beds": 34,
+   "lat": 41.1798899656614,
+   "lon": -8.68949734485571,
+   "reliable": false,
+   "municipality": "Matosinhos"
+  },
+  {
+   "id": "34227",
+   "name": "Florbela Espanca",
+   "hostel": true,
+   "beds": 16,
+   "lat": 38.7077168523475,
+   "lon": -9.15184430894557,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "34361",
+   "name": "Terrace Lisbon Hostel",
+   "hostel": true,
+   "beds": 50,
+   "lat": 38.6992207588968,
+   "lon": -9.2053815276756,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "34679",
+   "name": "Hostel do Mar",
+   "hostel": true,
+   "beds": 20,
+   "lat": 37.1840088584416,
+   "lon": -8.89504061486391,
+   "reliable": false,
+   "municipality": "Aljezur"
+  },
+  {
+   "id": "34831",
+   "name": "Sol a Sol Hostel",
+   "hostel": true,
+   "beds": 48,
+   "lat": 37.0998250373844,
+   "lon": -8.67217247230785,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "34849",
+   "name": "Diferente Harmonia -",
+   "hostel": true,
+   "beds": 30,
+   "lat": 41.3663455108404,
+   "lon": -8.74916733229994,
+   "reliable": true,
+   "municipality": "Vila do Conde"
+  },
+  {
+   "id": "35539",
+   "name": "Three Trees Hostel",
+   "hostel": true,
+   "beds": 10,
+   "lat": 39.2744400009878,
+   "lon": -8.01266749977642,
+   "reliable": false,
+   "municipality": "Ponte de Sor"
+  },
+  {
+   "id": "35793",
+   "name": "Casa Monsaraz",
+   "hostel": true,
+   "beds": 26,
+   "lat": 38.4246420007026,
+   "lon": -7.53206299944933,
+   "reliable": false,
+   "municipality": "Reguengos de Monsaraz"
+  },
+  {
+   "id": "35982",
+   "name": "Wlft",
+   "hostel": true,
+   "beds": 52,
+   "lat": 38.7131288674652,
+   "lon": -9.13700585004151,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "36032",
+   "name": "Day Off Hostel Setúbal",
+   "hostel": true,
+   "beds": 20,
+   "lat": 38.5238283612322,
+   "lon": -8.88849912450737,
+   "reliable": false,
+   "municipality": "Setúbal"
+  },
+  {
+   "id": "36254",
+   "name": "Hostel Pereira",
+   "hostel": true,
+   "beds": 17,
+   "lat": 37.2558100007075,
+   "lon": -8.05839158348636,
+   "reliable": false,
+   "municipality": "Loulé"
+  },
+  {
+   "id": "36369",
+   "name": "LX Hostel",
+   "hostel": true,
+   "beds": 32,
+   "lat": 38.7030853366342,
+   "lon": -9.17864650512096,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "36554",
+   "name": "Quinta Estrada Romana",
+   "hostel": true,
+   "beds": 18,
+   "lat": 41.9918900012103,
+   "lon": -8.60507516816723,
+   "reliable": false,
+   "municipality": "Valença"
+  },
+  {
+   "id": "36852",
+   "name": "Casa da Madalena",
+   "hostel": true,
+   "beds": 16,
+   "lat": 37.0175635620064,
+   "lon": -7.93685133769417,
+   "reliable": true,
+   "municipality": "Faro"
+  },
+  {
+   "id": "36873",
+   "name": "HIGO Hostel & Suits",
+   "hostel": true,
+   "beds": 16,
+   "lat": 41.4148577103912,
+   "lon": -8.51907856719792,
+   "reliable": false,
+   "municipality": "Vila Nova de Famalicão"
+  },
+  {
+   "id": "37000",
+   "name": "Golden Waves Surf Lodge",
+   "hostel": true,
+   "beds": 24,
+   "lat": 40.8708320410893,
+   "lon": -8.66405889717103,
+   "reliable": false,
+   "municipality": "Ovar"
+  },
+  {
+   "id": "37620",
+   "name": "Alojamento Local  Marisol",
+   "hostel": true,
+   "beds": 36,
+   "lat": 37.1904180011681,
+   "lon": -7.4371804996894,
+   "reliable": false,
+   "municipality": "Vila Real de Santo António"
+  },
+  {
+   "id": "37775",
+   "name": "Quinta do Moinho",
+   "hostel": true,
+   "beds": 40,
+   "lat": 37.1407539509145,
+   "lon": -8.0261049082904,
+   "reliable": false,
+   "municipality": "Loulé"
+  },
+  {
+   "id": "38086",
+   "name": "Wot Lisbon Patio",
+   "hostel": true,
+   "beds": 200,
+   "lat": 38.7313863767299,
+   "lon": -9.14804090347863,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "38124",
+   "name": "Deco Gem Aliados",
+   "hostel": true,
+   "beds": 4,
+   "lat": 41.1489530575349,
+   "lon": -8.61001899348811,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "38812",
+   "name": "Asian Everest House",
+   "hostel": true,
+   "beds": 17,
+   "lat": 38.7200198206155,
+   "lon": -9.13613123186843,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "39085",
+   "name": "Cool Hostel",
+   "hostel": true,
+   "beds": 31,
+   "lat": 41.1480681348165,
+   "lon": -8.60554803636666,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "39701",
+   "name": "Hostel 1850",
+   "hostel": true,
+   "beds": 33,
+   "lat": 37.0897890013081,
+   "lon": -8.03579300038431,
+   "reliable": false,
+   "municipality": "Loulé"
+  },
+  {
+   "id": "40008",
+   "name": "Wow Alentejo",
+   "hostel": true,
+   "beds": 16,
+   "lat": 37.5972126590639,
+   "lon": -8.64187990203452,
+   "reliable": false,
+   "municipality": "Odemira"
+  },
+  {
+   "id": "40137",
+   "name": "Marea Al-Buhera Hostel",
+   "hostel": true,
+   "beds": 30,
+   "lat": 37.0891044808627,
+   "lon": -8.252360329629,
+   "reliable": false,
+   "municipality": "Albufeira"
+  },
+  {
+   "id": "40560",
+   "name": "Shangrila Hostel",
+   "hostel": true,
+   "beds": 31,
+   "lat": 38.7275300439312,
+   "lon": -9.13669381762464,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "40935",
+   "name": "Hakuna Matata Hostel",
+   "hostel": true,
+   "beds": 15,
+   "lat": 37.5235170009887,
+   "lon": -8.78607350033047,
+   "reliable": false,
+   "municipality": "Odemira"
+  },
+  {
+   "id": "41064",
+   "name": "Brother's Rooms",
+   "hostel": true,
+   "beds": 104,
+   "lat": 38.7339323433918,
+   "lon": -9.1295957206195,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "41295",
+   "name": "Help Yourself Hostels Carcavelos Coast",
+   "hostel": true,
+   "beds": 53,
+   "lat": 38.688180464601,
+   "lon": -9.33041278322982,
+   "reliable": false,
+   "municipality": "Cascais"
+  },
+  {
+   "id": "41320",
+   "name": "Amazigh Guincho Hostel & Suites",
+   "hostel": true,
+   "beds": 14,
+   "lat": 38.7351776095435,
+   "lon": -9.45559689142068,
+   "reliable": false,
+   "municipality": "Cascais"
+  },
+  {
+   "id": "41437",
+   "name": "Origens  Hostel",
+   "hostel": true,
+   "beds": 26,
+   "lat": 37.9556337268109,
+   "lon": -8.86752689719342,
+   "reliable": false,
+   "municipality": "Sines"
+  },
+  {
+   "id": "41528",
+   "name": "Sirius Park",
+   "hostel": true,
+   "beds": 30,
+   "lat": 38.6841149041105,
+   "lon": -8.75012144418353,
+   "reliable": true,
+   "municipality": "Montijo"
+  },
+  {
+   "id": "41868",
+   "name": "Águas Vivas",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.4968770009483,
+   "lon": -8.71592299990935,
+   "reliable": false,
+   "municipality": "Odemira"
+  },
+  {
+   "id": "42966",
+   "name": "Castaway Guest House",
+   "hostel": true,
+   "beds": 8,
+   "lat": 39.3657056723451,
+   "lon": -9.32042640839926,
+   "reliable": true,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "43089",
+   "name": "Suites",
+   "hostel": true,
+   "beds": 60,
+   "lat": 38.7082514110695,
+   "lon": -9.15355336014066,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "43131",
+   "name": "Albergue de Conímbriga",
+   "hostel": false,
+   "beds": 8,
+   "lat": 40.1056016958895,
+   "lon": -8.48761537138046,
+   "reliable": true,
+   "municipality": "Condeixa-A-Nova"
+  },
+  {
+   "id": "43233",
+   "name": "Diario De Historias -",
+   "hostel": true,
+   "beds": 8,
+   "lat": 38.801054402586,
+   "lon": -9.38377153697907,
+   "reliable": false,
+   "municipality": "Sintra"
+  },
+  {
+   "id": "43257",
+   "name": "Hostel 18",
+   "hostel": true,
+   "beds": 21,
+   "lat": 39.4747014424341,
+   "lon": -8.33913981345596,
+   "reliable": true,
+   "municipality": "Constância"
+  },
+  {
+   "id": "43597",
+   "name": "Happy Porto Hostel & Apartments",
+   "hostel": true,
+   "beds": 37,
+   "lat": 41.1443288598916,
+   "lon": -8.62342260309721,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "43814",
+   "name": "Casa dos Peregrinos",
+   "hostel": false,
+   "beds": 8,
+   "lat": 39.6353218865826,
+   "lon": -8.68060834601763,
+   "reliable": false,
+   "municipality": "Ourém"
+  },
+  {
+   "id": "44384",
+   "name": "Lost In Milfontes Hostel",
+   "hostel": true,
+   "beds": 12,
+   "lat": 37.7690950005031,
+   "lon": -8.74966739869657,
+   "reliable": false,
+   "municipality": "Odemira"
+  },
+  {
+   "id": "44394",
+   "name": "De Pedra e Sal",
+   "hostel": true,
+   "beds": 36,
+   "lat": 38.5236422456319,
+   "lon": -8.89196486012091,
+   "reliable": false,
+   "municipality": "Setúbal"
+  },
+  {
+   "id": "44501",
+   "name": "Rialgarve",
+   "hostel": true,
+   "beds": 79,
+   "lat": 37.0357147723501,
+   "lon": -7.95667727887383,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "44656",
+   "name": "Lost & Found Hostel",
+   "hostel": true,
+   "beds": 38,
+   "lat": 37.09335500068,
+   "lon": -8.29475499949209,
+   "reliable": false,
+   "municipality": "Albufeira"
+  },
+  {
+   "id": "45422",
+   "name": "Spinning Wheel Party Hostel",
+   "hostel": true,
+   "beds": 29,
+   "lat": 38.7108424615042,
+   "lon": -9.14771542458589,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "45479",
+   "name": "Oportocean Hostel",
+   "hostel": true,
+   "beds": 40,
+   "lat": 41.1784980007992,
+   "lon": -8.66327299992715,
+   "reliable": false,
+   "municipality": "Matosinhos"
+  },
+  {
+   "id": "45654",
+   "name": "Secret Guest House",
+   "hostel": true,
+   "beds": 22,
+   "lat": 40.5593880008763,
+   "lon": -8.76794300027606,
+   "reliable": false,
+   "municipality": "Vagos"
+  },
+  {
+   "id": "45791",
+   "name": "Ericeira Villa Hostel and Suites",
+   "hostel": true,
+   "beds": 25,
+   "lat": 38.957843367629,
+   "lon": -9.41221789737791,
+   "reliable": false,
+   "municipality": "Mafra"
+  },
+  {
+   "id": "45807",
+   "name": "Out of Town Hostel",
+   "hostel": true,
+   "beds": 10,
+   "lat": 41.0206250005338,
+   "lon": -8.30911028266169,
+   "reliable": false,
+   "municipality": "Castelo de Paiva"
+  },
+  {
+   "id": "45930",
+   "name": "Residencial Condado Hostel",
+   "hostel": true,
+   "beds": 49,
+   "lat": 37.0201723046666,
+   "lon": -7.93225414829657,
+   "reliable": true,
+   "municipality": "Faro"
+  },
+  {
+   "id": "46132",
+   "name": "Maverick",
+   "hostel": true,
+   "beds": 10,
+   "lat": 39.2634150013445,
+   "lon": -9.28076299953462,
+   "reliable": false,
+   "municipality": "Lourinhã"
+  },
+  {
+   "id": "46164",
+   "name": "Leaseboa",
+   "hostel": true,
+   "beds": 18,
+   "lat": 38.7112629285286,
+   "lon": -9.14597386258641,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "46261",
+   "name": "Residência Nova Avenida",
+   "hostel": true,
+   "beds": 46,
+   "lat": 38.7172652249602,
+   "lon": -9.14578102196257,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "46273",
+   "name": "Residencial Belmonte",
+   "hostel": true,
+   "beds": 36,
+   "lat": 38.7260601373678,
+   "lon": -9.14757332810756,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "46296",
+   "name": "Algarve Surf Hostel Sagres",
+   "hostel": true,
+   "beds": 26,
+   "lat": 37.0139615943547,
+   "lon": -8.93824509936586,
+   "reliable": false,
+   "municipality": "Vila do Bispo"
+  },
+  {
+   "id": "46800",
+   "name": "Magalhães Hostel",
+   "hostel": true,
+   "beds": 14,
+   "lat": 41.8064167410576,
+   "lon": -8.41625872166197,
+   "reliable": false,
+   "municipality": "Ponte da Barca"
+  },
+  {
+   "id": "46925",
+   "name": "Quinta do Caminho",
+   "hostel": true,
+   "beds": 34,
+   "lat": 41.9870580006521,
+   "lon": -8.63656549978368,
+   "reliable": false,
+   "municipality": "Valença"
+  },
+  {
+   "id": "47004",
+   "name": "Suntrap",
+   "hostel": true,
+   "beds": 30,
+   "lat": 37.102268211657,
+   "lon": -8.67319848548413,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "47051",
+   "name": "WW Hostel & Suites",
+   "hostel": true,
+   "beds": 58,
+   "lat": 40.210638000719,
+   "lon": -8.416807999709,
+   "reliable": false,
+   "municipality": "Coimbra"
+  },
+  {
+   "id": "47266",
+   "name": "Solar Quinta do Pouchão",
+   "hostel": true,
+   "beds": 22,
+   "lat": 39.50137501,
+   "lon": -8.15683159,
+   "reliable": true,
+   "municipality": "Abrantes"
+  },
+  {
+   "id": "47506",
+   "name": "Luxy",
+   "hostel": true,
+   "beds": 25,
+   "lat": 38.7224528632598,
+   "lon": -9.15197628606975,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "47750",
+   "name": "NVidas Place",
+   "hostel": true,
+   "beds": 10,
+   "lat": 40.1668619215628,
+   "lon": -8.87329774233861,
+   "reliable": true,
+   "municipality": "Figueira da Foz"
+  },
+  {
+   "id": "47869",
+   "name": "Orange 3",
+   "hostel": true,
+   "beds": 26,
+   "lat": 37.1037254049228,
+   "lon": -8.67359425969092,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "48019",
+   "name": "Back To Lisbon Hostel",
+   "hostel": true,
+   "beds": 118,
+   "lat": 38.7148378231279,
+   "lon": -9.15538542487624,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "48092",
+   "name": "Sylhet  Bnb - Boutique Hotel",
+   "hostel": true,
+   "beds": 30,
+   "lat": 38.715987091865,
+   "lon": -9.13295639799319,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "49064",
+   "name": "vouga hostel & suites",
+   "hostel": true,
+   "beds": 6,
+   "lat": 40.7436750012109,
+   "lon": -8.35865500435257,
+   "reliable": false,
+   "municipality": "Sever do Vouga"
+  },
+  {
+   "id": "49153",
+   "name": "Hostel Pouso da Serra",
+   "hostel": true,
+   "beds": 10,
+   "lat": 40.9257383195066,
+   "lon": -7.90673448637149,
+   "reliable": true,
+   "municipality": "Castro Daire"
+  },
+  {
+   "id": "49602",
+   "name": "The Passenger Hostel",
+   "hostel": true,
+   "beds": 123,
+   "lat": 41.1459180012898,
+   "lon": -8.61028099978648,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "49735",
+   "name": "Casa de São Bento",
+   "hostel": true,
+   "beds": 73,
+   "lat": 40.2080393602536,
+   "lon": -8.41816637801601,
+   "reliable": false,
+   "municipality": "Coimbra"
+  },
+  {
+   "id": "50077",
+   "name": "Lisbon Poets Hostel",
+   "hostel": true,
+   "beds": 58,
+   "lat": 38.7237997935674,
+   "lon": -9.13155907836112,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "50292",
+   "name": "Rumo à Tertúlia",
+   "hostel": true,
+   "beds": 10,
+   "lat": 39.5190294320597,
+   "lon": -8.47052650093604,
+   "reliable": false,
+   "municipality": "Torres Novas"
+  },
+  {
+   "id": "50340",
+   "name": "Feira Hostel & Suites",
+   "hostel": true,
+   "beds": 22,
+   "lat": 40.9281968230096,
+   "lon": -8.54417834048476,
+   "reliable": false,
+   "municipality": "Santa Maria da Feira"
+  },
+  {
+   "id": "50452",
+   "name": "Restaurante Pensão Parentes",
+   "hostel": true,
+   "beds": 36,
+   "lat": 40.6926261616443,
+   "lon": -8.47863861795862,
+   "reliable": true,
+   "municipality": "Albergaria-A-Velha"
+  },
+  {
+   "id": "51294",
+   "name": "Hostel Yoga And Arts",
+   "hostel": true,
+   "beds": 6,
+   "lat": 38.6777881813565,
+   "lon": -9.16750873536722,
+   "reliable": false,
+   "municipality": "Almada"
+  },
+  {
+   "id": "51396",
+   "name": "Pensão Miguel José",
+   "hostel": true,
+   "beds": 35,
+   "lat": 38.8430248680707,
+   "lon": -7.58886976880818,
+   "reliable": false,
+   "municipality": "Estremoz"
+  },
+  {
+   "id": "51482",
+   "name": "Oceanoásis Hostel",
+   "hostel": true,
+   "beds": 77,
+   "lat": 37.0267255644167,
+   "lon": -7.8457320001017,
+   "reliable": false,
+   "municipality": "Olhão"
+  },
+  {
+   "id": "51524",
+   "name": "Change The World Hostels - Cascais - Estoril",
+   "hostel": true,
+   "beds": 50,
+   "lat": 38.6950380005644,
+   "lon": -9.42557749946285,
+   "reliable": false,
+   "municipality": "Cascais"
+  },
+  {
+   "id": "51880",
+   "name": "Vagueira Surf Camp",
+   "hostel": true,
+   "beds": 32,
+   "lat": 40.5630510006864,
+   "lon": -8.76553549963284,
+   "reliable": false,
+   "municipality": "Vagos"
+  },
+  {
+   "id": "52029",
+   "name": "Ericeira Atlantic",
+   "hostel": true,
+   "beds": 29,
+   "lat": 38.9520441913422,
+   "lon": -9.41081661111238,
+   "reliable": false,
+   "municipality": "Mafra"
+  },
+  {
+   "id": "52078",
+   "name": "108 House",
+   "hostel": true,
+   "beds": 10,
+   "lat": 38.959111999376,
+   "lon": -9.40073000027635,
+   "reliable": false,
+   "municipality": "Mafra"
+  },
+  {
+   "id": "52081",
+   "name": "Hostel Casa dos Arcos",
+   "hostel": true,
+   "beds": 30,
+   "lat": 37.0883487004324,
+   "lon": -8.25362199025482,
+   "reliable": false,
+   "municipality": "Albufeira"
+  },
+  {
+   "id": "52437",
+   "name": "9ninelives Hostel",
+   "hostel": true,
+   "beds": 18,
+   "lat": 37.0996307417476,
+   "lon": -8.67351781033064,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "52484",
+   "name": "Hostel Seixe",
+   "hostel": true,
+   "beds": 16,
+   "lat": 37.4325706666711,
+   "lon": -8.77023256099739,
+   "reliable": true,
+   "municipality": "Aljezur"
+  },
+  {
+   "id": "52997",
+   "name": "Turpino",
+   "hostel": true,
+   "beds": 9,
+   "lat": 40.82543700085,
+   "lon": -6.95195900011982,
+   "reliable": false,
+   "municipality": "Figueira de Castelo Rodrigo"
+  },
+  {
+   "id": "53919",
+   "name": "En.cante Cuba Hostel",
+   "hostel": true,
+   "beds": 9,
+   "lat": 38.1658121878274,
+   "lon": -7.8895280592569,
+   "reliable": false,
+   "municipality": "Cuba"
+  },
+  {
+   "id": "54141",
+   "name": "Guest House",
+   "hostel": true,
+   "beds": 48,
+   "lat": 38.6866845008393,
+   "lon": -9.34447949954548,
+   "reliable": false,
+   "municipality": "Cascais"
+  },
+  {
+   "id": "55208",
+   "name": "Braga Historic Center Hostel",
+   "hostel": true,
+   "beds": 16,
+   "lat": 41.550853327894,
+   "lon": -8.42877814490215,
+   "reliable": false,
+   "municipality": "Braga"
+  },
+  {
+   "id": "55451",
+   "name": "Porto Wine Hostel",
+   "hostel": true,
+   "beds": 46,
+   "lat": 41.1461700005091,
+   "lon": -8.61662600051319,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "55681",
+   "name": "Hostel",
+   "hostel": true,
+   "beds": 12,
+   "lat": 40.9183890007736,
+   "lon": -7.12105100014303,
+   "reliable": false,
+   "municipality": "Pinhel"
+  },
+  {
+   "id": "55912",
+   "name": "Lisbon Chillout Hostel",
+   "hostel": true,
+   "beds": 113,
+   "lat": 38.7235721368578,
+   "lon": -9.14336517194036,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "56080",
+   "name": "Hostel Casa do Pinheiro",
+   "hostel": true,
+   "beds": 8,
+   "lat": 40.4022066945747,
+   "lon": -7.85681610334936,
+   "reliable": true,
+   "municipality": "Oliveira do Hospital"
+  },
+  {
+   "id": "56860",
+   "name": "Residencial Moçambique",
+   "hostel": true,
+   "beds": 94,
+   "lat": 38.7270885987257,
+   "lon": -9.1441663953318,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "56986",
+   "name": "Alojamento Local Martinho",
+   "hostel": true,
+   "beds": 35,
+   "lat": 40.1288150007404,
+   "lon": -8.23126618656641,
+   "reliable": false,
+   "municipality": "Lousã"
+  },
+  {
+   "id": "57045",
+   "name": "Vagueira Guest House",
+   "hostel": true,
+   "beds": 22,
+   "lat": 40.5644550005235,
+   "lon": -8.76494150028809,
+   "reliable": false,
+   "municipality": "Vagos"
+  },
+  {
+   "id": "57081",
+   "name": "Residencial inesinha",
+   "hostel": true,
+   "beds": 18,
+   "lat": 38.7481457583078,
+   "lon": -9.22866698233408,
+   "reliable": true,
+   "municipality": "Amadora"
+  },
+  {
+   "id": "57095",
+   "name": "Cenário Catita",
+   "hostel": true,
+   "beds": 36,
+   "lat": 38.7077817229362,
+   "lon": -9.15473078422503,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "57649",
+   "name": "Mini Hostel in Lisbon",
+   "hostel": true,
+   "beds": 16,
+   "lat": 38.7386180156015,
+   "lon": -9.13511687262636,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "57665",
+   "name": "Clube Pinhal Da Foz",
+   "hostel": true,
+   "beds": 32,
+   "lat": 41.5399050001891,
+   "lon": -8.78449100002812,
+   "reliable": true,
+   "municipality": "Esposende"
+  },
+  {
+   "id": "58291",
+   "name": "António Cândido Gaspar Guedes",
+   "hostel": true,
+   "beds": 10,
+   "lat": 39.4005718181052,
+   "lon": -8.70468444782405,
+   "reliable": true,
+   "municipality": "Santarém"
+  },
+  {
+   "id": "58642",
+   "name": "Hostel Albufeira",
+   "hostel": true,
+   "beds": 40,
+   "lat": 41.1923121439478,
+   "lon": -8.15587350412932,
+   "reliable": false,
+   "municipality": "Marco de Canaveses"
+  },
+  {
+   "id": "58769",
+   "name": "Comenda da Povoa - Casa de Pisar as Uvas",
+   "hostel": true,
+   "beds": 8,
+   "lat": 39.6581200093983,
+   "lon": -8.40346504865505,
+   "reliable": false,
+   "municipality": "Tomar"
+  },
+  {
+   "id": "59283",
+   "name": "Lisbon Lounge Hostel",
+   "hostel": true,
+   "beds": 73,
+   "lat": 38.7103725143611,
+   "lon": -9.13691820852982,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "59335",
+   "name": "Hostel Rural Quinta do Lagar Velho",
+   "hostel": true,
+   "beds": 160,
+   "lat": 39.2629650010201,
+   "lon": -9.07544599976133,
+   "reliable": false,
+   "municipality": "Cadaval"
+  },
+  {
+   "id": "59408",
+   "name": "Campina Loulé Hostel",
+   "hostel": true,
+   "beds": 25,
+   "lat": 37.1356332192228,
+   "lon": -8.01400956870218,
+   "reliable": false,
+   "municipality": "Loulé"
+  },
+  {
+   "id": "59703",
+   "name": "Oporo Sky",
+   "hostel": true,
+   "beds": 16,
+   "lat": 41.1559524802639,
+   "lon": -8.61325945960059,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "60189",
+   "name": "Seminário Redentorista De Cristo Rei",
+   "hostel": true,
+   "beds": 85,
+   "lat": 41.4461009348021,
+   "lon": -8.29657859187753,
+   "reliable": false,
+   "municipality": "Guimarães"
+  },
+  {
+   "id": "60545",
+   "name": "Hostel da Vila",
+   "hostel": true,
+   "beds": 10,
+   "lat": 39.0549649561389,
+   "lon": -9.00767916526295,
+   "reliable": true,
+   "municipality": "Alenquer"
+  },
+  {
+   "id": "60851",
+   "name": "7 Seas Hostel",
+   "hostel": true,
+   "beds": 38,
+   "lat": 38.7171396979108,
+   "lon": -9.12667169554988,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "61309",
+   "name": "Residencial Mar E Sol",
+   "hostel": true,
+   "beds": 48,
+   "lat": 38.6441202948965,
+   "lon": -9.2340681471583,
+   "reliable": false,
+   "municipality": "Almada"
+  },
+  {
+   "id": "61652",
+   "name": "e.nove Lounge Hostel Caffe",
+   "hostel": true,
+   "beds": 29,
+   "lat": 39.1626208608381,
+   "lon": -8.7876523330576,
+   "reliable": false,
+   "municipality": "Cartaxo"
+  },
+  {
+   "id": "61675",
+   "name": "Wot Ericeira Surf",
+   "hostel": true,
+   "beds": 90,
+   "lat": 38.9554890008044,
+   "lon": -9.40963399951548,
+   "reliable": false,
+   "municipality": "Mafra"
+  },
+  {
+   "id": "61949",
+   "name": "Mini Hostel FigueiraMar",
+   "hostel": true,
+   "beds": 8,
+   "lat": 40.1776460272679,
+   "lon": -8.75925412176757,
+   "reliable": false,
+   "municipality": "Figueira da Foz"
+  },
+  {
+   "id": "62171",
+   "name": "Lisbon Hostel Terminal 3",
+   "hostel": true,
+   "beds": 10,
+   "lat": 38.7716904761324,
+   "lon": -9.11393170764722,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "62305",
+   "name": "Hospedaria  _ Restaurante Pelicano",
+   "hostel": true,
+   "beds": 10,
+   "lat": 40.7294685013463,
+   "lon": -8.1717209996393,
+   "reliable": false,
+   "municipality": "Oliveira de Frades"
+  },
+  {
+   "id": "62359",
+   "name": "Albergue dos Cagaréus",
+   "hostel": false,
+   "beds": 4,
+   "lat": 40.642419059889,
+   "lon": -8.65061574600489,
+   "reliable": false,
+   "municipality": "Aveiro"
+  },
+  {
+   "id": "62928",
+   "name": "Salty Pelican",
+   "hostel": true,
+   "beds": 40,
+   "lat": 39.3677543409678,
+   "lon": -9.33652920476728,
+   "reliable": true,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "62984",
+   "name": "Help Your Self Hostels  Parede",
+   "hostel": true,
+   "beds": 57,
+   "lat": 38.690052000745,
+   "lon": -9.35668250048214,
+   "reliable": false,
+   "municipality": "Cascais"
+  },
+  {
+   "id": "63399",
+   "name": "Kolping House",
+   "hostel": true,
+   "beds": 14,
+   "lat": 41.082553610924,
+   "lon": -7.82300000002803,
+   "reliable": false,
+   "municipality": "Lamego"
+  },
+  {
+   "id": "64184",
+   "name": "Olive Hostel",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.1005295039565,
+   "lon": -8.67366821412164,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "64465",
+   "name": "Gig Hostel",
+   "hostel": true,
+   "beds": 12,
+   "lat": 38.965423641334,
+   "lon": -9.41851157138561,
+   "reliable": false,
+   "municipality": "Mafra"
+  },
+  {
+   "id": "64545",
+   "name": "Village Cascais Guest House",
+   "hostel": true,
+   "beds": 27,
+   "lat": 38.7014454898368,
+   "lon": -9.42319433854927,
+   "reliable": false,
+   "municipality": "Cascais"
+  },
+  {
+   "id": "65145",
+   "name": "Casa da cultura e Juventude",
+   "hostel": true,
+   "beds": 38,
+   "lat": 41.2671798799094,
+   "lon": -8.07908089217706,
+   "reliable": true,
+   "municipality": "Amarante"
+  },
+  {
+   "id": "65151",
+   "name": "Restaurante E Alojamento Quinta Da Castavelendoa",
+   "hostel": true,
+   "beds": 10,
+   "lat": 41.6397660007113,
+   "lon": -6.83866250009008,
+   "reliable": true,
+   "municipality": "Bragança"
+  },
+  {
+   "id": "65196",
+   "name": "Ferrel Surf House",
+   "hostel": true,
+   "beds": 10,
+   "lat": 39.3685979352424,
+   "lon": -9.33648501542852,
+   "reliable": true,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "65807",
+   "name": "O2 hostel",
+   "hostel": true,
+   "beds": 38,
+   "lat": 41.1470233799061,
+   "lon": -8.59661134258064,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "65966",
+   "name": "Lisbon South Hostel",
+   "hostel": true,
+   "beds": 38,
+   "lat": 38.6817853627852,
+   "lon": -9.15931977044623,
+   "reliable": false,
+   "municipality": "Almada"
+  },
+  {
+   "id": "66067",
+   "name": "Turismo d'O Século",
+   "hostel": true,
+   "beds": 148,
+   "lat": 38.6937911199883,
+   "lon": -9.3686919789327,
+   "reliable": false,
+   "municipality": "Cascais"
+  },
+  {
+   "id": "66526",
+   "name": "The Bridge",
+   "hostel": true,
+   "beds": 59,
+   "lat": 38.6997465451049,
+   "lon": -9.19218170911619,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "66671",
+   "name": "Top City",
+   "hostel": true,
+   "beds": 108,
+   "lat": 37.1003488124505,
+   "lon": -8.67246987391249,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "66679",
+   "name": "Ocean Breeze",
+   "hostel": true,
+   "beds": 16,
+   "lat": 40.8749624237125,
+   "lon": -8.67603149950995,
+   "reliable": false,
+   "municipality": "Ovar"
+  },
+  {
+   "id": "67466",
+   "name": "SunLovers Hostel",
+   "hostel": true,
+   "beds": 48,
+   "lat": 37.1512128919349,
+   "lon": -8.22818929982663,
+   "reliable": false,
+   "municipality": "Albufeira"
+  },
+  {
+   "id": "67975",
+   "name": "Hostel Bonito",
+   "hostel": true,
+   "beds": 28,
+   "lat": 40.0370903513231,
+   "lon": -8.45874649466534,
+   "reliable": false,
+   "municipality": "Penela"
+  },
+  {
+   "id": "68357",
+   "name": "Lisbon Prime Hostel Rooms",
+   "hostel": true,
+   "beds": 18,
+   "lat": 38.719312324972,
+   "lon": -9.13489998584749,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "68360",
+   "name": "Lisbon Prime Hostel Rooms",
+   "hostel": true,
+   "beds": 18,
+   "lat": 38.719312324972,
+   "lon": -9.13489998584749,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "68427",
+   "name": "Costa Brava - Alojamento Local",
+   "hostel": true,
+   "beds": 34,
+   "lat": 39.4293824342693,
+   "lon": -8.95842426812831,
+   "reliable": true,
+   "municipality": "Alcobaça"
+  },
+  {
+   "id": "68463",
+   "name": "Lisbon Prime Hostel Rooms",
+   "hostel": true,
+   "beds": 18,
+   "lat": 38.719312324972,
+   "lon": -9.13489998584749,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "68464",
+   "name": "Lisbon Prime Hostel Rooms",
+   "hostel": true,
+   "beds": 18,
+   "lat": 38.719312324972,
+   "lon": -9.13489998584749,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "68512",
+   "name": "Sweet Dreams Hostel",
+   "hostel": true,
+   "beds": 28,
+   "lat": 38.7303220532401,
+   "lon": -9.13064869422871,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "68605",
+   "name": "Hostel 15",
+   "hostel": true,
+   "beds": 15,
+   "lat": 38.7215854956104,
+   "lon": -9.13557568504124,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "68657",
+   "name": "Vishostel",
+   "hostel": true,
+   "beds": 28,
+   "lat": 40.6586031988784,
+   "lon": -7.91212805062046,
+   "reliable": true,
+   "municipality": "Viseu"
+  },
+  {
+   "id": "69121",
+   "name": "Kali Vice",
+   "hostel": true,
+   "beds": 24,
+   "lat": 38.651650962873,
+   "lon": -9.23427138421633,
+   "reliable": false,
+   "municipality": "Almada"
+  },
+  {
+   "id": "69866",
+   "name": "Hostel Supremo",
+   "hostel": true,
+   "beds": 33,
+   "lat": 37.1056481493545,
+   "lon": -8.36663309504288,
+   "reliable": false,
+   "municipality": "Silves"
+  },
+  {
+   "id": "70040",
+   "name": "Old Town Hostel",
+   "hostel": true,
+   "beds": 29,
+   "lat": 37.1005014980432,
+   "lon": -8.67373367652263,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "70360",
+   "name": "Inn Esposende",
+   "hostel": true,
+   "beds": 32,
+   "lat": 41.5307880013793,
+   "lon": -8.78174999981114,
+   "reliable": false,
+   "municipality": "Esposende"
+  },
+  {
+   "id": "70458",
+   "name": "Fanqueiros Hostel",
+   "hostel": true,
+   "beds": 8,
+   "lat": 38.7129638270864,
+   "lon": -9.13676574410943,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "71384",
+   "name": "Hostellicious",
+   "hostel": true,
+   "beds": 150,
+   "lat": 37.0189873691478,
+   "lon": -7.93468865696942,
+   "reliable": true,
+   "municipality": "Faro"
+  },
+  {
+   "id": "71753",
+   "name": "Hostel Seven Hills",
+   "hostel": true,
+   "beds": 24,
+   "lat": 38.7272773172485,
+   "lon": -9.13465488289592,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "71769",
+   "name": "The House of Sandeman Hostel & Suites",
+   "hostel": true,
+   "beds": 67,
+   "lat": 41.1377131168434,
+   "lon": -8.6124338541767,
+   "reliable": false,
+   "municipality": "Vila Nova de Gaia"
+  },
+  {
+   "id": "71845",
+   "name": "Algarve Hostel",
+   "hostel": true,
+   "beds": 29,
+   "lat": 37.0170810006936,
+   "lon": -7.93637100007234,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "71906",
+   "name": "Melaya",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.024953476477,
+   "lon": -7.93127166088061,
+   "reliable": true,
+   "municipality": "Faro"
+  },
+  {
+   "id": "72002",
+   "name": "Surf Break",
+   "hostel": true,
+   "beds": 10,
+   "lat": 39.3711409503527,
+   "lon": -9.33401042585119,
+   "reliable": false,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "72235",
+   "name": "Penedo da Saudade - Suites & Hostel",
+   "hostel": true,
+   "beds": 46,
+   "lat": 40.2042616340342,
+   "lon": -8.41714526448956,
+   "reliable": false,
+   "municipality": "Coimbra"
+  },
+  {
+   "id": "72468",
+   "name": "Bombarda 451 - Suites & Hostel",
+   "hostel": true,
+   "beds": 48,
+   "lat": 41.149417631985,
+   "lon": -8.62229887049739,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "72523",
+   "name": "Fonte Da Telha Beach Hostel",
+   "hostel": true,
+   "beds": 10,
+   "lat": 38.5751470251176,
+   "lon": -9.19472994369394,
+   "reliable": true,
+   "municipality": "Almada"
+  },
+  {
+   "id": "72683",
+   "name": "Quinta da Paz Bed & Breakfast",
+   "hostel": true,
+   "beds": 16,
+   "lat": 37.1254110005445,
+   "lon": -8.55318049985278,
+   "reliable": false,
+   "municipality": "Portimão"
+  },
+  {
+   "id": "73043",
+   "name": "Cantinho dos Pacatos",
+   "hostel": true,
+   "beds": 10,
+   "lat": 38.7470269075748,
+   "lon": -9.13307919727166,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "73386",
+   "name": "Hostel 15",
+   "hostel": true,
+   "beds": 16,
+   "lat": 38.7215854956104,
+   "lon": -9.13557568504124,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "73404",
+   "name": "Água de Sonho",
+   "hostel": true,
+   "beds": 16,
+   "lat": 37.1556346385646,
+   "lon": -8.73403872142496,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "73601",
+   "name": "Oporto Green & Blue Oasis",
+   "hostel": true,
+   "beds": 40,
+   "lat": 41.1823710741498,
+   "lon": -8.5828017213513,
+   "reliable": false,
+   "municipality": "Gondomar"
+  },
+  {
+   "id": "73802",
+   "name": "Secret Garden",
+   "hostel": true,
+   "beds": 31,
+   "lat": 38.7255267427475,
+   "lon": -9.1478798252696,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "73886",
+   "name": "Quinta da Marabela",
+   "hostel": true,
+   "beds": 12,
+   "lat": 40.6793670007478,
+   "lon": -7.43519600045419,
+   "reliable": false,
+   "municipality": "Fornos de Algodres"
+  },
+  {
+   "id": "74731",
+   "name": "Hostel Santiago 3",
+   "hostel": true,
+   "beds": 29,
+   "lat": 41.4437064209836,
+   "lon": -8.29290690087361,
+   "reliable": false,
+   "municipality": "Guimarães"
+  },
+  {
+   "id": "75048",
+   "name": "Botique Hostel - Quinta da Francesinha",
+   "hostel": true,
+   "beds": 34,
+   "lat": 37.1290919521369,
+   "lon": -8.55041848875896,
+   "reliable": false,
+   "municipality": "Portimão"
+  },
+  {
+   "id": "75098",
+   "name": "Botique Hostel - Quinta da Francesinha",
+   "hostel": true,
+   "beds": 34,
+   "lat": 37.1290919521369,
+   "lon": -8.55041848875896,
+   "reliable": false,
+   "municipality": "Portimão"
+  },
+  {
+   "id": "75281",
+   "name": "Hostel Nature",
+   "hostel": true,
+   "beds": 12,
+   "lat": 37.5250146553609,
+   "lon": -8.78578594553712,
+   "reliable": true,
+   "municipality": "Odemira"
+  },
+  {
+   "id": "75283",
+   "name": "4 Nomads",
+   "hostel": true,
+   "beds": 10,
+   "lat": 39.4063380008904,
+   "lon": -9.13519349953601,
+   "reliable": false,
+   "municipality": "Caldas da Rainha"
+  },
+  {
+   "id": "75330",
+   "name": "Vanzeleres",
+   "hostel": true,
+   "beds": 18,
+   "lat": 41.1608957123529,
+   "lon": -8.63300366730875,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "75452",
+   "name": "W.s.g. - Wood, Steel And Glass",
+   "hostel": true,
+   "beds": 42,
+   "lat": 39.7504050005509,
+   "lon": -8.93269700023687,
+   "reliable": false,
+   "municipality": "Marinha Grande"
+  },
+  {
+   "id": "75767",
+   "name": "Hostel Crespo",
+   "hostel": true,
+   "beds": 14,
+   "lat": 38.7264002790376,
+   "lon": -9.14235862334963,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "75945",
+   "name": "Surfer's Den Ericeira",
+   "hostel": true,
+   "beds": 18,
+   "lat": 38.9655765392277,
+   "lon": -9.41571764159034,
+   "reliable": false,
+   "municipality": "Mafra"
+  },
+  {
+   "id": "76017",
+   "name": "Casa D'Areia",
+   "hostel": true,
+   "beds": 10,
+   "lat": 39.2660566401282,
+   "lon": -9.33386294898836,
+   "reliable": false,
+   "municipality": "Lourinhã"
+  },
+  {
+   "id": "76129",
+   "name": "Daguasoul Hostel",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.3132005133273,
+   "lon": -8.80383866442344,
+   "reliable": true,
+   "municipality": "Aljezur"
+  },
+  {
+   "id": "76238",
+   "name": "7 Ourique Hostel",
+   "hostel": true,
+   "beds": 82,
+   "lat": 38.7176263759461,
+   "lon": -9.16812811706244,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "76572",
+   "name": "The Delight Hostel Lisbon",
+   "hostel": true,
+   "beds": 35,
+   "lat": 38.7315660156897,
+   "lon": -9.14913595621309,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "76722",
+   "name": "Villa Nova Nautic & Nature Hostel",
+   "hostel": true,
+   "beds": 50,
+   "lat": 39.5757463803087,
+   "lon": -8.2659630017551,
+   "reliable": true,
+   "municipality": "Tomar"
+  },
+  {
+   "id": "77060",
+   "name": "Vila Óbidos Guest House",
+   "hostel": true,
+   "beds": 14,
+   "lat": 39.3598825152912,
+   "lon": -9.15792641577701,
+   "reliable": false,
+   "municipality": "Óbidos"
+  },
+  {
+   "id": "77243",
+   "name": "Casa Fragosa",
+   "hostel": true,
+   "beds": 20,
+   "lat": 41.3952777352137,
+   "lon": -8.77741786155741,
+   "reliable": false,
+   "municipality": "Póvoa de Varzim"
+  },
+  {
+   "id": "77431",
+   "name": "Heaven Inn Suites & Terrace",
+   "hostel": true,
+   "beds": 57,
+   "lat": 38.5695645936691,
+   "lon": -7.90960464326735,
+   "reliable": false,
+   "municipality": "Évora"
+  },
+  {
+   "id": "77479",
+   "name": "Guest House A Loja do Cantoneiro",
+   "hostel": true,
+   "beds": 29,
+   "lat": 40.742433577794,
+   "lon": -8.4751671650359,
+   "reliable": true,
+   "municipality": "Albergaria-A-Velha"
+  },
+  {
+   "id": "77895",
+   "name": "Black Sheep Sagres",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.0125780011578,
+   "lon": -8.9425610000177,
+   "reliable": false,
+   "municipality": "Vila do Bispo"
+  },
+  {
+   "id": "78275",
+   "name": "Castilho 63",
+   "hostel": true,
+   "beds": 46,
+   "lat": 38.7239852588071,
+   "lon": -9.15283455452039,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "79009",
+   "name": "Porta Da Arrábida Hostel & Suites",
+   "hostel": true,
+   "beds": 24,
+   "lat": 38.5679310524907,
+   "lon": -8.89971427649267,
+   "reliable": false,
+   "municipality": "Palmela"
+  },
+  {
+   "id": "79325",
+   "name": "Guest House Menina da Ria",
+   "hostel": true,
+   "beds": 16,
+   "lat": 40.6408125865703,
+   "lon": -8.65604206504693,
+   "reliable": false,
+   "municipality": "Aveiro"
+  },
+  {
+   "id": "80115",
+   "name": "La Palma Hostel Leiria",
+   "hostel": true,
+   "beds": 44,
+   "lat": 39.7436029639095,
+   "lon": -8.80974568381002,
+   "reliable": false,
+   "municipality": "Leiria"
+  },
+  {
+   "id": "80464",
+   "name": "Hostel Dunas De Alvor",
+   "hostel": true,
+   "beds": 66,
+   "lat": 37.1274090013392,
+   "lon": -8.59090399970282,
+   "reliable": false,
+   "municipality": "Portimão"
+  },
+  {
+   "id": "81176",
+   "name": "VILA MARIA SURF HOUSE byHOST-POINT",
+   "hostel": true,
+   "beds": 12,
+   "lat": 38.6442510388833,
+   "lon": -9.23529413641025,
+   "reliable": false,
+   "municipality": "Almada"
+  },
+  {
+   "id": "81558",
+   "name": "chic&basic Tokyo Hoose",
+   "hostel": true,
+   "beds": 219,
+   "lat": 41.1496453241712,
+   "lon": -8.6148883290062,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "81690",
+   "name": "Alma da Praça 65 - Hostel & Guesthouse",
+   "hostel": true,
+   "beds": 10,
+   "lat": 38.5697287671366,
+   "lon": -7.91080806585715,
+   "reliable": false,
+   "municipality": "Évora"
+  },
+  {
+   "id": "81712",
+   "name": "Porto Concept Home - University Residence & Guesthouse - Pólo II Paranhos",
+   "hostel": true,
+   "beds": 18,
+   "lat": 41.1684835289672,
+   "lon": -8.60343749499085,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "82223",
+   "name": "Albergue dos Cagareus",
+   "hostel": false,
+   "beds": 4,
+   "lat": 40.642419059889,
+   "lon": -8.65061574600489,
+   "reliable": false,
+   "municipality": "Aveiro"
+  },
+  {
+   "id": "82577",
+   "name": "In Barcelos Hostel & Guest House",
+   "hostel": true,
+   "beds": 44,
+   "lat": 41.5297577996663,
+   "lon": -8.62166999766175,
+   "reliable": false,
+   "municipality": "Barcelos"
+  },
+  {
+   "id": "82647",
+   "name": "Residencial Luciana",
+   "hostel": true,
+   "beds": 10,
+   "lat": 40.7472900010548,
+   "lon": -8.20629800056516,
+   "reliable": false,
+   "municipality": "Oliveira de Frades"
+  },
+  {
+   "id": "83026",
+   "name": "Lisboa Tu & Eu Hostel",
+   "hostel": true,
+   "beds": 30,
+   "lat": 38.7094783976821,
+   "lon": -9.1330489810209,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "83104",
+   "name": "Nature Adventure Hostel",
+   "hostel": true,
+   "beds": 26,
+   "lat": 38.5894532728757,
+   "lon": -9.15505276997861,
+   "reliable": false,
+   "municipality": "Seixal"
+  },
+  {
+   "id": "83246",
+   "name": "Beja hostel 2",
+   "hostel": true,
+   "beds": 17,
+   "lat": 38.0131860604804,
+   "lon": -7.86258892119843,
+   "reliable": false,
+   "municipality": "Beja"
+  },
+  {
+   "id": "83572",
+   "name": "7 Seas 1",
+   "hostel": true,
+   "beds": 29,
+   "lat": 38.7086914303458,
+   "lon": -9.14790080624158,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "83730",
+   "name": "Quartéis de Santa Justa",
+   "hostel": true,
+   "beds": 11,
+   "lat": 41.7632010007814,
+   "lon": -8.6605775003759,
+   "reliable": false,
+   "municipality": "Ponte de Lima"
+  },
+  {
+   "id": "83962",
+   "name": "7 Loures Rooms",
+   "hostel": true,
+   "beds": 44,
+   "lat": 38.8521334648711,
+   "lon": -9.17058225381124,
+   "reliable": false,
+   "municipality": "Loures"
+  },
+  {
+   "id": "84652",
+   "name": "Be Lisbon Hostel Cacilhas",
+   "hostel": true,
+   "beds": 36,
+   "lat": 38.6857763132857,
+   "lon": -9.14950978741813,
+   "reliable": false,
+   "municipality": "Almada"
+  },
+  {
+   "id": "84782",
+   "name": "Be Lisbon Hostel Intendente",
+   "hostel": true,
+   "beds": 100,
+   "lat": 38.7215194609393,
+   "lon": -9.1348733539193,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "85661",
+   "name": "Casa da Castanheira",
+   "hostel": true,
+   "beds": 24,
+   "lat": 41.7694069174895,
+   "lon": -8.62370741589638,
+   "reliable": false,
+   "municipality": "Ponte de Lima"
+  },
+  {
+   "id": "85892",
+   "name": "The Independent Hostel § Suites",
+   "hostel": true,
+   "beds": 8,
+   "lat": 38.71487776,
+   "lon": -9.14462227,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "85993",
+   "name": "We Hate F Tourists",
+   "hostel": true,
+   "beds": 74,
+   "lat": 38.7222249918319,
+   "lon": -9.13663100437831,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "89567",
+   "name": "Zero",
+   "hostel": true,
+   "beds": 156,
+   "lat": 41.1480301543162,
+   "lon": -8.60762416053823,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "89776",
+   "name": "Atlantic Hostel",
+   "hostel": true,
+   "beds": 15,
+   "lat": 38.7349825470721,
+   "lon": -9.13475718245674,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "89994",
+   "name": "Loriga Hostel",
+   "hostel": true,
+   "beds": 48,
+   "lat": 40.3269510635252,
+   "lon": -7.68855079354278,
+   "reliable": false,
+   "municipality": "Seia"
+  },
+  {
+   "id": "90050",
+   "name": "Hostel Des arts",
+   "hostel": true,
+   "beds": 80,
+   "lat": 41.2688404226169,
+   "lon": -8.08044856990614,
+   "reliable": true,
+   "municipality": "Amarante"
+  },
+  {
+   "id": "90352",
+   "name": "Sweet Swell",
+   "hostel": true,
+   "beds": 21,
+   "lat": 41.1498027981392,
+   "lon": -8.60032750847631,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "90556",
+   "name": "Vistas de Lisboa Hostel",
+   "hostel": true,
+   "beds": 50,
+   "lat": 38.712494651931,
+   "lon": -9.13701576389257,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "91038",
+   "name": "Dream Coast",
+   "hostel": true,
+   "beds": 10,
+   "lat": 39.3678972767925,
+   "lon": -9.31370761299606,
+   "reliable": true,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "91409",
+   "name": "Hostel Criativo do Sabugueiro",
+   "hostel": true,
+   "beds": 34,
+   "lat": 40.4042055779706,
+   "lon": -7.64236371235471,
+   "reliable": true,
+   "municipality": "Seia"
+  },
+  {
+   "id": "91507",
+   "name": "Surfivor Surf Camp",
+   "hostel": true,
+   "beds": 18,
+   "lat": 40.9575082959342,
+   "lon": -8.6550305281403,
+   "reliable": false,
+   "municipality": "Ovar"
+  },
+  {
+   "id": "92040",
+   "name": "Family House",
+   "hostel": true,
+   "beds": 14,
+   "lat": 40.6401341711486,
+   "lon": -8.65362359567671,
+   "reliable": false,
+   "municipality": "Aveiro"
+  },
+  {
+   "id": "92187",
+   "name": "Porto Lounge Hostel & Guesthouse",
+   "hostel": true,
+   "beds": 42,
+   "lat": 41.1495400071262,
+   "lon": -8.61215744653542,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "93018",
+   "name": "Marias Hostel & Surf",
+   "hostel": true,
+   "beds": 12,
+   "lat": 40.8726757196626,
+   "lon": -8.67684949082046,
+   "reliable": false,
+   "municipality": "Ovar"
+  },
+  {
+   "id": "93230",
+   "name": "Centro de Acolhimento da Amendoeira da Serra",
+   "hostel": true,
+   "beds": 36,
+   "lat": 37.7894776200273,
+   "lon": -7.69331728541353,
+   "reliable": false,
+   "municipality": "Mértola"
+  },
+  {
+   "id": "93315",
+   "name": "Sagres Sun Stay",
+   "hostel": true,
+   "beds": 92,
+   "lat": 37.0178070006918,
+   "lon": -8.93808799980142,
+   "reliable": false,
+   "municipality": "Vila do Bispo"
+  },
+  {
+   "id": "93376",
+   "name": "Turkish Style Hostel",
+   "hostel": true,
+   "beds": 64,
+   "lat": 38.7254350109181,
+   "lon": -9.1352040844818,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "93437",
+   "name": "Sleep & Go",
+   "hostel": true,
+   "beds": 17,
+   "lat": 41.5202513213629,
+   "lon": -8.76918688715885,
+   "reliable": false,
+   "municipality": "Esposende"
+  },
+  {
+   "id": "93926",
+   "name": "Auristela's Hostel",
+   "hostel": true,
+   "beds": 16,
+   "lat": 38.7177532013684,
+   "lon": -9.12972714549097,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "94744",
+   "name": "LEGASEA - Cascais Guesthouse",
+   "hostel": true,
+   "beds": 34,
+   "lat": 38.6984622644136,
+   "lon": -9.42153477865214,
+   "reliable": false,
+   "municipality": "Cascais"
+  },
+  {
+   "id": "94970",
+   "name": "Residência Universitária Albacor",
+   "hostel": true,
+   "beds": 78,
+   "lat": 37.017371241243,
+   "lon": -7.93600638249932,
+   "reliable": true,
+   "municipality": "Faro"
+  },
+  {
+   "id": "95082",
+   "name": "Peregrine House",
+   "hostel": false,
+   "beds": 4,
+   "lat": 39.3561759801241,
+   "lon": -9.35483391115634,
+   "reliable": true,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "95142",
+   "name": "Caserna",
+   "hostel": true,
+   "beds": 8,
+   "lat": 38.5249690610083,
+   "lon": -8.89688979919877,
+   "reliable": false,
+   "municipality": "Setúbal"
+  },
+  {
+   "id": "95345",
+   "name": "Travia Alojamento",
+   "hostel": true,
+   "beds": 10,
+   "lat": 38.1658121878274,
+   "lon": -7.8895280592569,
+   "reliable": false,
+   "municipality": "Cuba"
+  },
+  {
+   "id": "95367",
+   "name": "Alameda Exclusive House",
+   "hostel": true,
+   "beds": 56,
+   "lat": 37.0159020013603,
+   "lon": -7.92845999953648,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "95418",
+   "name": "Albergue do Infante",
+   "hostel": false,
+   "beds": 4,
+   "lat": 39.6018289284787,
+   "lon": -8.41571556251539,
+   "reliable": false,
+   "municipality": "Tomar"
+  },
+  {
+   "id": "95963",
+   "name": "bluesock hostels portugal",
+   "hostel": true,
+   "beds": 310,
+   "lat": 38.7208515494503,
+   "lon": -9.14453431854641,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "96899",
+   "name": "We Are Hostel",
+   "hostel": true,
+   "beds": 46,
+   "lat": 41.3884939870822,
+   "lon": -8.76304902613072,
+   "reliable": false,
+   "municipality": "Póvoa de Varzim"
+  },
+  {
+   "id": "96993",
+   "name": "Casa da Baixa - Downtown House",
+   "hostel": true,
+   "beds": 41,
+   "lat": 40.2081535330287,
+   "lon": -8.42916648229775,
+   "reliable": false,
+   "municipality": "Coimbra"
+  },
+  {
+   "id": "97178",
+   "name": "Hostel Arca Nova",
+   "hostel": true,
+   "beds": 20,
+   "lat": 41.8735672708147,
+   "lon": -8.83644530234341,
+   "reliable": false,
+   "municipality": "Caminha"
+  },
+  {
+   "id": "97568",
+   "name": "Quatro Anas Casa Hostel",
+   "hostel": true,
+   "beds": 33,
+   "lat": 40.6365616421233,
+   "lon": -8.64733292102679,
+   "reliable": false,
+   "municipality": "Aveiro"
+  },
+  {
+   "id": "97780",
+   "name": "Outsite Ericeira",
+   "hostel": true,
+   "beds": 58,
+   "lat": 38.9648676428201,
+   "lon": -9.41452312053499,
+   "reliable": false,
+   "municipality": "Mafra"
+  },
+  {
+   "id": "97959",
+   "name": "BellaPorto",
+   "hostel": true,
+   "beds": 15,
+   "lat": 41.1499050011763,
+   "lon": -8.60144750004051,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "98744",
+   "name": "Selina Milfontes",
+   "hostel": true,
+   "beds": 66,
+   "lat": 37.7243926624034,
+   "lon": -8.78081170388022,
+   "reliable": false,
+   "municipality": "Odemira"
+  },
+  {
+   "id": "98803",
+   "name": "Green Element",
+   "hostel": true,
+   "beds": 12,
+   "lat": 38.6528411324655,
+   "lon": -9.23490158243119,
+   "reliable": false,
+   "municipality": "Almada"
+  },
+  {
+   "id": "98923",
+   "name": "Cool Guest House",
+   "hostel": true,
+   "beds": 14,
+   "lat": 38.8810248170326,
+   "lon": -7.16321522410374,
+   "reliable": false,
+   "municipality": "Elvas"
+  },
+  {
+   "id": "99006",
+   "name": "Estela Surf & Hostel",
+   "hostel": true,
+   "beds": 15,
+   "lat": 41.4524223609723,
+   "lon": -8.7422404032969,
+   "reliable": false,
+   "municipality": "Póvoa de Varzim"
+  },
+  {
+   "id": "99420",
+   "name": "Odagada",
+   "hostel": true,
+   "beds": 14,
+   "lat": 41.1448399414775,
+   "lon": -8.59865026923261,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "99944",
+   "name": "Hostel One Ribeira",
+   "hostel": true,
+   "beds": 39,
+   "lat": 41.1440236879188,
+   "lon": -8.60991416317476,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "100005",
+   "name": "Douro Backpackers",
+   "hostel": true,
+   "beds": 20,
+   "lat": 41.1926480935343,
+   "lon": -7.54791098285191,
+   "reliable": true,
+   "municipality": "Alijó"
+  },
+  {
+   "id": "100132",
+   "name": "The Lighthouse Hostel Sagres",
+   "hostel": true,
+   "beds": 18,
+   "lat": 37.0187758915721,
+   "lon": -8.94482233218251,
+   "reliable": true,
+   "municipality": "Vila do Bispo"
+  },
+  {
+   "id": "100237",
+   "name": "Eco-Hostel",
+   "hostel": true,
+   "beds": 30,
+   "lat": 40.7623446802405,
+   "lon": -8.47561650139112,
+   "reliable": true,
+   "municipality": "Albergaria-A-Velha"
+  },
+  {
+   "id": "100656",
+   "name": "Cem Cantos Da Serra",
+   "hostel": true,
+   "beds": 27,
+   "lat": 38.56414957937,
+   "lon": -8.94224195960733,
+   "reliable": false,
+   "municipality": "Palmela"
+  },
+  {
+   "id": "100728",
+   "name": "The Delight Hostel Lisbon I",
+   "hostel": true,
+   "beds": 17,
+   "lat": 38.7315660156897,
+   "lon": -9.14913595621309,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "100915",
+   "name": "Hostel Boa-Hora",
+   "hostel": true,
+   "beds": 84,
+   "lat": 40.5525443646909,
+   "lon": -8.75245961306805,
+   "reliable": false,
+   "municipality": "Vagos"
+  },
+  {
+   "id": "101471",
+   "name": "Quinta Lizandro by Lapoint",
+   "hostel": true,
+   "beds": 129,
+   "lat": 38.9443521087397,
+   "lon": -9.41146604782527,
+   "reliable": false,
+   "municipality": "Mafra"
+  },
+  {
+   "id": "101585",
+   "name": "Very Tipical Hostal",
+   "hostel": true,
+   "beds": 34,
+   "lat": 38.8801113955207,
+   "lon": -7.16258496231957,
+   "reliable": false,
+   "municipality": "Elvas"
+  },
+  {
+   "id": "101597",
+   "name": "Hostel Residencial Armona",
+   "hostel": true,
+   "beds": 70,
+   "lat": 37.0358145356437,
+   "lon": -7.83352624163161,
+   "reliable": false,
+   "municipality": "Olhão"
+  },
+  {
+   "id": "101642",
+   "name": "Greenside of Sea Hostel",
+   "hostel": true,
+   "beds": 21,
+   "lat": 40.3880901325506,
+   "lon": -8.73108553084261,
+   "reliable": false,
+   "municipality": "Mira"
+  },
+  {
+   "id": "101798",
+   "name": "Change The World Hostels - Coimbra - Almedina",
+   "hostel": true,
+   "beds": 46,
+   "lat": 40.2086650556865,
+   "lon": -8.42852418642044,
+   "reliable": false,
+   "municipality": "Coimbra"
+  },
+  {
+   "id": "102120",
+   "name": "The Spot Hostel Ofir",
+   "hostel": true,
+   "beds": 22,
+   "lat": 41.5102001078974,
+   "lon": -8.77170790160318,
+   "reliable": false,
+   "municipality": "Esposende"
+  },
+  {
+   "id": "102158",
+   "name": "Casa de Olivença",
+   "hostel": true,
+   "beds": 10,
+   "lat": 38.8783612464016,
+   "lon": -7.16255148215262,
+   "reliable": false,
+   "municipality": "Elvas"
+  },
+  {
+   "id": "102162",
+   "name": "Change The World Hostels – Porto – Santa Catarina",
+   "hostel": true,
+   "beds": 32,
+   "lat": 41.1489722317538,
+   "lon": -8.60611421908152,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "102352",
+   "name": "Hostel Oporto das Artes",
+   "hostel": true,
+   "beds": 12,
+   "lat": 41.1471143965251,
+   "lon": -8.61393454320534,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "102502",
+   "name": "Soulsurfcamp",
+   "hostel": true,
+   "beds": 16,
+   "lat": 39.3724738437971,
+   "lon": -9.33514572948066,
+   "reliable": true,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "102577",
+   "name": "Slowly - Com Vagar",
+   "hostel": true,
+   "beds": 21,
+   "lat": 38.3833506646512,
+   "lon": -7.34225642526009,
+   "reliable": false,
+   "municipality": "Mourão"
+  },
+  {
+   "id": "102604",
+   "name": "Marsuites",
+   "hostel": true,
+   "beds": 21,
+   "lat": 37.1026476318971,
+   "lon": -8.35669747454215,
+   "reliable": false,
+   "municipality": "Silves"
+  },
+  {
+   "id": "102652",
+   "name": "MoitaHostel",
+   "hostel": true,
+   "beds": 9,
+   "lat": 38.6453381924461,
+   "lon": -8.98381935508243,
+   "reliable": false,
+   "municipality": "Moita"
+  },
+  {
+   "id": "102771",
+   "name": "Lisbon Hostel Terminal 5",
+   "hostel": true,
+   "beds": 11,
+   "lat": 38.7762832438164,
+   "lon": -9.11945391072314,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "102781",
+   "name": "Lisbon Hostel Triminal 6",
+   "hostel": true,
+   "beds": 12,
+   "lat": 38.7717214995019,
+   "lon": -9.11392199522239,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "102789",
+   "name": "Yellow Hostel Porto",
+   "hostel": true,
+   "beds": 25,
+   "lat": 41.1583520965995,
+   "lon": -8.6372927073821,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "102824",
+   "name": "SwissLisbon Guest House",
+   "hostel": true,
+   "beds": 36,
+   "lat": 38.7045192755352,
+   "lon": -9.17631919093408,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "103027",
+   "name": "Trem Bom",
+   "hostel": true,
+   "beds": 20,
+   "lat": 38.6954767810892,
+   "lon": -9.29156442501836,
+   "reliable": true,
+   "municipality": "Oeiras"
+  },
+  {
+   "id": "103199",
+   "name": "A Casa do Tenente",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.0176120010117,
+   "lon": -7.93634400052056,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "103507",
+   "name": "Come Inn Costa Caparica",
+   "hostel": true,
+   "beds": 24,
+   "lat": 38.6545888917456,
+   "lon": -9.23852995874442,
+   "reliable": false,
+   "municipality": "Almada"
+  },
+  {
+   "id": "103580",
+   "name": "Furnaka Village",
+   "hostel": true,
+   "beds": 40,
+   "lat": 39.2362525517256,
+   "lon": -9.31709198230385,
+   "reliable": true,
+   "municipality": "Lourinhã"
+  },
+  {
+   "id": "104192",
+   "name": "O Torneiro",
+   "hostel": true,
+   "beds": 27,
+   "lat": 39.3856844114748,
+   "lon": -8.66034999633484,
+   "reliable": false,
+   "municipality": "Santarém"
+  },
+  {
+   "id": "104931",
+   "name": "Albergue S. Bento",
+   "hostel": true,
+   "beds": 40,
+   "lat": 41.8955718279888,
+   "lon": -8.8152249162946,
+   "reliable": false,
+   "municipality": "Caminha"
+  },
+  {
+   "id": "104954",
+   "name": "Blife FaroBeach Hostel",
+   "hostel": true,
+   "beds": 33,
+   "lat": 37.0088640012129,
+   "lon": -7.9959419995392,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "105308",
+   "name": "Take Time",
+   "hostel": true,
+   "beds": 12,
+   "lat": 39.5979787177789,
+   "lon": -8.40985249627751,
+   "reliable": false,
+   "municipality": "Tomar"
+  },
+  {
+   "id": "105326",
+   "name": "ZERO Lisboa",
+   "hostel": true,
+   "beds": 100,
+   "lat": 38.7202304479573,
+   "lon": -9.13660111271443,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "105327",
+   "name": "Psa24",
+   "hostel": true,
+   "beds": 18,
+   "lat": 38.7154883664245,
+   "lon": -9.1397258108132,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "105594",
+   "name": "Draft Hostel",
+   "hostel": true,
+   "beds": 36,
+   "lat": 38.7107089937249,
+   "lon": -9.13720614289137,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "105641",
+   "name": "Rodamon Lisboa Hostel",
+   "hostel": true,
+   "beds": 134,
+   "lat": 38.7131351341996,
+   "lon": -9.13683117060386,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "106179",
+   "name": "Toc Toc Toc Lisboa",
+   "hostel": true,
+   "beds": 27,
+   "lat": 38.7147856817505,
+   "lon": -9.15519855064516,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "106326",
+   "name": "Chaparral Montemor",
+   "hostel": true,
+   "beds": 17,
+   "lat": 38.6520720006825,
+   "lon": -8.34353000041493,
+   "reliable": false,
+   "municipality": "Montemor-O-Novo"
+  },
+  {
+   "id": "106358",
+   "name": "Albergue Nossa Senhora das Neves",
+   "hostel": false,
+   "beds": 4,
+   "lat": 37.541054403244,
+   "lon": -7.53794279108207,
+   "reliable": false,
+   "municipality": "Mértola"
+  },
+  {
+   "id": "106489",
+   "name": "Hill ' N Chill",
+   "hostel": true,
+   "beds": 22,
+   "lat": 41.1361365763544,
+   "lon": -8.61052457535266,
+   "reliable": false,
+   "municipality": "Vila Nova de Gaia"
+  },
+  {
+   "id": "106621",
+   "name": "Albergue",
+   "hostel": false,
+   "beds": 20,
+   "lat": 41.7547616340127,
+   "lon": -8.86141881587817,
+   "reliable": false,
+   "municipality": "Viana do Castelo"
+  },
+  {
+   "id": "106690",
+   "name": "Casa do Caminheiro",
+   "hostel": true,
+   "beds": 10,
+   "lat": 40.0919550006744,
+   "lon": -8.22563000011581,
+   "reliable": false,
+   "municipality": "Lousã"
+  },
+  {
+   "id": "106887",
+   "name": "Benagil Boutique Guesthouse",
+   "hostel": true,
+   "beds": 16,
+   "lat": 37.0887157472401,
+   "lon": -8.42653230387141,
+   "reliable": false,
+   "municipality": "Lagoa"
+  },
+  {
+   "id": "107068",
+   "name": "CasaGaea Stay",
+   "hostel": true,
+   "beds": 16,
+   "lat": 41.548989269675,
+   "lon": -8.4272098412819,
+   "reliable": false,
+   "municipality": "Braga"
+  },
+  {
+   "id": "107278",
+   "name": "Albergue da maré",
+   "hostel": false,
+   "beds": 12,
+   "lat": 39.4848566883684,
+   "lon": -8.95025993737123,
+   "reliable": false,
+   "municipality": "Alcobaça"
+  },
+  {
+   "id": "107578",
+   "name": "Help Yourself Hostels - Restelo",
+   "hostel": true,
+   "beds": 42,
+   "lat": 38.7071211127787,
+   "lon": -9.21216746280398,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "107624",
+   "name": "Omassim Guesthouse",
+   "hostel": true,
+   "beds": 10,
+   "lat": 38.9980572017504,
+   "lon": -9.41335262212665,
+   "reliable": false,
+   "municipality": "Mafra"
+  },
+  {
+   "id": "107751",
+   "name": "Rua Candido dos Reis - 40",
+   "hostel": true,
+   "beds": 8,
+   "lat": 37.0879529519415,
+   "lon": -8.25063767230476,
+   "reliable": false,
+   "municipality": "Albufeira"
+  },
+  {
+   "id": "107844",
+   "name": "D'Lis Hostel",
+   "hostel": true,
+   "beds": 28,
+   "lat": 38.5301270763446,
+   "lon": -8.89832319283039,
+   "reliable": false,
+   "municipality": "Setúbal"
+  },
+  {
+   "id": "108523",
+   "name": "Family Hostel Costa Nova",
+   "hostel": true,
+   "beds": 34,
+   "lat": 40.6128230303978,
+   "lon": -8.75009046351813,
+   "reliable": false,
+   "municipality": "Ílhavo"
+  },
+  {
+   "id": "109133",
+   "name": "Hostel Caracóis E Borboletas",
+   "hostel": true,
+   "beds": 10,
+   "lat": 41.8736200009252,
+   "lon": -8.83633999983203,
+   "reliable": false,
+   "municipality": "Caminha"
+  },
+  {
+   "id": "109241",
+   "name": "Daoralisbon",
+   "hostel": true,
+   "beds": 40,
+   "lat": 38.5243367865194,
+   "lon": -8.89233141598721,
+   "reliable": false,
+   "municipality": "Setúbal"
+  },
+  {
+   "id": "109630",
+   "name": "Backpackers Hostel Fonte da Telha ( Wonderful Treasure AL Unip LDA)",
+   "hostel": true,
+   "beds": 37,
+   "lat": 38.5821484737536,
+   "lon": -9.17215083070016,
+   "reliable": true,
+   "municipality": "Almada"
+  },
+  {
+   "id": "109675",
+   "name": "Hostel PEARL",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.1441130006459,
+   "lon": -8.5369804999416,
+   "reliable": false,
+   "municipality": "Portimão"
+  },
+  {
+   "id": "109826",
+   "name": "Caparica Surfers Paradise",
+   "hostel": true,
+   "beds": 8,
+   "lat": 38.646218305818,
+   "lon": -9.24111258916285,
+   "reliable": false,
+   "municipality": "Almada"
+  },
+  {
+   "id": "110010",
+   "name": "Secret Garden",
+   "hostel": true,
+   "beds": 20,
+   "lat": 40.5992880012053,
+   "lon": -8.66858849993055,
+   "reliable": false,
+   "municipality": "Ílhavo"
+  },
+  {
+   "id": "110070",
+   "name": "Altissima Guesthouse",
+   "hostel": true,
+   "beds": 35,
+   "lat": 40.2693784362026,
+   "lon": -8.28302398516096,
+   "reliable": false,
+   "municipality": "Penacova"
+  },
+  {
+   "id": "110155",
+   "name": "Mobility Friends",
+   "hostel": true,
+   "beds": 29,
+   "lat": 41.5161450321909,
+   "lon": -8.58847578472925,
+   "reliable": false,
+   "municipality": "Barcelos"
+  },
+  {
+   "id": "110373",
+   "name": "Sonega Hostel - Encontro com a Natureza e o Mar",
+   "hostel": true,
+   "beds": 6,
+   "lat": 37.8660988176877,
+   "lon": -8.72094757159918,
+   "reliable": false,
+   "municipality": "Santiago do Cacém"
+  },
+  {
+   "id": "110953",
+   "name": "Just In House",
+   "hostel": true,
+   "beds": 8,
+   "lat": 38.8029500054832,
+   "lon": -7.45639002256599,
+   "reliable": false,
+   "municipality": "Borba"
+  },
+  {
+   "id": "111152",
+   "name": "Sri-Indo Guesthouse",
+   "hostel": true,
+   "beds": 40,
+   "lat": 38.7303561815332,
+   "lon": -9.13600496127142,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "111160",
+   "name": "Best Guest Residence",
+   "hostel": true,
+   "beds": 14,
+   "lat": 37.0962406295417,
+   "lon": -8.68198743261416,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "111460",
+   "name": "Rustic",
+   "hostel": true,
+   "beds": 19,
+   "lat": 39.0952700105213,
+   "lon": -9.2596500413482,
+   "reliable": false,
+   "municipality": "Torres Vedras"
+  },
+  {
+   "id": "111607",
+   "name": "Hostel Pia do Urso",
+   "hostel": true,
+   "beds": 42,
+   "lat": 39.6671376909527,
+   "lon": -8.70970038586707,
+   "reliable": false,
+   "municipality": "Leiria"
+  },
+  {
+   "id": "111643",
+   "name": "The Sun Hostel",
+   "hostel": true,
+   "beds": 19,
+   "lat": 37.1953899924786,
+   "lon": -7.41563000143091,
+   "reliable": false,
+   "municipality": "Vila Real de Santo António"
+  },
+  {
+   "id": "111681",
+   "name": "Albergue Santa Clara",
+   "hostel": true,
+   "beds": 25,
+   "lat": 41.3541792379576,
+   "lon": -8.74114266190335,
+   "reliable": false,
+   "municipality": "Vila do Conde"
+  },
+  {
+   "id": "111876",
+   "name": "Garden Hostel",
+   "hostel": true,
+   "beds": 30,
+   "lat": 40.6154345592834,
+   "lon": -8.63959892161579,
+   "reliable": false,
+   "municipality": "Aveiro"
+  },
+  {
+   "id": "111884",
+   "name": "Family Surf Home",
+   "hostel": true,
+   "beds": 10,
+   "lat": 39.006300005428,
+   "lon": -9.41866002468309,
+   "reliable": false,
+   "municipality": "Mafra"
+  },
+  {
+   "id": "112002",
+   "name": "Central Atlantic Beach Guesthouse",
+   "hostel": true,
+   "beds": 24,
+   "lat": 38.6439300047529,
+   "lon": -9.23478001271811,
+   "reliable": false,
+   "municipality": "Almada"
+  },
+  {
+   "id": "112034",
+   "name": "Entresocalcos",
+   "hostel": true,
+   "beds": 10,
+   "lat": 40.3234399818471,
+   "lon": -7.69201998970431,
+   "reliable": false,
+   "municipality": "Seia"
+  },
+  {
+   "id": "112220",
+   "name": "Joeri Van de Vliet",
+   "hostel": true,
+   "beds": 23,
+   "lat": 37.3395542879946,
+   "lon": -8.84663228523348,
+   "reliable": true,
+   "municipality": "Aljezur"
+  },
+  {
+   "id": "112295",
+   "name": "Candosa Village",
+   "hostel": true,
+   "beds": 42,
+   "lat": 40.1551986789556,
+   "lon": -8.11066942085356,
+   "reliable": false,
+   "municipality": "Góis"
+  },
+  {
+   "id": "112476",
+   "name": "Aljana Guest House",
+   "hostel": true,
+   "beds": 14,
+   "lat": 38.0166671685487,
+   "lon": -7.8644806319092,
+   "reliable": false,
+   "municipality": "Beja"
+  },
+  {
+   "id": "112487",
+   "name": "Selina Gerês",
+   "hostel": true,
+   "beds": 56,
+   "lat": 41.7065435245339,
+   "lon": -8.16852514990871,
+   "reliable": false,
+   "municipality": "Terras de Bouro"
+  },
+  {
+   "id": "112889",
+   "name": "Albergue da Juventude e Centro de Convivio de Tancos",
+   "hostel": true,
+   "beds": 32,
+   "lat": 39.4673477413887,
+   "lon": -8.45124421203872,
+   "reliable": false,
+   "municipality": "Vila Nova da Barquinha"
+  },
+  {
+   "id": "112890",
+   "name": "Albergue 2 Caminhos",
+   "hostel": false,
+   "beds": 6,
+   "lat": 39.0823001170968,
+   "lon": -8.75940001707589,
+   "reliable": false,
+   "municipality": "Cartaxo"
+  },
+  {
+   "id": "112912",
+   "name": "Albergue da Juventude e Centro de Convivio de Tancos",
+   "hostel": true,
+   "beds": 32,
+   "lat": 39.4673477413887,
+   "lon": -8.45124421203872,
+   "reliable": false,
+   "municipality": "Vila Nova da Barquinha"
+  },
+  {
+   "id": "113039",
+   "name": "Vanillaoption",
+   "hostel": true,
+   "beds": 42,
+   "lat": 38.7142851079975,
+   "lon": -9.14440695695931,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "113153",
+   "name": "Salty Pelican Ericeira",
+   "hostel": true,
+   "beds": 42,
+   "lat": 38.9667095198389,
+   "lon": -9.41556593822263,
+   "reliable": false,
+   "municipality": "Mafra"
+  },
+  {
+   "id": "113373",
+   "name": "Blife Sun Hostel",
+   "hostel": true,
+   "beds": 65,
+   "lat": 37.0271449598667,
+   "lon": -7.97428044773086,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "113409",
+   "name": "Hostel Retiro Do Gerês",
+   "hostel": true,
+   "beds": 28,
+   "lat": 41.7023749950504,
+   "lon": -8.08921499504637,
+   "reliable": false,
+   "municipality": "Montalegre"
+  },
+  {
+   "id": "113725",
+   "name": "ZERO Coimbra",
+   "hostel": true,
+   "beds": 88,
+   "lat": 40.2062800024684,
+   "lon": -8.42821000519242,
+   "reliable": false,
+   "municipality": "Coimbra"
+  },
+  {
+   "id": "114014",
+   "name": "Lisbon Park Guest House",
+   "hostel": true,
+   "beds": 20,
+   "lat": 38.7360640221534,
+   "lon": -9.13205684725931,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "114264",
+   "name": "Tilia Hostel",
+   "hostel": true,
+   "beds": 82,
+   "lat": 37.0189466978545,
+   "lon": -7.9355981800378,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "114270",
+   "name": "7 Luz Hostel",
+   "hostel": true,
+   "beds": 52,
+   "lat": 38.7524170707956,
+   "lon": -9.20082916803656,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "114343",
+   "name": "Lisboa Central Hostel",
+   "hostel": true,
+   "beds": 30,
+   "lat": 38.7244480903051,
+   "lon": -9.14773971511988,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "114775",
+   "name": "Amadora Hostel",
+   "hostel": true,
+   "beds": 20,
+   "lat": 38.7569999934295,
+   "lon": -9.23664004023147,
+   "reliable": true,
+   "municipality": "Amadora"
+  },
+  {
+   "id": "114921",
+   "name": "Alvorada Medieval",
+   "hostel": true,
+   "beds": 22,
+   "lat": 41.9945854971687,
+   "lon": -8.66388067624427,
+   "reliable": false,
+   "municipality": "Valença"
+  },
+  {
+   "id": "114991",
+   "name": "Queen´s Garden Hostel",
+   "hostel": true,
+   "beds": 14,
+   "lat": 41.1775899879944,
+   "lon": -8.62884996900006,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "115097",
+   "name": "Alojamento Local Casa do Avô",
+   "hostel": true,
+   "beds": 10,
+   "lat": 38.6485373904835,
+   "lon": -9.18264593471929,
+   "reliable": true,
+   "municipality": "Almada"
+  },
+  {
+   "id": "115240",
+   "name": "Bom Caminha",
+   "hostel": true,
+   "beds": 18,
+   "lat": 41.8734700067375,
+   "lon": -8.84081002778237,
+   "reliable": false,
+   "municipality": "Caminha"
+  },
+  {
+   "id": "115406",
+   "name": "Arrifana Surf House",
+   "hostel": true,
+   "beds": 15,
+   "lat": 37.2962400033984,
+   "lon": -8.86477003280578,
+   "reliable": false,
+   "municipality": "Aljezur"
+  },
+  {
+   "id": "115701",
+   "name": "Albergue Santiago Da Costa",
+   "hostel": false,
+   "beds": 9,
+   "lat": 41.4851799191594,
+   "lon": -8.77245707449429,
+   "reliable": false,
+   "municipality": "Esposende"
+  },
+  {
+   "id": "115974",
+   "name": "rostelbem guesthouse lisbon",
+   "hostel": true,
+   "beds": 14,
+   "lat": 38.7342764062196,
+   "lon": -9.14197507959493,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "116045",
+   "name": "Sardines and Friends 2",
+   "hostel": true,
+   "beds": 14,
+   "lat": 41.3786300191571,
+   "lon": -8.76262002992556,
+   "reliable": false,
+   "municipality": "Póvoa de Varzim"
+  },
+  {
+   "id": "116731",
+   "name": "Ceuta Terrace Suites",
+   "hostel": true,
+   "beds": 22,
+   "lat": 41.1483700028676,
+   "lon": -8.61340002534115,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "117030",
+   "name": "Sea Soul",
+   "hostel": true,
+   "beds": 22,
+   "lat": 41.5417400112017,
+   "lon": -8.78465999294598,
+   "reliable": false,
+   "municipality": "Esposende"
+  },
+  {
+   "id": "117490",
+   "name": "Pedrogão GuestHouse",
+   "hostel": true,
+   "beds": 30,
+   "lat": 39.9172723,
+   "lon": -8.9511499,
+   "reliable": false,
+   "municipality": "Leiria"
+  },
+  {
+   "id": "117834",
+   "name": "StudioBnB",
+   "hostel": true,
+   "beds": 6,
+   "lat": 38.6872851388141,
+   "lon": -9.31610486148795,
+   "reliable": true,
+   "municipality": "Oeiras"
+  },
+  {
+   "id": "117835",
+   "name": "StudioBnB",
+   "hostel": true,
+   "beds": 10,
+   "lat": 38.6872851388141,
+   "lon": -9.31610486148795,
+   "reliable": true,
+   "municipality": "Oeiras"
+  },
+  {
+   "id": "117836",
+   "name": "StudioBnB",
+   "hostel": true,
+   "beds": 10,
+   "lat": 38.6872851388141,
+   "lon": -9.31610486148795,
+   "reliable": true,
+   "municipality": "Oeiras"
+  },
+  {
+   "id": "117837",
+   "name": "StudioBnB",
+   "hostel": true,
+   "beds": 6,
+   "lat": 38.6872851388141,
+   "lon": -9.31610486148795,
+   "reliable": true,
+   "municipality": "Oeiras"
+  },
+  {
+   "id": "117983",
+   "name": "Meraki Hostel",
+   "hostel": true,
+   "beds": 16,
+   "lat": 38.8263888,
+   "lon": -9.4689058,
+   "reliable": false,
+   "municipality": "Sintra"
+  },
+  {
+   "id": "118189",
+   "name": "Drop In - Beachhouse",
+   "hostel": true,
+   "beds": 16,
+   "lat": 39.2566455,
+   "lon": -9.3275494,
+   "reliable": false,
+   "municipality": "Lourinhã"
+  },
+  {
+   "id": "118331",
+   "name": "Lapa",
+   "hostel": true,
+   "beds": 66,
+   "lat": 38.70578027,
+   "lon": -9.16625608,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "118558",
+   "name": "Dona Noémia",
+   "hostel": true,
+   "beds": 6,
+   "lat": 39.8058967677725,
+   "lon": -8.0991458884331,
+   "reliable": false,
+   "municipality": "Sertã"
+  },
+  {
+   "id": "118693",
+   "name": "Colmeia",
+   "hostel": true,
+   "beds": 28,
+   "lat": 41.5039523799297,
+   "lon": -7.79422372020306,
+   "reliable": false,
+   "municipality": "Ribeira de Pena"
+  },
+  {
+   "id": "118882",
+   "name": "Sri-Indo Arroios",
+   "hostel": true,
+   "beds": 40,
+   "lat": 38.7303561815332,
+   "lon": -9.13600496127142,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "119262",
+   "name": "Villa Graça - Hostels & Apartments",
+   "hostel": true,
+   "beds": 24,
+   "lat": 39.235239997688,
+   "lon": -8.68093997608224,
+   "reliable": false,
+   "municipality": "Santarém"
+  },
+  {
+   "id": "119772",
+   "name": "GrowIN Digital Nomads",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.0180369,
+   "lon": -7.9333431,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "119811",
+   "name": "Oporto Invictus Hostel",
+   "hostel": true,
+   "beds": 40,
+   "lat": 41.1497699906529,
+   "lon": -8.61488999210679,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "119816",
+   "name": "Albergue Casa da Carolina",
+   "hostel": true,
+   "beds": 16,
+   "lat": 41.6668299836676,
+   "lon": -8.79925003683021,
+   "reliable": false,
+   "municipality": "Viana do Castelo"
+  },
+  {
+   "id": "119829",
+   "name": "Casa Da Olaria",
+   "hostel": true,
+   "beds": 14,
+   "lat": 41.0970699898919,
+   "lon": -7.80802997179685,
+   "reliable": false,
+   "municipality": "Lamego"
+  },
+  {
+   "id": "119884",
+   "name": "The Peak Surf House",
+   "hostel": true,
+   "beds": 10,
+   "lat": 38.81752,
+   "lon": -9.41091,
+   "reliable": false,
+   "municipality": "Sintra"
+  },
+  {
+   "id": "119922",
+   "name": "7 Requinte Hostel",
+   "hostel": true,
+   "beds": 44,
+   "lat": 38.7505583034696,
+   "lon": -9.20019176958182,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "120290",
+   "name": "Mute",
+   "hostel": true,
+   "beds": 36,
+   "lat": 37.85229,
+   "lon": -8.79292,
+   "reliable": false,
+   "municipality": "Sines"
+  },
+  {
+   "id": "121369",
+   "name": "Sol Rio D'alverca Unipessoal",
+   "hostel": true,
+   "beds": 40,
+   "lat": 38.88459,
+   "lon": -9.04918,
+   "reliable": false,
+   "municipality": "Vila Franca de Xira"
+  },
+  {
+   "id": "121490",
+   "name": "Arouce Hostel",
+   "hostel": true,
+   "beds": 42,
+   "lat": 40.1601116,
+   "lon": -8.2789291,
+   "reliable": false,
+   "municipality": "Lousã"
+  },
+  {
+   "id": "122242",
+   "name": "Caruma Hostel & Suites",
+   "hostel": true,
+   "beds": 10,
+   "lat": 41.1790100083242,
+   "lon": -8.68831001650058,
+   "reliable": false,
+   "municipality": "Matosinhos"
+  },
+  {
+   "id": "122274",
+   "name": "Casa Dona Alzira",
+   "hostel": true,
+   "beds": 22,
+   "lat": 40.26319,
+   "lon": -7.84123,
+   "reliable": false,
+   "municipality": "Oliveira do Hospital"
+  },
+  {
+   "id": "122331",
+   "name": "Lost Inn Porto",
+   "hostel": true,
+   "beds": 82,
+   "lat": 41.1433699877115,
+   "lon": -8.61160998676465,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "122587",
+   "name": "Cats Loureiro Hostel",
+   "hostel": true,
+   "beds": 34,
+   "lat": 41.1444800034117,
+   "lon": -8.6095600243727,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "122923",
+   "name": "Residencial Central",
+   "hostel": true,
+   "beds": 34,
+   "lat": 39.4035489,
+   "lon": -9.1329126,
+   "reliable": false,
+   "municipality": "Caldas da Rainha"
+  },
+  {
+   "id": "123249",
+   "name": "Boavista83",
+   "hostel": true,
+   "beds": 304,
+   "lat": 38.7088506663414,
+   "lon": -9.15047027295285,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "123368",
+   "name": "Sport Hostel Figueira da Foz",
+   "hostel": true,
+   "beds": 24,
+   "lat": 40.14928,
+   "lon": -8.85722,
+   "reliable": false,
+   "municipality": "Figueira da Foz"
+  },
+  {
+   "id": "123938",
+   "name": "Cats Hostel",
+   "hostel": true,
+   "beds": 110,
+   "lat": 41.1442099809552,
+   "lon": -8.6090499851587,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "125332",
+   "name": "Banana Beach House",
+   "hostel": true,
+   "beds": 18,
+   "lat": 37.0898028,
+   "lon": -8.6718101,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "125335",
+   "name": "Banana Beach House",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.0898028,
+   "lon": -8.6718101,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "125872",
+   "name": "Wh Home Stay",
+   "hostel": true,
+   "beds": 10,
+   "lat": 38.6947823696945,
+   "lon": -9.21391276229065,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "125875",
+   "name": "City Center White House",
+   "hostel": true,
+   "beds": 28,
+   "lat": 38.7361145606228,
+   "lon": -9.15639999280023,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "125919",
+   "name": "Musical Hostel",
+   "hostel": true,
+   "beds": 58,
+   "lat": 37.089296,
+   "lon": -8.252454,
+   "reliable": false,
+   "municipality": "Albufeira"
+  },
+  {
+   "id": "126269",
+   "name": "Rosalma Hostel",
+   "hostel": true,
+   "beds": 53,
+   "lat": 41.1506199988817,
+   "lon": -8.60557996167244,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "126655",
+   "name": "Casa Vale do Lourêdo",
+   "hostel": true,
+   "beds": 32,
+   "lat": 41.5223336309986,
+   "lon": -7.85937584062891,
+   "reliable": false,
+   "municipality": "Ribeira de Pena"
+  },
+  {
+   "id": "127470",
+   "name": "Impact Beach House",
+   "hostel": true,
+   "beds": 64,
+   "lat": 38.70244,
+   "lon": -9.38974,
+   "reliable": true,
+   "municipality": "Cascais"
+  },
+  {
+   "id": "128494",
+   "name": "Albergue de Mões - Casa do Ladrilho",
+   "hostel": false,
+   "beds": 12,
+   "lat": 40.8636,
+   "lon": -7.88491,
+   "reliable": false,
+   "municipality": "Castro Daire"
+  },
+  {
+   "id": "128553",
+   "name": "Mondimhotelspa",
+   "hostel": true,
+   "beds": 35,
+   "lat": 41.4100184186734,
+   "lon": -7.9526451580603,
+   "reliable": false,
+   "municipality": "Mondim de Basto"
+  },
+  {
+   "id": "128951",
+   "name": "Hostel Das Flores",
+   "hostel": true,
+   "beds": 16,
+   "lat": 41.1882872107032,
+   "lon": -8.64686662610809,
+   "reliable": false,
+   "municipality": "Matosinhos"
+  },
+  {
+   "id": "129082",
+   "name": "sirmanuel - S. Vicente",
+   "hostel": true,
+   "beds": 42,
+   "lat": 41.5562099843734,
+   "lon": -8.42190002486829,
+   "reliable": false,
+   "municipality": "Braga"
+  },
+  {
+   "id": "129302",
+   "name": "Avenue 41",
+   "hostel": true,
+   "beds": 38,
+   "lat": 37.0178969,
+   "lon": -7.9257169,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "130449",
+   "name": "Blue Sardine Hostel",
+   "hostel": true,
+   "beds": 18,
+   "lat": 37.14117,
+   "lon": -8.53766,
+   "reliable": false,
+   "municipality": "Portimão"
+  },
+  {
+   "id": "131105",
+   "name": "Kais do Sol",
+   "hostel": true,
+   "beds": 18,
+   "lat": 38.64235,
+   "lon": -9.10669,
+   "reliable": false,
+   "municipality": "Seixal"
+  },
+  {
+   "id": "131675",
+   "name": "Palm View Guesthouse",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.09225,
+   "lon": -8.737635,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "131689",
+   "name": "Casinhas no Carolina Hostel",
+   "hostel": true,
+   "beds": 10,
+   "lat": 41.1577700136267,
+   "lon": -8.62260000209465,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "131699",
+   "name": "Pousada De Jovens De Sintra",
+   "hostel": true,
+   "beds": 94,
+   "lat": 38.7986938,
+   "lon": -9.3867461,
+   "reliable": false,
+   "municipality": "Sintra"
+  },
+  {
+   "id": "131700",
+   "name": "Arbutus Hostel",
+   "hostel": true,
+   "beds": 66,
+   "lat": 37.13953,
+   "lon": -8.53807,
+   "reliable": false,
+   "municipality": "Portimão"
+  },
+  {
+   "id": "131866",
+   "name": "Camarata de Subserra",
+   "hostel": true,
+   "beds": 36,
+   "lat": 38.930435,
+   "lon": -9.0275454,
+   "reliable": false,
+   "municipality": "Vila Franca de Xira"
+  },
+  {
+   "id": "131927",
+   "name": "Dicalivre unipessoal",
+   "hostel": true,
+   "beds": 23,
+   "lat": 40.8599192,
+   "lon": -8.624524,
+   "reliable": false,
+   "municipality": "Ovar"
+  },
+  {
+   "id": "132090",
+   "name": "Ínsua Hostel",
+   "hostel": true,
+   "beds": 31,
+   "lat": 40.759091,
+   "lon": -8.0572641,
+   "reliable": false,
+   "municipality": "São Pedro do Sul"
+  },
+  {
+   "id": "132632",
+   "name": "Mata Beach, Unipessoal",
+   "hostel": true,
+   "beds": 37,
+   "lat": 38.6304809,
+   "lon": -9.2045766,
+   "reliable": false,
+   "municipality": "Almada"
+  },
+  {
+   "id": "132904",
+   "name": "Sagresnatura- Unipessoal, Ldª",
+   "hostel": true,
+   "beds": 40,
+   "lat": 37.0114631,
+   "lon": -8.9347899,
+   "reliable": false,
+   "municipality": "Vila do Bispo"
+  },
+  {
+   "id": "133117",
+   "name": "Lisbon South Side Ii",
+   "hostel": true,
+   "beds": 34,
+   "lat": 38.66154,
+   "lon": -9.08302,
+   "reliable": false,
+   "municipality": "Barreiro"
+  },
+  {
+   "id": "133142",
+   "name": "Inn Door 21",
+   "hostel": true,
+   "beds": 14,
+   "lat": 41.8048923050664,
+   "lon": -6.75445141104076,
+   "reliable": true,
+   "municipality": "Bragança"
+  },
+  {
+   "id": "133286",
+   "name": "Arcanjo Hostel 2",
+   "hostel": true,
+   "beds": 9,
+   "lat": 41.5514299939421,
+   "lon": -8.41883995943664,
+   "reliable": false,
+   "municipality": "Braga"
+  },
+  {
+   "id": "134944",
+   "name": "Casa do Músico",
+   "hostel": true,
+   "beds": 46,
+   "lat": 38.89934,
+   "lon": -9.04032,
+   "reliable": false,
+   "municipality": "Vila Franca de Xira"
+  },
+  {
+   "id": "135633",
+   "name": "Classic- Motel",
+   "hostel": true,
+   "beds": 50,
+   "lat": 38.8272,
+   "lon": -9.35683,
+   "reliable": false,
+   "municipality": "Sintra"
+  },
+  {
+   "id": "135774",
+   "name": "LAGARTOCA- Alojamento do Lagarto",
+   "hostel": true,
+   "beds": 15,
+   "lat": 40.9453146,
+   "lon": -7.0133193,
+   "reliable": false,
+   "municipality": "Figueira de Castelo Rodrigo"
+  },
+  {
+   "id": "136673",
+   "name": "We Are Hostel 2",
+   "hostel": true,
+   "beds": 42,
+   "lat": 41.379857084271,
+   "lon": -8.76040583173419,
+   "reliable": false,
+   "municipality": "Póvoa de Varzim"
+  },
+  {
+   "id": "136829",
+   "name": "Leevin Portugal",
+   "hostel": true,
+   "beds": 20,
+   "lat": 37.0187999,
+   "lon": -7.9388334,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "136987",
+   "name": "Hostel des Arts",
+   "hostel": true,
+   "beds": 78,
+   "lat": 41.2688497183743,
+   "lon": -8.080497386681,
+   "reliable": true,
+   "municipality": "Amarante"
+  },
+  {
+   "id": "137894",
+   "name": "Dude Beach Hostel",
+   "hostel": true,
+   "beds": 14,
+   "lat": 40.15999,
+   "lon": -8.86951,
+   "reliable": false,
+   "municipality": "Figueira da Foz"
+  },
+  {
+   "id": "138757",
+   "name": "Guest House Barão 35",
+   "hostel": true,
+   "beds": 12,
+   "lat": 41.5507500121657,
+   "lon": -8.42401997615879,
+   "reliable": false,
+   "municipality": "Braga"
+  },
+  {
+   "id": "139396",
+   "name": "Albergue| Hostel de Santa Luzia",
+   "hostel": true,
+   "beds": 40,
+   "lat": 41.6956500008225,
+   "lon": -8.82913000010919,
+   "reliable": false,
+   "municipality": "Viana do Castelo"
+  },
+  {
+   "id": "139570",
+   "name": "Movve Hostel",
+   "hostel": true,
+   "beds": 20,
+   "lat": 41.3898300023801,
+   "lon": -8.76322000743941,
+   "reliable": false,
+   "municipality": "Póvoa de Varzim"
+  },
+  {
+   "id": "139741",
+   "name": "Azulrelax - Sports Hostel",
+   "hostel": true,
+   "beds": 23,
+   "lat": 38.6155906,
+   "lon": -8.9158362,
+   "reliable": false,
+   "municipality": "Palmela"
+  },
+  {
+   "id": "140454",
+   "name": "OLÁ VIDA Caminha",
+   "hostel": true,
+   "beds": 24,
+   "lat": 41.8784998,
+   "lon": -8.8377401,
+   "reliable": false,
+   "municipality": "Caminha"
+  },
+  {
+   "id": "140587",
+   "name": "Albergue do Visconde",
+   "hostel": false,
+   "beds": 12,
+   "lat": 41.37111,
+   "lon": -8.71662,
+   "reliable": false,
+   "municipality": "Vila do Conde"
+  },
+  {
+   "id": "140590",
+   "name": "5 Senses",
+   "hostel": true,
+   "beds": 20,
+   "lat": 38.52435,
+   "lon": -8.89297,
+   "reliable": false,
+   "municipality": "Setúbal"
+  },
+  {
+   "id": "140647",
+   "name": "Surf and Gather",
+   "hostel": true,
+   "beds": 14,
+   "lat": 38.66258,
+   "lon": -9.24156,
+   "reliable": false,
+   "municipality": "Almada"
+  },
+  {
+   "id": "141022",
+   "name": "Cachinnans Hostel",
+   "hostel": true,
+   "beds": 16,
+   "lat": 41.3537945,
+   "lon": -8.7407994,
+   "reliable": false,
+   "municipality": "Vila do Conde"
+  },
+  {
+   "id": "141221",
+   "name": "Filipe Alexandre Palhoça Casimiro",
+   "hostel": true,
+   "beds": 5,
+   "lat": 38.52345,
+   "lon": -8.89898,
+   "reliable": false,
+   "municipality": "Setúbal"
+  },
+  {
+   "id": "141869",
+   "name": "Currais Mini Hostel E Suites",
+   "hostel": true,
+   "beds": 9,
+   "lat": 40.66088,
+   "lon": -8.53357,
+   "reliable": true,
+   "municipality": "Albergaria-A-Velha"
+  },
+  {
+   "id": "141998",
+   "name": "The Lighthouse",
+   "hostel": true,
+   "beds": 8,
+   "lat": 37.0183233,
+   "lon": -8.9423149,
+   "reliable": false,
+   "municipality": "Vila do Bispo"
+  },
+  {
+   "id": "142089",
+   "name": "Hostel Party",
+   "hostel": true,
+   "beds": 50,
+   "lat": 41.74031,
+   "lon": -7.47129,
+   "reliable": false,
+   "municipality": "Chaves"
+  },
+  {
+   "id": "142240",
+   "name": "Be Lisbon Hostel Loures",
+   "hostel": true,
+   "beds": 70,
+   "lat": 38.82836,
+   "lon": -9.16868,
+   "reliable": false,
+   "municipality": "Loures"
+  },
+  {
+   "id": "142449",
+   "name": "Atlantic Bliss",
+   "hostel": true,
+   "beds": 18,
+   "lat": 37.08695,
+   "lon": -8.25721,
+   "reliable": false,
+   "municipality": "Albufeira"
+  },
+  {
+   "id": "143708",
+   "name": "Hostel Costa Selvagem",
+   "hostel": true,
+   "beds": 10,
+   "lat": 41.5591,
+   "lon": -8.78298,
+   "reliable": false,
+   "municipality": "Esposende"
+  },
+  {
+   "id": "143730",
+   "name": "Alojamento Amanhecer N´aldeia",
+   "hostel": true,
+   "beds": 51,
+   "lat": 41.27418,
+   "lon": -8.39294,
+   "reliable": false,
+   "municipality": "Paços de Ferreira"
+  },
+  {
+   "id": "144035",
+   "name": "Malcata Naturalmente Alojamento",
+   "hostel": true,
+   "beds": 6,
+   "lat": 40.29852,
+   "lon": -7.0722,
+   "reliable": false,
+   "municipality": "Sabugal"
+  },
+  {
+   "id": "144093",
+   "name": "Leevin Portugal",
+   "hostel": true,
+   "beds": 12,
+   "lat": 37.0185108,
+   "lon": -7.9393476,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "144492",
+   "name": "São Miguel Fit N´Care",
+   "hostel": true,
+   "beds": 22,
+   "lat": 40.5533379,
+   "lon": -7.2407901,
+   "reliable": false,
+   "municipality": "Guarda"
+  },
+  {
+   "id": "144676",
+   "name": "Escola da Portela - Alojamento e Núcleo Museológico",
+   "hostel": true,
+   "beds": 20,
+   "lat": 39.5401337,
+   "lon": -8.3664403,
+   "reliable": false,
+   "municipality": "Tomar"
+  },
+  {
+   "id": "144836",
+   "name": "Resposta Principal",
+   "hostel": true,
+   "beds": 60,
+   "lat": 38.76325,
+   "lon": -9.2371,
+   "reliable": true,
+   "municipality": "Amadora"
+  },
+  {
+   "id": "145654",
+   "name": "Albergaria Formosa",
+   "hostel": true,
+   "beds": 36,
+   "lat": 37.0176088,
+   "lon": -7.9363418,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "146058",
+   "name": "Albergue Santiago de Caminha",
+   "hostel": true,
+   "beds": 18,
+   "lat": 41.877665,
+   "lon": -8.838105,
+   "reliable": false,
+   "municipality": "Caminha"
+  },
+  {
+   "id": "146695",
+   "name": "Lindo Vale 412 Hostel",
+   "hostel": true,
+   "beds": 10,
+   "lat": 41.16469,
+   "lon": -8.6011,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "146767",
+   "name": "Dunas D`ofir Village",
+   "hostel": true,
+   "beds": 10,
+   "lat": 41.50536,
+   "lon": -8.78364,
+   "reliable": false,
+   "municipality": "Esposende"
+  },
+  {
+   "id": "147009",
+   "name": "Hostel Middle Point",
+   "hostel": true,
+   "beds": 31,
+   "lat": 39.53504,
+   "lon": -8.15942,
+   "reliable": false,
+   "municipality": "Sardoal"
+  },
+  {
+   "id": "147645",
+   "name": "Lisbon Surf Camp & Hostel",
+   "hostel": true,
+   "beds": 66,
+   "lat": 38.68742,
+   "lon": -9.33965,
+   "reliable": false,
+   "municipality": "Cascais"
+  },
+  {
+   "id": "147713",
+   "name": "Residencial Beira",
+   "hostel": true,
+   "beds": 39,
+   "lat": 40.6424,
+   "lon": -8.65293,
+   "reliable": false,
+   "municipality": "Aveiro"
+  },
+  {
+   "id": "147982",
+   "name": "Oporto Hostel Cúpula",
+   "hostel": true,
+   "beds": 58,
+   "lat": 41.14654,
+   "lon": -8.59516,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "148355",
+   "name": "Carcavelos Summer Beach",
+   "hostel": true,
+   "beds": 27,
+   "lat": 38.69442,
+   "lon": -9.34033,
+   "reliable": false,
+   "municipality": "Cascais"
+  },
+  {
+   "id": "151574",
+   "name": "Forest Villas",
+   "hostel": true,
+   "beds": 38,
+   "lat": 39.74241,
+   "lon": -8.80914,
+   "reliable": false,
+   "municipality": "Leiria"
+  },
+  {
+   "id": "151715",
+   "name": "Home",
+   "hostel": true,
+   "beds": 132,
+   "lat": 38.7105505848456,
+   "lon": -9.13617336017393,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "151808",
+   "name": "Alma Peregrina - The Pilgrims Retreat",
+   "hostel": false,
+   "beds": 8,
+   "lat": 41.3637,
+   "lon": -8.678305,
+   "reliable": false,
+   "municipality": "Vila do Conde"
+  },
+  {
+   "id": "151907",
+   "name": "Casa das Laranjeiras",
+   "hostel": true,
+   "beds": 7,
+   "lat": 39.3155100067021,
+   "lon": -8.62670998476706,
+   "reliable": false,
+   "municipality": "Santarém"
+  },
+  {
+   "id": "152276",
+   "name": "Aerostay Hostel",
+   "hostel": true,
+   "beds": 24,
+   "lat": 41.23993,
+   "lon": -8.66622,
+   "reliable": false,
+   "municipality": "Maia"
+  },
+  {
+   "id": "152645",
+   "name": "Alvalade 23",
+   "hostel": true,
+   "beds": 150,
+   "lat": 38.7539395442681,
+   "lon": -9.14415030976282,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "152679",
+   "name": "Watts House",
+   "hostel": true,
+   "beds": 48,
+   "lat": 40.4208406,
+   "lon": -7.709555,
+   "reliable": false,
+   "municipality": "Seia"
+  },
+  {
+   "id": "152735",
+   "name": "Hostel Surf & Sea",
+   "hostel": true,
+   "beds": 60,
+   "lat": 38.68865,
+   "lon": -9.35548,
+   "reliable": false,
+   "municipality": "Cascais"
+  },
+  {
+   "id": "152841",
+   "name": "Casas da Ferraria",
+   "hostel": true,
+   "beds": 11,
+   "lat": 39.46596202,
+   "lon": -8.19788816,
+   "reliable": true,
+   "municipality": "Abrantes"
+  },
+  {
+   "id": "153309",
+   "name": "Owls Hostel",
+   "hostel": true,
+   "beds": 24,
+   "lat": 41.16104,
+   "lon": -8.60696,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "153487",
+   "name": "Pedra de Sal Hostel & Suites",
+   "hostel": true,
+   "beds": 60,
+   "lat": 39.3366546778932,
+   "lon": -8.93592145071822,
+   "reliable": false,
+   "municipality": "Rio Maior"
+  },
+  {
+   "id": "153881",
+   "name": "Slowly Com Vagar",
+   "hostel": true,
+   "beds": 17,
+   "lat": 38.38331,
+   "lon": -7.34224,
+   "reliable": false,
+   "municipality": "Mourão"
+  },
+  {
+   "id": "153900",
+   "name": "Naturconvivio",
+   "hostel": true,
+   "beds": 50,
+   "lat": 41.4418622,
+   "lon": -8.5169228,
+   "reliable": false,
+   "municipality": "Vila Nova de Famalicão"
+  },
+  {
+   "id": "154094",
+   "name": "Don Augusto",
+   "hostel": true,
+   "beds": 26,
+   "lat": 41.68457,
+   "lon": -8.81085,
+   "reliable": false,
+   "municipality": "Viana do Castelo"
+  },
+  {
+   "id": "154329",
+   "name": "Lagos Central Hostel",
+   "hostel": true,
+   "beds": 42,
+   "lat": 37.10219,
+   "lon": -8.67486,
+   "reliable": false,
+   "municipality": "Lagos"
+  },
+  {
+   "id": "154405",
+   "name": "Heiwa House",
+   "hostel": true,
+   "beds": 14,
+   "lat": 39.15608,
+   "lon": -9.359165,
+   "reliable": false,
+   "municipality": "Torres Vedras"
+  },
+  {
+   "id": "154820",
+   "name": "Idanha Hostal",
+   "hostel": true,
+   "beds": 22,
+   "lat": 39.9246263,
+   "lon": -7.2459008,
+   "reliable": false,
+   "municipality": "Idanha-A-Nova"
+  },
+  {
+   "id": "154873",
+   "name": "Urbe Sanchina",
+   "hostel": true,
+   "beds": 30,
+   "lat": 40.539685,
+   "lon": -7.26749,
+   "reliable": false,
+   "municipality": "Guarda"
+  },
+  {
+   "id": "154919",
+   "name": "Daz",
+   "hostel": true,
+   "beds": 18,
+   "lat": 37.0137133,
+   "lon": -7.9320819,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "155033",
+   "name": "Moon Hill Sintra",
+   "hostel": true,
+   "beds": 42,
+   "lat": 38.7987087,
+   "lon": -9.3885467,
+   "reliable": false,
+   "municipality": "Sintra"
+  },
+  {
+   "id": "155770",
+   "name": "Ay Lin Kho",
+   "hostel": true,
+   "beds": 4,
+   "lat": 40.0133114635648,
+   "lon": -8.45032151062132,
+   "reliable": true,
+   "municipality": "Ansião"
+  },
+  {
+   "id": "156891",
+   "name": "Casa do Burgo",
+   "hostel": true,
+   "beds": 28,
+   "lat": 40.9272416980212,
+   "lon": -8.2644721644868,
+   "reliable": true,
+   "municipality": "Arouca"
+  },
+  {
+   "id": "160090",
+   "name": "Oporto Station Hostel & Rooms",
+   "hostel": true,
+   "beds": 18,
+   "lat": 41.1512657,
+   "lon": -8.5865489,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "160094",
+   "name": "Ananda Guesthouse AL",
+   "hostel": true,
+   "beds": 30,
+   "lat": 40.1569978,
+   "lon": -7.6766037,
+   "reliable": false,
+   "municipality": "Covilhã"
+  },
+  {
+   "id": "160627",
+   "name": "Guest House Stories",
+   "hostel": true,
+   "beds": 31,
+   "lat": 38.0147479,
+   "lon": -7.8649913,
+   "reliable": false,
+   "municipality": "Beja"
+  },
+  {
+   "id": "161815",
+   "name": "Vilarinho- Ponte D Zameiro AL",
+   "hostel": true,
+   "beds": 30,
+   "lat": 41.3365272,
+   "lon": -8.6799369,
+   "reliable": false,
+   "municipality": "Vila do Conde"
+  },
+  {
+   "id": "162366",
+   "name": "Casa da Tauria",
+   "hostel": true,
+   "beds": 25,
+   "lat": 39.3240667,
+   "lon": -9.3592705,
+   "reliable": false,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "162468",
+   "name": "Braga Residencial",
+   "hostel": true,
+   "beds": 108,
+   "lat": 39.1787722,
+   "lon": -9.3185716,
+   "reliable": false,
+   "municipality": "Lourinhã"
+  },
+  {
+   "id": "162589",
+   "name": "Carneiro & Filhos Residence",
+   "hostel": true,
+   "beds": 116,
+   "lat": 41.4623006,
+   "lon": -8.7469438,
+   "reliable": false,
+   "municipality": "Póvoa de Varzim"
+  },
+  {
+   "id": "163080",
+   "name": "FB_Candido83",
+   "hostel": true,
+   "beds": 49,
+   "lat": 41.1646508,
+   "lon": -8.6099354,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "163817",
+   "name": "Opa Hostel Milfontes",
+   "hostel": true,
+   "beds": 6,
+   "lat": 37.7269222,
+   "lon": -8.7799533,
+   "reliable": false,
+   "municipality": "Odemira"
+  },
+  {
+   "id": "164186",
+   "name": "Alojamento São João",
+   "hostel": true,
+   "beds": 42,
+   "lat": 39.4640623,
+   "lon": -7.9381926,
+   "reliable": false,
+   "municipality": "Gavião"
+  },
+  {
+   "id": "164354",
+   "name": "Da Praça",
+   "hostel": true,
+   "beds": 84,
+   "lat": 40.9253692,
+   "lon": -8.5420442,
+   "reliable": false,
+   "municipality": "Santa Maria da Feira"
+  },
+  {
+   "id": "164910",
+   "name": "Amazonic Boutique Inn",
+   "hostel": true,
+   "beds": 37,
+   "lat": 40.6396102,
+   "lon": -8.6537334,
+   "reliable": false,
+   "municipality": "Aveiro"
+  },
+  {
+   "id": "165436",
+   "name": "Hostel S. Tiago",
+   "hostel": true,
+   "beds": 96,
+   "lat": 40.7513353,
+   "lon": -8.0759033,
+   "reliable": false,
+   "municipality": "São Pedro do Sul"
+  },
+  {
+   "id": "165538",
+   "name": "Malacuna Peniche",
+   "hostel": true,
+   "beds": 52,
+   "lat": 39.3685166,
+   "lon": -9.3256115,
+   "reliable": false,
+   "municipality": "Peniche"
+  },
+  {
+   "id": "165807",
+   "name": "Antero de Quental",
+   "hostel": true,
+   "beds": 6,
+   "lat": 41.1673306,
+   "lon": -8.6107771,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "166869",
+   "name": "Krypteia Albergue",
+   "hostel": true,
+   "beds": 6,
+   "lat": 40.1384421,
+   "lon": -8.4693391,
+   "reliable": false,
+   "municipality": "Coimbra"
+  },
+  {
+   "id": "167404",
+   "name": "Faro Coast Guest House",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.0183818,
+   "lon": -7.9350755,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "167567",
+   "name": "The Vault Hostel",
+   "hostel": true,
+   "beds": 52,
+   "lat": 37.168854,
+   "lon": -8.5333689,
+   "reliable": false,
+   "municipality": "Portimão"
+  },
+  {
+   "id": "167998",
+   "name": "Riad'a praia",
+   "hostel": true,
+   "beds": 20,
+   "lat": 37.1899033,
+   "lon": -8.4385902,
+   "reliable": false,
+   "municipality": "Silves"
+  },
+  {
+   "id": "168372",
+   "name": "Rapturecamps Ericeira - Surf Villa",
+   "hostel": true,
+   "beds": 10,
+   "lat": 38.9369167,
+   "lon": -9.3263901,
+   "reliable": false,
+   "municipality": "Mafra"
+  },
+  {
+   "id": "169072",
+   "name": "Plaza Inn Hostel & Rooms",
+   "hostel": true,
+   "beds": 30,
+   "lat": 37.0189514,
+   "lon": -7.9285964,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "169162",
+   "name": "Alojamento Quinta do Lago Verde",
+   "hostel": true,
+   "beds": 50,
+   "lat": 38.96763,
+   "lon": -8.5244959,
+   "reliable": false,
+   "municipality": "Coruche"
+  },
+  {
+   "id": "169174",
+   "name": "Refúgio Do Parque",
+   "hostel": true,
+   "beds": 46,
+   "lat": 41.0966641,
+   "lon": -8.5548766,
+   "reliable": false,
+   "municipality": "Vila Nova de Gaia"
+  },
+  {
+   "id": "170488",
+   "name": "Sunset da Telha",
+   "hostel": true,
+   "beds": 22,
+   "lat": 38.5885068,
+   "lon": -9.1749668,
+   "reliable": false,
+   "municipality": "Almada"
+  },
+  {
+   "id": "170683",
+   "name": "Terraço 26 - Sobreda House.",
+   "hostel": true,
+   "beds": 22,
+   "lat": 38.6375153,
+   "lon": -9.1834858,
+   "reliable": false,
+   "municipality": "Almada"
+  },
+  {
+   "id": "171152",
+   "name": "Albergue das Veigas",
+   "hostel": true,
+   "beds": 12,
+   "lat": 42.0406028713347,
+   "lon": -8.16324153252206,
+   "reliable": true,
+   "municipality": "Melgaço"
+  },
+  {
+   "id": "171318",
+   "name": "CyberHostel Almada",
+   "hostel": true,
+   "beds": 30,
+   "lat": 38.673901,
+   "lon": -9.1578067,
+   "reliable": false,
+   "municipality": "Almada"
+  },
+  {
+   "id": "171737",
+   "name": "Angeiras Beach Hostel",
+   "hostel": true,
+   "beds": 70,
+   "lat": 41.2651756,
+   "lon": -8.7262491,
+   "reliable": false,
+   "municipality": "Matosinhos"
+  },
+  {
+   "id": "172028",
+   "name": "Casa do Castelão",
+   "hostel": true,
+   "beds": 14,
+   "lat": 38.6364805,
+   "lon": -8.6909262,
+   "reliable": false,
+   "municipality": "Palmela"
+  },
+  {
+   "id": "172856",
+   "name": "Quinta da Carvalheira",
+   "hostel": true,
+   "beds": 18,
+   "lat": 40.0215619,
+   "lon": -8.7201953,
+   "reliable": false,
+   "municipality": "Pombal"
+  },
+  {
+   "id": "173656",
+   "name": "Chill Spot Atividades Turisticas",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.0185477,
+   "lon": -7.9298021,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "53016",
+   "name": "Vistas do Castelo Hostel",
+   "hostel": true,
+   "beds": 40,
+   "lat": 38.7148150809655,
+   "lon": -9.1320202553023,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "174605",
+   "name": "Old Village Hostel",
+   "hostel": true,
+   "beds": 26,
+   "lat": 41.7566335,
+   "lon": -8.5848717,
+   "reliable": false,
+   "municipality": "Ponte de Lima"
+  },
+  {
+   "id": "175051",
+   "name": "Bombarda51",
+   "hostel": true,
+   "beds": 26,
+   "lat": 41.8136788,
+   "lon": -8.860582,
+   "reliable": false,
+   "municipality": "Caminha"
+  },
+  {
+   "id": "112140",
+   "name": "The Central House",
+   "hostel": true,
+   "beds": 203,
+   "lat": 41.1413434,
+   "lon": -8.6133316,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "176049",
+   "name": "Albergue de Peregrinos Santiago de Caminha /Santiago de Caminha Boutique Hostel",
+   "hostel": true,
+   "beds": 12,
+   "lat": 41.8775824,
+   "lon": -8.8384484,
+   "reliable": false,
+   "municipality": "Caminha"
+  },
+  {
+   "id": "176697",
+   "name": "Casa Palma Hostel",
+   "hostel": true,
+   "beds": 10,
+   "lat": 41.5884799,
+   "lon": -8.6095511,
+   "reliable": false,
+   "municipality": "Barcelos"
+  },
+  {
+   "id": "45342",
+   "name": "Ey lisbon",
+   "hostel": true,
+   "beds": 36,
+   "lat": 38.7260601364468,
+   "lon": -9.14757332810756,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "177538",
+   "name": "Alamela Houses",
+   "hostel": true,
+   "beds": 6,
+   "lat": 41.1970567,
+   "lon": -8.3048308,
+   "reliable": false,
+   "municipality": "Penafiel"
+  },
+  {
+   "id": "177738",
+   "name": "Peregrinus Casa de Campo",
+   "hostel": false,
+   "beds": 6,
+   "lat": 40.9289244,
+   "lon": -8.24364,
+   "reliable": false,
+   "municipality": "Arouca"
+  },
+  {
+   "id": "177973",
+   "name": "Residência Universitária Ferragial Lote 17",
+   "hostel": true,
+   "beds": 79,
+   "lat": 37.0142254,
+   "lon": -7.9294103,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "177984",
+   "name": "Aldeia Caiçara Arrifana",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.2987663,
+   "lon": -8.8525708,
+   "reliable": false,
+   "municipality": "Aljezur"
+  },
+  {
+   "id": "178002",
+   "name": "Estalagem Restaurante Monte do Faro",
+   "hostel": true,
+   "beds": 20,
+   "lat": 42.0256786,
+   "lon": -8.608114,
+   "reliable": false,
+   "municipality": "Valença"
+  },
+  {
+   "id": "178008",
+   "name": "Residência Universitária Lote O",
+   "hostel": true,
+   "beds": 49,
+   "lat": 37.0424924,
+   "lon": -7.9689153,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "178009",
+   "name": "Residência Universitária Lote 36",
+   "hostel": true,
+   "beds": 12,
+   "lat": 37.0411191,
+   "lon": -7.9701514,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "178014",
+   "name": "Residência Universitária Ferragial Lote 16",
+   "hostel": true,
+   "beds": 79,
+   "lat": 37.0142254,
+   "lon": -7.9294103,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "173000",
+   "name": "100 Contos Guest House",
+   "hostel": true,
+   "beds": 21,
+   "lat": 41.1501022,
+   "lon": -8.6179783,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "171884",
+   "name": "Hostel Brazuca",
+   "hostel": true,
+   "beds": 10,
+   "lat": 41.146778,
+   "lon": -8.587459,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "105551",
+   "name": "Albergue de Montanha da Vacariça",
+   "hostel": true,
+   "beds": 28,
+   "lat": 41.7862803,
+   "lon": -8.5458048,
+   "reliable": false,
+   "municipality": "Ponte de Lima"
+  },
+  {
+   "id": "179091",
+   "name": "Garden in Town",
+   "hostel": true,
+   "beds": 18,
+   "lat": 41.1609035,
+   "lon": -8.600394,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "179245",
+   "name": "Hostel Da Estação",
+   "hostel": true,
+   "beds": 11,
+   "lat": 41.1660599,
+   "lon": -8.1812116,
+   "reliable": false,
+   "municipality": "Marco de Canaveses"
+  },
+  {
+   "id": "179911",
+   "name": "Yeah Hostel Lisboa",
+   "hostel": true,
+   "beds": 190,
+   "lat": 38.7084319649769,
+   "lon": -9.14730192156697,
+   "reliable": true,
+   "municipality": "Lisboa"
+  },
+  {
+   "id": "48949",
+   "name": "Sea and Sun",
+   "hostel": true,
+   "beds": 14,
+   "lat": 39.1229666,
+   "lon": -9.370525,
+   "reliable": false,
+   "municipality": "Torres Vedras"
+  },
+  {
+   "id": "180428",
+   "name": "Walk in Hostel Faro II",
+   "hostel": true,
+   "beds": 66,
+   "lat": 37.023495,
+   "lon": -7.9720383,
+   "reliable": false,
+   "municipality": "Faro"
+  },
+  {
+   "id": "180877",
+   "name": "Best Family Unipessoal",
+   "hostel": true,
+   "beds": 6,
+   "lat": 39.9330827,
+   "lon": -8.4476709,
+   "reliable": false,
+   "municipality": "Ansião"
+  },
+  {
+   "id": "181167",
+   "name": "Casa da Floresta",
+   "hostel": true,
+   "beds": 10,
+   "lat": 37.1375348,
+   "lon": -8.0234077,
+   "reliable": false,
+   "municipality": "Loulé"
+  },
+  {
+   "id": "70557",
+   "name": "Santa Cruz Surfhouse",
+   "hostel": true,
+   "beds": 20,
+   "lat": 39.1477241,
+   "lon": -9.3567829,
+   "reliable": false,
+   "municipality": "Torres Vedras"
+  },
+  {
+   "id": "181313",
+   "name": "Casa dos Peregrinos",
+   "hostel": false,
+   "beds": 4,
+   "lat": 41.9761077,
+   "lon": -8.696099,
+   "reliable": false,
+   "municipality": "Vila Nova de Cerveira"
+  },
+  {
+   "id": "137561",
+   "name": "Santa Sea & Sun",
+   "hostel": true,
+   "beds": 20,
+   "lat": 39.1305187,
+   "lon": -9.3772975,
+   "reliable": false,
+   "municipality": "Torres Vedras"
+  },
+  {
+   "id": "181414",
+   "name": "SwissPorto Guest House",
+   "hostel": true,
+   "beds": 34,
+   "lat": 41.1663427,
+   "lon": -8.5901797,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "181557",
+   "name": "Chez Nous Caparica",
+   "hostel": true,
+   "beds": 30,
+   "lat": 38.6461725,
+   "lon": -9.2372191,
+   "reliable": false,
+   "municipality": "Almada"
+  },
+  {
+   "id": "181593",
+   "name": "Peregrinodemar",
+   "hostel": false,
+   "beds": 2,
+   "lat": 41.5797047,
+   "lon": -8.78818,
+   "reliable": false,
+   "municipality": "Esposende"
+  },
+  {
+   "id": "181832",
+   "name": "Hostel Da Estação",
+   "hostel": true,
+   "beds": 10,
+   "lat": 41.1660599,
+   "lon": -8.1812116,
+   "reliable": false,
+   "municipality": "Marco de Canaveses"
+  },
+  {
+   "id": "181893",
+   "name": "Recanto Formando Valores",
+   "hostel": true,
+   "beds": 10,
+   "lat": 41.93885,
+   "lon": -8.6939597,
+   "reliable": false,
+   "municipality": "Vila Nova de Cerveira"
+  },
+  {
+   "id": "181976",
+   "name": "O Canto",
+   "hostel": true,
+   "beds": 9,
+   "lat": 39.9029003,
+   "lon": -8.2771372,
+   "reliable": false,
+   "municipality": "Figueiró dos Vinhos"
+  },
+  {
+   "id": "152511",
+   "name": "Salt&Flow",
+   "hostel": true,
+   "beds": 57,
+   "lat": 38.6886309,
+   "lon": -9.3554228,
+   "reliable": false,
+   "municipality": "Cascais"
+  },
+  {
+   "id": "182273",
+   "name": "Estação Setúbal",
+   "hostel": true,
+   "beds": 34,
+   "lat": 38.5303012,
+   "lon": -8.8859187,
+   "reliable": false,
+   "municipality": "Setúbal"
+  },
+  {
+   "id": "80548",
+   "name": "Castelo de Santa Catarina",
+   "hostel": true,
+   "beds": 52,
+   "lat": 41.1580855,
+   "lon": -8.6046378,
+   "reliable": false,
+   "municipality": "Porto"
+  },
+  {
+   "id": "182608",
+   "name": "The Green Backpackers Hostel by Geyra",
+   "hostel": true,
+   "beds": 10,
+   "lat": 41.4782908,
+   "lon": -8.7725945,
+   "reliable": false,
+   "municipality": "Esposende"
+  },
+  {
+   "id": "182929",
+   "name": "Saone Guesthouse",
+   "hostel": true,
+   "beds": 14,
+   "lat": 38.93451,
+   "lon": -9.40916,
+   "reliable": false,
+   "municipality": "Mafra"
+  }
+ ]
+}

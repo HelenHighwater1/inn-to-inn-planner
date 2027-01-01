@@ -3,7 +3,9 @@
 // (src/lib/treks.ts), so a trail is defined in exactly one place.
 //
 // Each route's `start` is a coordinate near the desired km-0 trailhead: the
-// assembled polyline begins at whichever graph terminal is closest to it.
+// assembled polyline begins at whichever graph terminal is closest to it, or at
+// the line's point nearest it with `trimStart`. A route with `startOn` instead
+// of a relation starts there on that route's line (the Francés from Sarria).
 // `relation` may be a route or a superroute; nested stage relations are
 // followed, except those listed in `excludeRelations`.
 

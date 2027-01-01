@@ -21,8 +21,10 @@ export interface TrekConfig {
   routes: {
     id: string;
     name: string;
-    relation: number; // OSM route or superroute
+    relation?: number; // OSM route or superroute; absent with startOn
     start: { lat: number; lon: number };
+    trimStart?: boolean; // the relation runs on before start: drop that part
+    startOn?: string; // a later start on this route's line, e.g. the Francés from Sarria
     excludeRelations?: number[]; // child relations OSM mis-tags as main line
     role?: string; // build from the relation's ways with this role, e.g. "alternative"
     continueOn?: string; // route this one joins at its end and follows to the finish
@@ -44,6 +46,7 @@ export interface TrekConfig {
   poiMaxDistM?: Partial<Record<Poi['kind'], number>>; // how far off-trail a kind may be (default 2500 m, distilleries 5000 m)
   poiKinds: Poi['kind'][]; // which POI layers the trail has
   xuntaAlbergues?: boolean; // fetch-pois merges Galicia's official albergue register
+  rnalHostels?: boolean; // fetch-pois merges the hostels in Portugal's register of local lodging
   // lodging split into a primary filter (these subtypes, under this label) and "Other lodging";
   // the hints explain each filter in a tooltip on its map chip
   primaryLodging?: { label: string; subtypes: string[]; hint?: string; otherHint?: string };

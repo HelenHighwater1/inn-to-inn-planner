@@ -4,7 +4,7 @@
 // null when no Google place matched (not searched again). fetch-pois copies them
 // onto the POIs as googlePlaceId.
 //
-//   GOOGLE_PLACES_API_KEY=... node scripts/google-place-ids.mjs [trek] [--refetch]
+//   GOOGLE_PLACES_API_KEY=... node scripts/google-place-ids.mjs [trek] [--refetch] [--limit=N]
 //
 // The key is the pipeline key (Places API (New), no website restriction), not the
 // site's browser key. Each POI costs one Text Search Pro request (5,000 free a
@@ -87,9 +87,12 @@ async function search(p, tries = 5) {
   return best?.id ?? null;
 }
 
+// --limit=N stops after N lookups, to spread a big trail over several days' quota
+const LIMIT = +(process.argv.find(a => a.startsWith('--limit='))?.slice(8) ?? Infinity);
 const pois = JSON.parse(readFileSync(join(ROOT, TREK.poisOut), 'utf8'));
-const todo = pois.filter(p => p.name && KINDS.has(p.kind) && !(p.id in ids));
-console.log(`${TREK.id}: ${todo.length} POIs to look up`);
+const pending = pois.filter(p => p.name && KINDS.has(p.kind) && !(p.id in ids));
+const todo = pending.slice(0, LIMIT);
+console.log(`${TREK.id}: ${pending.length} POIs to look up; ${todo.length} in this run`);
 let done = 0;
 const worker = async () => {
   for (let p; (p = todo.shift()); ) {
