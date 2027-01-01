@@ -190,3 +190,17 @@ for (const trek of TREK_LIST) {
     }
   });
 }
+
+// Scraped pages can carry third-party API keys (a Google Maps page's og:image embeds
+// Google's Static Maps key); shipped or committed data must never contain one
+describe('committed data', () => {
+  it('contains no Google API keys', () => {
+    const files = import.meta.glob<string>(['../../data/**/*', './**/*', '../../treks/**/*'], {
+      eager: true,
+      query: '?raw',
+      import: 'default',
+    });
+    const leaks = Object.keys(files).filter(f => /AIza[\w-]{35}/.test(files[f]));
+    expect(leaks).toEqual([]);
+  });
+});

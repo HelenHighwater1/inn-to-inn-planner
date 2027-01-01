@@ -451,7 +451,13 @@ async function ogImage(site) {
 const OG_CACHE = join(ROOT, 'data', 'raw', 'og-cache.json');
 const ogCache = existsSync(OG_CACHE) ? JSON.parse(readFileSync(OG_CACHE, 'utf8')) : {};
 
+// Google Maps pages (some OSM `website` tags point at one) have a Static Maps og:image that
+// embeds Google's API key; never scrape them, and never keep an image URL carrying a key
+const GOOGLE_MAPS = /^https?:\/\/([^/]*\.)?(goo\.gl|maps\.google\.[a-z.]+|google\.[a-z.]+\/maps)(\/|$|\?)/i;
+const safeImage = url => (url && !/AIza|[?&](amp;)?key=|staticmap/i.test(url) ? url : null);
+
 async function enrichImages(list) {
+  for (const [site, url] of Object.entries(ogCache)) if (url && !safeImage(url)) ogCache[site] = null;
   let done = 0;
   const CONCURRENCY = 6;
   for (let i = 0; i < list.length; i += CONCURRENCY) {
@@ -461,13 +467,19 @@ async function enrichImages(list) {
         if (!p.imageUrl && p.commons) p.imageUrl = commonsFile(p.commons);
         if (!p.imageUrl && p.wikipedia) p.imageUrl = await wikipediaThumb(p.wikipedia);
         if (!p.imageUrl && p.wdImage) p.imageUrl = p.wdImage;
-        if (!p.imageUrl && p.website && !/(facebook|instagram)\.com/.test(p.website)) {
+        const scrape =
+          p.website &&
+          !/(facebook|instagram)\.com/.test(p.website) &&
+          !GOOGLE_MAPS.test(p.website);
+        if (!p.imageUrl && scrape) {
           if (p.website in ogCache) p.imageUrl = ogCache[p.website];
           else {
-            p.imageUrl = await ogImage(p.website);
+            p.imageUrl = safeImage(await ogImage(p.website));
             ogCache[p.website] = p.imageUrl;
           }
         }
+        p.imageUrl = safeImage(p.imageUrl);
+        if (!p.imageUrl) delete p.imageUrl;
         done++;
       }),
     );
