@@ -295,37 +295,68 @@ header {
   color: var(--muted);
 }
 
-/* the open trek's routes, under its row */
-.route-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 6px 8px 6px 50px;
+.trek-opt-chevron {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--muted);
+  transition: transform 0.15s;
 }
 
-.route-chip {
-  height: 30px;
-  padding: 0 12px;
-  border: 1px solid var(--line-btn);
-  border-radius: 999px;
-  background: var(--card);
+.trek-opt[aria-expanded='true'] .trek-opt-chevron {
+  transform: rotate(180deg);
+}
+
+/* a multi-route trek's routes, expanded under its row */
+.route-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0 6px 50px;
+  padding-left: 8px;
+  border-left: 2px solid color-mix(in srgb, var(--trek-accent) 30%, white);
+}
+
+.route-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
   font: inherit;
-  font-size: 12.5px;
-  font-weight: 500;
   letter-spacing: normal;
+  text-align: left;
   color: var(--ink);
   cursor: pointer;
 }
 
-.route-chip:hover {
+.route-opt:hover {
   background: var(--paper);
 }
 
-.route-chip[aria-pressed='true'] {
+.route-opt[aria-current='true'] {
   border-color: var(--trek-accent);
-  background: color-mix(in srgb, var(--trek-accent) 12%, white);
-  color: var(--trek-accent);
+  background: color-mix(in srgb, var(--trek-accent) 10%, white);
+}
+
+.route-opt-name {
+  font-size: 13.5px;
   font-weight: 600;
+}
+
+.route-opt[aria-current='true'] .route-opt-name {
+  color: var(--trek-accent);
+}
+
+.route-opt-meta {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--meta);
+  font-variant-numeric: tabular-nums;
 }
 
 .header-controls {

@@ -9,7 +9,20 @@ import {
 import { TrailMap } from './components/TrailMap';
 import { ItineraryTable, PrintSheet } from './components/ItineraryTable';
 import { usePlanner } from './store';
-import { emblemUrl, isReversible, routeEnds, TREK_REGIONS, TREKS, type TrekConfig } from './lib/treks';
+import {
+  emblemUrl,
+  isReversible,
+  isTrekLoaded,
+  loadTrekData,
+  routeEnds,
+  trekData,
+  TREK_REGIONS,
+  TREKS,
+  type TrekConfig,
+  type TrekId,
+} from './lib/treks';
+import { pathSegments } from './lib/network';
+import { fmtKm } from './lib/trail';
 import './App.css';
 
 /** A trek's emblem on a tint of its accent color. */
@@ -23,7 +36,9 @@ function Emblem({ trek }: { trek: TrekConfig }) {
 
 /**
  * The header's trek dropdown: treks grouped by region, each with its emblem and
- * tagline, and the open trek's routes as chips under it when it has several.
+ * tagline. Picking a trek with one route opens it; picking one with several
+ * expands its routes, with distance and days, and the page switches only once a
+ * route is picked.
  */
 function TrekPicker() {
   const trek = usePlanner(s => s.trek);
@@ -32,7 +47,11 @@ function TrekPicker() {
   const setRoute = usePlanner(s => s.setRoute);
   const trekError = usePlanner(s => s.trekError);
   const pendingTrek = usePlanner(s => s.pendingTrek);
+  const imperial = usePlanner(s => s.imperial);
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState<TrekId | null>(null); // the trek whose routes show
+  const [picked, setPicked] = useState<{ trek: TrekId; route: string } | null>(null); // for "Try again"
+  const [, setDataArrived] = useState(0); // re-render once an expanded trek's distances can be measured
   const ref = useRef<HTMLSpanElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
   // a picked trek shows at once, with a spinner until its data arrives
@@ -51,17 +70,63 @@ function TrekPicker() {
     };
     document.addEventListener('mousedown', onDown);
     document.addEventListener('keydown', onKey);
-    const current = ref.current?.querySelector<HTMLButtonElement>('.trek-opt[aria-current="true"]');
-    (current ?? ref.current?.querySelector<HTMLButtonElement>('.trek-opt'))?.focus();
     return () => {
       document.removeEventListener('mousedown', onDown);
       document.removeEventListener('keydown', onKey);
     };
   }, [open]);
 
-  // arrow keys move through the treks and route chips in reading order
+  // focus the open route, else the expanded trek's first route, else the open trek
+  useEffect(() => {
+    if (!open) return;
+    const q = (sel: string) => ref.current?.querySelector<HTMLButtonElement>(sel);
+    (q('.route-opt[aria-current="true"]') ?? q('.route-opt') ?? q('.trek-opt[aria-current="true"]') ?? q('.trek-opt'))?.focus();
+  }, [open, expanded]);
+
+  // show a trek's routes; its data downloads meanwhile so each route can show its distance
+  const expand = (id: TrekId | null) => {
+    setExpanded(id);
+    if (id && !isTrekLoaded(id))
+      loadTrekData(id).then(
+        () => setDataArrived(n => n + 1),
+        () => {}, // picking a route retries, and shows the error notice if it fails again
+      );
+  };
+
+  const pickTrek = (t: TrekConfig) => {
+    if (t.routes.length > 1) return expand(expanded === t.id ? null : t.id);
+    void setTrek(t.id);
+    setOpen(false);
+  };
+
+  const pickRoute = (t: TrekConfig, routeId: string) => {
+    setOpen(false);
+    if (t.id === trek) return setRoute(routeId);
+    setPicked({ trek: t.id, route: routeId });
+    // switching treks opens its last-used route; then move to the picked one.
+    // With the data already here both happen in this click, so the page switches once.
+    void setTrek(t.id).then(() => {
+      if (usePlanner.getState().trek === t.id) setRoute(routeId);
+    });
+    if (usePlanner.getState().trek === t.id) setRoute(routeId);
+  };
+
+  /** "69.4 mi · 5 days" for a route, as far as the trek's data allows. */
+  const routeMeta = (t: TrekConfig, routeId: string) => {
+    const days = routeEnds(t, routeId).defaultStops.length - 1;
+    const parts = [];
+    if (isTrekLoaded(t.id)) {
+      const net = trekData(t.id).network;
+      const km = pathSegments(net, routeId, []).reduce((sum, id) => sum + net.segments[id].at(-1)!.cumDistKm, 0);
+      parts.push(fmtKm(km, imperial));
+    }
+    if (days > 0) parts.push(`${days} ${days === 1 ? 'day' : 'days'}`);
+    return parts.join(' · ');
+  };
+
+  // arrow keys move through the treks and routes in reading order
   const onMenuKeyDown = (e: ReactKeyboardEvent) => {
-    const items = [...ref.current!.querySelectorAll<HTMLButtonElement>('.trek-opt, .route-chip')];
+    const items = [...ref.current!.querySelectorAll<HTMLButtonElement>('.trek-opt, .route-opt')];
     const i = items.indexOf(document.activeElement as HTMLButtonElement);
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
@@ -77,7 +142,11 @@ function TrekPicker() {
       <button
         ref={btnRef}
         className="trek-btn"
-        onClick={() => setOpen(o => !o)}
+        onClick={() => {
+          // reopening shows the open trek's routes, if it has several
+          if (!open) expand(TREKS[trek].routes.length > 1 ? trek : null);
+          setOpen(o => !o);
+        }}
         aria-expanded={open}
         aria-controls="trek-menu"
         aria-busy={!!pendingTrek}
@@ -105,7 +174,13 @@ function TrekPicker() {
       {!open && trekError && (
         <span className="trek-error" role="alert">
           <span>Couldn't open the {TREKS[trekError].name}. Check your connection.</span>
-          <button onClick={() => setTrek(trekError)}>Try again</button>
+          <button
+            onClick={() =>
+              picked?.trek === trekError ? pickRoute(TREKS[trekError], picked.route) : setTrek(trekError)
+            }
+          >
+            Try again
+          </button>
           {/* re-picking the open trek clears the error */}
           <button aria-label="Dismiss" onClick={() => setTrek(trek)}>
             ×
@@ -124,32 +199,49 @@ function TrekPicker() {
                   <button
                     className="trek-opt"
                     aria-current={t.id === trek}
+                    aria-expanded={t.routes.length > 1 ? expanded === t.id : undefined}
                     style={{ '--trek-accent': t.accent } as CSSProperties}
-                    onClick={() => {
-                      void setTrek(t.id);
-                      setOpen(false);
-                    }}
+                    onClick={() => pickTrek(t)}
                   >
                     <Emblem trek={t} />
                     <span className="trek-opt-text">
                       <span className="trek-opt-name">{t.name}</span>
                       <span className="trek-opt-sub">{t.tagline}</span>
                     </span>
+                    {t.routes.length > 1 && (
+                      <svg
+                        className="trek-opt-chevron"
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    )}
                   </button>
-                  {t.id === trek && t.routes.length > 1 && (
-                    <span className="route-chips" role="group" aria-label={`${t.name} routes`}>
+                  {expanded === t.id && (
+                    <span
+                      className="route-opts"
+                      role="group"
+                      aria-label={`${t.name} routes`}
+                      style={{ '--trek-accent': t.accent } as CSSProperties}
+                    >
                       {t.routes.map(r => (
                         <button
                           key={r.id}
-                          className="route-chip"
-                          aria-pressed={r.id === route}
+                          className="route-opt"
+                          aria-current={t.id === trek && r.id === route}
                           title={`${routeEnds(t, r.id).from} to ${routeEnds(t, r.id).to}`}
-                          onClick={() => {
-                            setRoute(r.id);
-                            setOpen(false);
-                          }}
+                          onClick={() => pickRoute(t, r.id)}
                         >
-                          {r.name}
+                          <span className="route-opt-name">{r.name}</span>
+                          <span className="route-opt-meta">{routeMeta(t, r.id)}</span>
                         </button>
                       ))}
                     </span>
