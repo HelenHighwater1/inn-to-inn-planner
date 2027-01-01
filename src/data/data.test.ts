@@ -139,6 +139,20 @@ for (const trek of TREK_LIST) {
       }
     });
 
+    it('places each POI where its segment index says, as far from the line as recorded', () => {
+      // catches a network.json rebuilt without regenerating pois.json: the saved
+      // indices then point at other places on the moved segments
+      for (const p of poiData) {
+        const pts = net.segments[p.seg];
+        const i = Math.min(Math.floor(p.segIdx), pts.length - 2);
+        const t = p.segIdx - i;
+        const at = { lat: pts[i].lat + (pts[i + 1].lat - pts[i].lat) * t, lon: pts[i].lon + (pts[i + 1].lon - pts[i].lon) * t };
+        // fetch-pois measures on a flat projection, which drifts with distance
+        const slackM = Math.max(60, p.distToTrailM * 0.1);
+        expect(Math.abs(groundKm(at, p) * 1000 - p.distToTrailM), `${p.id} ${p.name}`).toBeLessThan(slackM);
+      }
+    });
+
     it('has well-formed detour geometry when present', () => {
       for (const p of poiData) {
         if (!p.detour) continue;
