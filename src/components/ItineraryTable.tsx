@@ -446,20 +446,6 @@ export function ItineraryTable() {
             </div>
           );
         })}
-        <footer className="site-footer">
-          <a href="/terms.html" target="_blank">
-            Terms
-          </a>
-          <a href="/privacy.html" target="_blank">
-            Privacy
-          </a>
-          {/* CC BY-SA 4.0 credit for the albergue register's data */}
-          {activeTrek().xuntaAlbergues && (
-            <a href="https://abertos.xunta.gal/" target="_blank" rel="noopener">
-              Albergues: Xunta de Galicia
-            </a>
-          )}
-        </footer>
       </div>
     </>
   );

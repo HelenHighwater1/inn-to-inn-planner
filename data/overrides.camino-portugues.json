@@ -1,0 +1,19 @@
+{
+  "exclude": {},
+  "edit": {
+    "n2986300166": {
+      "name": "Porto",
+      "reason": "OSM's name:gl (\"O Porto\") is the Galician name; in Portugal the trek shows the Portuguese one"
+    }
+  },
+  "add": [
+    {
+      "name": "Oia",
+      "kind": "town",
+      "subtype": "village",
+      "lat": 42.0017,
+      "lon": -8.8745,
+      "reason": "the Coastal route's official stage town, at Oia's monastery; OSM maps the village there as O Arrabal"
+    }
+  ]
+}
