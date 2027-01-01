@@ -882,20 +882,22 @@ export function TrailMap() {
   };
   const hideTip = (layer: PoiLayer) => setTip(t => (t && t.layer === layer && !t.pinned ? null : t));
 
-  // a pinned hint closes on a tap elsewhere or Escape
+  // Escape closes any hint; a pinned one also closes on a tap elsewhere
+  const tipShown = !!tip;
+  const tipPinned = !!tip?.pinned;
   useEffect(() => {
-    if (!tip?.pinned) return;
-    const close = (e: Event) => {
-      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !(e.target as Element).closest?.('.chip-info'))
-        setTip(null);
+    if (!tipShown) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setTip(null);
+    const onDown = (e: PointerEvent) => {
+      if (tipPinned && !(e.target as Element).closest?.('.chip-info')) setTip(null);
     };
-    document.addEventListener('pointerdown', close);
-    document.addEventListener('keydown', close);
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown);
     return () => {
-      document.removeEventListener('pointerdown', close);
-      document.removeEventListener('keydown', close);
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onDown);
     };
-  }, [tip?.pinned]);
+  }, [tipShown, tipPinned]);
   const fitTrail = (duration = 700) =>
     mapRef.current?.fitBounds(trailBounds(), { padding: 50, duration });
 
