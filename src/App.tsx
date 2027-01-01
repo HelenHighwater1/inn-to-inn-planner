@@ -76,11 +76,19 @@ function TrekPicker() {
     };
   }, [open]);
 
-  // focus the open route, else the expanded trek's first route, else the open trek
+  const focusFirst = (...selectors: string[]) => {
+    for (const sel of selectors) {
+      const el = ref.current?.querySelector<HTMLButtonElement>(sel);
+      if (el) return el.focus();
+    }
+  };
+  // on opening, focus the open route, else the open trek
   useEffect(() => {
-    if (!open) return;
-    const q = (sel: string) => ref.current?.querySelector<HTMLButtonElement>(sel);
-    (q('.route-opt[aria-current="true"]') ?? q('.route-opt') ?? q('.trek-opt[aria-current="true"]') ?? q('.trek-opt'))?.focus();
+    if (open) focusFirst('.route-opt[aria-current="true"]', '.trek-opt[aria-current="true"]', '.trek-opt');
+  }, [open]);
+  // on expanding a trek, focus its routes; collapsing leaves focus on the trek's row
+  useEffect(() => {
+    if (open && expanded) focusFirst('.route-opt[aria-current="true"]', '.route-opt');
   }, [open, expanded]);
 
   // show a trek's routes; its data downloads meanwhile so each route can show its distance
@@ -101,7 +109,10 @@ function TrekPicker() {
 
   const pickRoute = (t: TrekConfig, routeId: string) => {
     setOpen(false);
-    if (t.id === trek) return setRoute(routeId);
+    if (t.id === trek) {
+      if (pendingTrek) void setTrek(trek); // re-picking the open trek cancels a trek still downloading
+      return setRoute(routeId);
+    }
     setPicked({ trek: t.id, route: routeId });
     // switching treks opens its last-used route; then move to the picked one.
     // With the data already here both happen in this click, so the page switches once.
