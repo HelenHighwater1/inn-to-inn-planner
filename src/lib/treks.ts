@@ -44,8 +44,9 @@ export interface TrekConfig {
   poiMaxDistM?: Partial<Record<Poi['kind'], number>>; // how far off-trail a kind may be (default 2500 m, distilleries 5000 m)
   poiKinds: Poi['kind'][]; // which POI layers the trail has
   xuntaAlbergues?: boolean; // fetch-pois merges Galicia's official albergue register
-  // lodging split into a primary filter (these subtypes, under this label) and "Other lodging"
-  primaryLodging?: { label: string; subtypes: string[] };
+  // lodging split into a primary filter (these subtypes, under this label) and "Other lodging";
+  // the hints explain each filter in a tooltip on its map chip
+  primaryLodging?: { label: string; subtypes: string[]; hint?: string; otherHint?: string };
 }
 
 export type TrekId = string;

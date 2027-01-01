@@ -494,6 +494,46 @@ aside {
   color: var(--ink);
 }
 
+/* the info button after a chip that has a hint, and the hint itself */
+.chip-info {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 34px;
+  margin-left: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.chip-info:hover,
+.chip-info[aria-expanded='true'] {
+  color: var(--forest);
+  background: var(--moss-tint);
+}
+
+.chip-tip {
+  position: absolute;
+  top: 74px;
+  z-index: 3;
+  width: 260px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fbf9f4;
+  font-size: 12.5px;
+  line-height: 1.4;
+  box-shadow: var(--shadow-float);
+  pointer-events: none;
+}
+
+.chip-tip[hidden] {
+  display: none;
+}
+
 .swatch {
   display: inline-block;
   flex-shrink: 0;
@@ -1533,6 +1573,16 @@ aside {
     height: 40px;
     padding: 0 9px;
     gap: 6px;
+  }
+
+  .chip-info {
+    flex-shrink: 0;
+    width: 34px;
+    height: 40px;
+  }
+
+  .chip-tip {
+    top: 72px;
   }
 
   .map-zoom {
