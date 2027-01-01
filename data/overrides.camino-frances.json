@@ -1,0 +1,86 @@
+{
+  "exclude": {},
+  "edit": {
+    "n2716300185": {
+      "website": null,
+      "imageUrl": null,
+      "reason": "gureetxea.net now serves an online casino page"
+    },
+    "n8649038485": {
+      "website": null,
+      "imageUrl": null,
+      "reason": "itadaki947.com now serves a lottery gambling page"
+    },
+    "n9301157505": {
+      "website": null,
+      "imageUrl": null,
+      "reason": "cervezaswolfram.com now serves an unlicensed-casino ranking page"
+    },
+    "n590068547": {
+      "website": null,
+      "reason": "castrillomotadejudios.eu returns an error page"
+    },
+    "n194560303": {
+      "name": "Villafranca del Bierzo",
+      "reason": "OSM's name:gl (\"Vilafranca\"); outside Galicia the trek shows the local name"
+    },
+    "n252274098": {
+      "name": "Roncesvalles",
+      "reason": "OSM's name:gl (\"Roncesvales\") and bilingual name (\"Orreaga / Roncesvalles\"); the trek uses the Spanish name walkers know"
+    },
+    "n349247999": {
+      "name": "Vega de Valcarce",
+      "reason": "OSM's name:gl (\"A Veiga de Valcarce\"); outside Galicia the trek shows the local name"
+    },
+    "n349248123": {
+      "name": "Camponaraya",
+      "reason": "OSM's name:gl (\"Camponaraia\"); outside Galicia the trek shows the local name"
+    },
+    "w570455826": {
+      "name": "Parador de Villafranca del Bierzo",
+      "reason": "OSM's name:gl; outside Galicia the trek shows the local name"
+    }
+  },
+  "add": [
+    {
+      "name": "Larrasoaña",
+      "kind": "town",
+      "subtype": "village",
+      "lat": 42.9019,
+      "lon": -1.5419,
+      "reason": "a stage town of the Xunta's official Camino Francés guide; OSM maps it as a hamlet, which the Camino treks leave out"
+    },
+    {
+      "name": "San Juan de Ortega",
+      "kind": "town",
+      "subtype": "village",
+      "lat": 42.3753,
+      "lon": -3.4362,
+      "reason": "a stage town of the Xunta's official Camino Francés guide; OSM maps it as a hamlet, which the Camino treks leave out"
+    },
+    {
+      "name": "San Martín del Camino",
+      "kind": "town",
+      "subtype": "village",
+      "lat": 42.4951,
+      "lon": -5.8094,
+      "reason": "a stage town of the Xunta's official Camino Francés guide; OSM maps it as a hamlet, which the Camino treks leave out"
+    },
+    {
+      "name": "Rabanal del Camino",
+      "kind": "town",
+      "subtype": "village",
+      "lat": 42.4817,
+      "lon": -6.2843,
+      "reason": "a stage town of the Xunta's official Camino Francés guide; OSM maps it as a hamlet, which the Camino treks leave out"
+    },
+    {
+      "name": "O Cebreiro",
+      "kind": "town",
+      "subtype": "village",
+      "lat": 42.7079,
+      "lon": -7.0425,
+      "reason": "a stage town of the Xunta's official Camino Francés guide; OSM maps it as a hamlet, which the Camino treks leave out"
+    }
+  ]
+}

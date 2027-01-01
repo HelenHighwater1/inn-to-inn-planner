@@ -1,0 +1,96 @@
+{
+  "id": "camino-frances",
+  "name": "Camino Francés",
+  "region": "Camino de Santiago",
+  "tagline": "Over the Pyrenees and across Spain",
+  "emblem": "gourd",
+  "accent": "#9A4A2A",
+  "country": ["FR", "ES"],
+  "language": "gl",
+  "units": "imperial",
+  "from": "Saint-Jean-Pied-de-Port",
+  "to": "Santiago de Compostela",
+  "direction": { "forward": "To Santiago", "reverse": "From Santiago" },
+  "reversible": false,
+  "defaultStops": [
+    "Saint-Jean-Pied-de-Port",
+    "Roncesvalles",
+    "Larrasoaña",
+    "Pamplona / Iruña",
+    "Puente la Reina / Gares",
+    "Estella-Lizarra",
+    "Los Arcos",
+    "Logroño",
+    "Nájera",
+    "Santo Domingo de la Calzada",
+    "Belorado",
+    "San Juan de Ortega",
+    "Burgos",
+    "Castrojeriz",
+    "Frómista",
+    "Carrión de los Condes",
+    "Sahagún",
+    "El Burgo Ranero",
+    "León",
+    "San Martín del Camino",
+    "Astorga",
+    "Rabanal del Camino",
+    "Ponferrada",
+    "Villafranca del Bierzo",
+    "O Cebreiro",
+    "Triacastela",
+    "Sarria",
+    "Portomarín",
+    "Palas de Rei",
+    "Melide",
+    "Arzúa",
+    "O Pedrouzo",
+    "Santiago de Compostela"
+  ],
+  "routes": [
+    {
+      "id": "sjpdp",
+      "name": "From Saint-Jean-Pied-de-Port",
+      "relation": 2163573,
+      "start": { "lat": 43.1636, "lon": -1.2373 }
+    },
+    {
+      "id": "sarria",
+      "name": "From Sarria",
+      "startOn": "sjpdp",
+      "start": { "lat": 42.7781, "lon": -7.4146 },
+      "from": "Sarria",
+      "defaultStops": ["Sarria", "Portomarín", "Palas de Rei", "Melide", "Arzúa", "O Pedrouzo", "Santiago de Compostela"]
+    }
+  ],
+  "variants": [
+    {
+      "id": "valcarlos",
+      "name": "Valcarlos",
+      "relation": 4625660,
+      "ways": [35264864, 75090469, 70164037, 67263134, 35264867, 1382963325, 262606090, 945150652]
+    },
+    {
+      "id": "samos",
+      "name": "Samos",
+      "relation": 1844694,
+      "near": { "lat": 42.7316, "lon": -7.3262 },
+      "excludeWays": [
+        218917942, 218923002, 218923006, 141866983, 218923008, 219020190, 520422577, 141866966,
+        219020189, 219020173, 219020176, 1026859362, 219020177, 219020182, 219020192, 219020193
+      ]
+    }
+  ],
+  "lodging": ["hotel", "guest_house", "hostel", "bed_and_breakfast", "camp_site"],
+  "xuntaAlbergues": true,
+  "cylAlbergues": true,
+  "primaryLodging": {
+    "label": "Albergues",
+    "subtypes": ["albergue", "hostel"],
+    "hint": "Pilgrim hostels, usually dorm beds at low prices. Many require a pilgrim credential.",
+    "otherHint": "Hotels, hostales, B&Bs and guest houses, open to anyone."
+  },
+  "placeTypes": ["city", "town", "village"],
+  "poiMaxDistM": { "food": 500 },
+  "poiKinds": ["accommodation", "food", "town"]
+}

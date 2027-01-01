@@ -1,0 +1,3553 @@
+{
+ "source": "https://datosabiertos.jcyl.es/web/jcyl/risp/es/turismo/albergues_turisticos/1284211830763.csv",
+ "licence": "CC BY 4.0, Junta de Castilla y León",
+ "albergues": [
+  {
+   "id": "09-000002",
+   "name": "Albergue Municipal de Oña",
+   "pilgrim": false,
+   "beds": 20,
+   "phone": "606835966",
+   "locality": "Oña",
+   "municipality": "Oña"
+  },
+  {
+   "id": "09-000003",
+   "name": "El Peregrino",
+   "pilgrim": true,
+   "beds": 48,
+   "phone": "661580882",
+   "locality": "Atapuerca",
+   "municipality": "Atapuerca"
+  },
+  {
+   "id": "09-000004",
+   "name": "Albergue Municipal de San Juan",
+   "pilgrim": true,
+   "beds": 18,
+   "lat": 42.3130261,
+   "lon": -4.0459381,
+   "phone": "635637327",
+   "locality": "Hontanas",
+   "municipality": "Hontanas"
+  },
+  {
+   "id": "09-000005",
+   "name": "El Puntido",
+   "pilgrim": true,
+   "beds": 50,
+   "lat": 42.312787,
+   "lon": -4.0441,
+   "phone": "947378597",
+   "locality": "Hontanas",
+   "municipality": "Hontanas"
+  },
+  {
+   "id": "09-000006",
+   "name": "El Molino",
+   "pilgrim": false,
+   "beds": 93,
+   "phone": "947421807",
+   "locality": "Arlanzon",
+   "municipality": "Arlanzón"
+  },
+  {
+   "id": "09-000007",
+   "name": "El Tren Minero",
+   "pilgrim": false,
+   "beds": 56,
+   "phone": "947421807",
+   "locality": "Arlanzon",
+   "municipality": "Arlanzón"
+  },
+  {
+   "id": "09-000011",
+   "name": "Albergue de Cornejo",
+   "pilgrim": false,
+   "beds": 44,
+   "phone": "687513153",
+   "locality": "Cornejo",
+   "municipality": "Merindad de Sotoscueva"
+  },
+  {
+   "id": "09-000012",
+   "name": "Molino Solacuesta",
+   "pilgrim": false,
+   "beds": 20,
+   "phone": "658014049",
+   "locality": "Lerma",
+   "municipality": "Lerma"
+  },
+  {
+   "id": "09-000013",
+   "name": "Albergue Tubilla del Lago",
+   "pilgrim": false,
+   "beds": 20,
+   "phone": "643215455",
+   "locality": "Tubilla del Lago",
+   "municipality": "Tubilla del Lago"
+  },
+  {
+   "id": "09-000015",
+   "name": "Arte y Natura Valdivielso",
+   "pilgrim": false,
+   "beds": 26,
+   "phone": "947303200",
+   "locality": "Quintana de Valdivielso",
+   "municipality": "Merindad de Valdivielso"
+  },
+  {
+   "id": "05-000001",
+   "name": "La Casa del Maestro",
+   "pilgrim": false,
+   "beds": 12,
+   "phone": "920269038",
+   "locality": "Gotarrendura",
+   "municipality": "Gotarrendura"
+  },
+  {
+   "id": "34-000001",
+   "name": "Albergue Laganares",
+   "pilgrim": true,
+   "beds": 20,
+   "lat": 42.363445,
+   "lon": -4.951933,
+   "phone": "979188142",
+   "locality": "San Nicolas del Real Camino",
+   "municipality": "Moratinos"
+  },
+  {
+   "id": "34-000003",
+   "name": "\"Estrella del Camino\"",
+   "pilgrim": true,
+   "beds": 32,
+   "lat": 42.269601,
+   "lon": -4.404381,
+   "phone": "979810053",
+   "locality": "Fromista",
+   "municipality": "Frómista"
+  },
+  {
+   "id": "34-000004",
+   "name": "\"Complejo Turístico el Valle\"",
+   "pilgrim": false,
+   "beds": 124,
+   "lat": 42.541521,
+   "lon": -4.735612,
+   "phone": "979892026",
+   "locality": "Saldaña",
+   "municipality": "Saldaña"
+  },
+  {
+   "id": "34-000005",
+   "name": "Albergue la Mochila",
+   "pilgrim": true,
+   "beds": 26,
+   "phone": "979151781",
+   "locality": "Itero de la Vega",
+   "municipality": "Itero de la Vega"
+  },
+  {
+   "id": "34-000006",
+   "name": "\"El Palomar\"",
+   "pilgrim": true,
+   "beds": 45,
+   "phone": "642899234",
+   "locality": "Ledigos",
+   "municipality": "Ledigos"
+  },
+  {
+   "id": "34-000007",
+   "name": "\"Los Templarios\"",
+   "pilgrim": true,
+   "beds": 51,
+   "phone": "979065968",
+   "locality": "Terradillos de los Templarios",
+   "municipality": "Lagartos"
+  },
+  {
+   "id": "34-000008",
+   "name": "\"En el Camino\"",
+   "pilgrim": true,
+   "beds": 62,
+   "phone": "979810284",
+   "locality": "Boadilla del Camino",
+   "municipality": "Boadilla del Camino"
+  },
+  {
+   "id": "37-000001",
+   "name": "Buenaesperanza",
+   "pilgrim": false,
+   "beds": 39,
+   "phone": "923170185",
+   "locality": "Morille",
+   "municipality": "Morille"
+  },
+  {
+   "id": "37-000002",
+   "name": "Vallejera",
+   "pilgrim": false,
+   "beds": 20,
+   "phone": "923423363",
+   "locality": "Vallejera de Riofrio",
+   "municipality": "Vallejera de Riofrío"
+  },
+  {
+   "id": "37-000004",
+   "name": "Alba-soraya",
+   "pilgrim": true,
+   "beds": 28,
+   "phone": "646410643",
+   "locality": "Calzada de Bejar (La)",
+   "municipality": "Calzada de Béjar (La)"
+  },
+  {
+   "id": "24-000001",
+   "name": "Don Antonino y Doña Cinia",
+   "pilgrim": true,
+   "beds": 40,
+   "lat": 42.578986,
+   "lon": -5.641629,
+   "phone": "987302800",
+   "locality": "Virgen del Camino (La)",
+   "municipality": "Valverde de la Virgen"
+  },
+  {
+   "id": "09-000016",
+   "name": "Liberanos Domine",
+   "pilgrim": true,
+   "beds": 24,
+   "lat": 42.33982,
+   "lon": -3.83536,
+   "phone": "695116901",
+   "locality": "Rabe de las Calzadas",
+   "municipality": "Rabé de las Calzadas"
+  },
+  {
+   "id": "09-000017",
+   "name": "Albergue Municipal de Peregrinos",
+   "pilgrim": true,
+   "beds": 36,
+   "phone": "643954776",
+   "locality": "Ages",
+   "municipality": "Arlanzón"
+  },
+  {
+   "id": "24-000002",
+   "name": "Campelin",
+   "pilgrim": false,
+   "beds": 52,
+   "phone": "660322167",
+   "locality": "Ocero",
+   "municipality": "Sancedo"
+  },
+  {
+   "id": "24-000005",
+   "name": "Albergue de Vegacervera \"El Chalten\"",
+   "pilgrim": false,
+   "beds": 100,
+   "phone": "987591376",
+   "locality": "Vegacervera",
+   "municipality": "Vegacervera"
+  },
+  {
+   "id": "24-000006",
+   "name": "Serrilla",
+   "pilgrim": false,
+   "beds": 48,
+   "phone": "987578384",
+   "locality": "Serrilla",
+   "municipality": "Matallana de Torío"
+  },
+  {
+   "id": "24-000007",
+   "name": "El Bosque de los Sueños",
+   "pilgrim": false,
+   "beds": 120,
+   "lat": 42.6237379,
+   "lon": -6.573058,
+   "phone": "661502582",
+   "locality": "Cubillos del Sil",
+   "municipality": "Cubillos del Sil"
+  },
+  {
+   "id": "24-000008",
+   "name": "Tio Pepe",
+   "pilgrim": true,
+   "beds": 26,
+   "phone": "636794889",
+   "locality": "Villar de Mazarife",
+   "municipality": "Chozas de Abajo"
+  },
+  {
+   "id": "24-000010",
+   "name": "Albergue Municipal Trabadelo",
+   "pilgrim": true,
+   "beds": 26,
+   "phone": "987425771",
+   "locality": "Trabadelo",
+   "municipality": "Trabadelo"
+  },
+  {
+   "id": "24-000011",
+   "name": "Las Aguedas",
+   "pilgrim": false,
+   "beds": 40,
+   "phone": "987691234",
+   "locality": "Murias de Rechivaldo",
+   "municipality": "Astorga"
+  },
+  {
+   "id": "24-000012",
+   "name": "San Antonio de Padua",
+   "pilgrim": true,
+   "beds": 54,
+   "phone": "987390192",
+   "locality": "Villar de Mazarife",
+   "municipality": "Chozas de Abajo"
+  },
+  {
+   "id": "24-000020",
+   "name": "Santa Catalina",
+   "pilgrim": false,
+   "beds": 72,
+   "phone": "987741212",
+   "locality": "Vecilla de Curueño (La)",
+   "municipality": "Vecilla (La)"
+  },
+  {
+   "id": "24-000022",
+   "name": "La Laguna",
+   "pilgrim": true,
+   "beds": 29,
+   "phone": "987330094",
+   "locality": "Burgo Ranero (El)",
+   "municipality": "Burgo Ranero (El)"
+  },
+  {
+   "id": "24-000028",
+   "name": "Naturocio Valle de Arbas",
+   "pilgrim": false,
+   "beds": 34,
+   "phone": "629331738",
+   "locality": "Cubillas de Arbas",
+   "municipality": "Villamanín"
+  },
+  {
+   "id": "47-000002",
+   "name": "La Casa del Maestro",
+   "pilgrim": true,
+   "beds": 17,
+   "phone": "983593000",
+   "locality": "Ciguñuela",
+   "municipality": "Ciguñuela"
+  },
+  {
+   "id": "47-000003",
+   "name": "Albergue Rural de Puras",
+   "pilgrim": false,
+   "beds": 55,
+   "phone": "983626008",
+   "locality": "Puras",
+   "municipality": "Puras"
+  },
+  {
+   "id": "47-000004",
+   "name": "Las Cortas de Blas",
+   "pilgrim": false,
+   "beds": 62,
+   "lat": 41.801401,
+   "lon": -4.831353,
+   "phone": "983104000",
+   "locality": "Villalba de los Alcores",
+   "municipality": "Villalba de los Alcores"
+  },
+  {
+   "id": "47-000005",
+   "name": "Albergue Santa Clara",
+   "pilgrim": true,
+   "beds": 26,
+   "phone": "983701446",
+   "locality": "Medina de Rioseco",
+   "municipality": "Medina de Rioseco"
+  },
+  {
+   "id": "40-000001",
+   "name": "Serrano Ii",
+   "pilgrim": false,
+   "beds": 58,
+   "lat": 41.204659,
+   "lon": -3.470871,
+   "phone": "921551113",
+   "locality": "Pinilla (La)",
+   "municipality": "Cerezo de Arriba"
+  },
+  {
+   "id": "40-000002",
+   "name": "Puerta del Campo",
+   "pilgrim": false,
+   "beds": 348,
+   "phone": "921471861",
+   "locality": "San Ildefonso O la Granja",
+   "municipality": "Real Sitio de San Ildefonso"
+  },
+  {
+   "id": "05-000002",
+   "name": "Granja Escuela Casavieja",
+   "pilgrim": false,
+   "beds": 190,
+   "phone": "918678522",
+   "locality": "Casavieja",
+   "municipality": "Casavieja"
+  },
+  {
+   "id": "05-000003",
+   "name": "Valle de la Salud",
+   "pilgrim": false,
+   "phone": "918666460",
+   "locality": "Piedralaves",
+   "municipality": "Piedralaves"
+  },
+  {
+   "id": "24-000029",
+   "name": "Albergue Municipal de la Ercina",
+   "pilgrim": false,
+   "beds": 20,
+   "phone": "648035831",
+   "locality": "Ercina (La)",
+   "municipality": "Ercina (La)"
+  },
+  {
+   "id": "09-000024",
+   "name": "El Pajar de Agés",
+   "pilgrim": true,
+   "beds": 30,
+   "lat": 42.369785,
+   "lon": -3.478943,
+   "phone": "686273322",
+   "locality": "Ages",
+   "municipality": "Arlanzón"
+  },
+  {
+   "id": "24-000030",
+   "name": "El Soto",
+   "pilgrim": false,
+   "beds": 80,
+   "phone": "987735474",
+   "locality": "Boñar",
+   "municipality": "Boñar"
+  },
+  {
+   "id": "40-000003",
+   "name": "Balcon del Val",
+   "pilgrim": false,
+   "beds": 71,
+   "phone": "921557390",
+   "locality": "Cerezo de Abajo",
+   "municipality": "Cerezo de Abajo"
+  },
+  {
+   "id": "49-000004",
+   "name": "\"Virgen de la Carballeda\"",
+   "pilgrim": true,
+   "beds": 28,
+   "lat": 42.00628,
+   "lon": -6.227384,
+   "phone": "606383753",
+   "locality": "Rionegro del Puente",
+   "municipality": "Rionegro del Puente"
+  },
+  {
+   "id": "40-000004",
+   "name": "Areva Valsain",
+   "pilgrim": false,
+   "beds": 30,
+   "phone": "921434472",
+   "locality": "Pradera de Navalhorno (La)",
+   "municipality": "Real Sitio de San Ildefonso"
+  },
+  {
+   "id": "24-000031",
+   "name": "Crispeta",
+   "pilgrim": true,
+   "beds": 30,
+   "phone": "987566529",
+   "locality": "Trabadelo",
+   "municipality": "Trabadelo"
+  },
+  {
+   "id": "24-000032",
+   "name": "El Peregrino",
+   "pilgrim": true,
+   "beds": 26,
+   "lat": 42.660083,
+   "lon": -6.917824,
+   "phone": "987543197",
+   "locality": "Portela de Valcarce (La)",
+   "municipality": "Vega de Valcarce"
+  },
+  {
+   "id": "49-000007",
+   "name": "Casa Cerviño",
+   "pilgrim": true,
+   "beds": 20,
+   "phone": "686024213",
+   "locality": "Requejo",
+   "municipality": "Requejo"
+  },
+  {
+   "id": "24-000033",
+   "name": "Vieira",
+   "pilgrim": true,
+   "beds": 44,
+   "phone": "665388164",
+   "locality": "San Martin del Camino",
+   "municipality": "Santa Marina del Rey"
+  },
+  {
+   "id": "09-000028",
+   "name": "Fagus",
+   "pilgrim": true,
+   "beds": 22,
+   "lat": 42.369694,
+   "lon": -3.478236,
+   "phone": "647312996",
+   "locality": "Ages",
+   "municipality": "Arlanzón"
+  },
+  {
+   "id": "40-000006",
+   "name": "La Casona del Prado",
+   "pilgrim": false,
+   "beds": 158,
+   "phone": "914012502",
+   "locality": "Riaza",
+   "municipality": "Riaza"
+  },
+  {
+   "id": "09-000029",
+   "name": "Santa Brígida",
+   "pilgrim": true,
+   "beds": 14,
+   "phone": "628927317",
+   "locality": "Hontanas",
+   "municipality": "Hontanas"
+  },
+  {
+   "id": "24-000034",
+   "name": "El Diablo de la Peña",
+   "pilgrim": false,
+   "beds": 33,
+   "phone": "987740562",
+   "locality": "Cain de Valdeon",
+   "municipality": "Posada de Valdeón"
+  },
+  {
+   "id": "40-000007",
+   "name": "Granja Escuela la Universal",
+   "pilgrim": false,
+   "beds": 70,
+   "phone": "921404298",
+   "locality": "Santo Domingo de Piron",
+   "municipality": "Santo Domingo de Pirón"
+  },
+  {
+   "id": "05-000005",
+   "name": "Casa Natal de Santa Teresa",
+   "pilgrim": false,
+   "beds": 47,
+   "phone": "920211030",
+   "locality": "Avila",
+   "municipality": "Ávila"
+  },
+  {
+   "id": "24-000037",
+   "name": "El Labriego",
+   "pilgrim": false,
+   "beds": 19,
+   "phone": "622646136",
+   "locality": "Sahagun",
+   "municipality": "Sahagún"
+  },
+  {
+   "id": "47-000006",
+   "name": "Centro Interpretacion Naturaleza Matallana",
+   "pilgrim": false,
+   "beds": 37,
+   "lat": 41.900915,
+   "lon": -4.864713,
+   "phone": "983721599",
+   "locality": "Villalba de los Alcores",
+   "municipality": "Villalba de los Alcores"
+  },
+  {
+   "id": "24-000039",
+   "name": "Via Trajana",
+   "pilgrim": true,
+   "beds": 20,
+   "phone": "987337610",
+   "locality": "Calzadilla de los Hermanillos",
+   "municipality": "Burgo Ranero (El)"
+  },
+  {
+   "id": "37-000008",
+   "name": "Albergue Turistico los Mesones",
+   "pilgrim": false,
+   "beds": 16,
+   "phone": "923570015",
+   "locality": "Ledesma",
+   "municipality": "Ledesma"
+  },
+  {
+   "id": "49-000017",
+   "name": "Albergue \"Casa Luz\"",
+   "pilgrim": true,
+   "beds": 32,
+   "lat": 42.05444,
+   "lon": -6.629604,
+   "phone": "980620268",
+   "locality": "Puebla de Sanabria",
+   "municipality": "Puebla de Sanabria"
+  },
+  {
+   "id": "47-000007",
+   "name": "Albergue del Canal de Castilla",
+   "pilgrim": true,
+   "beds": 50,
+   "phone": "983701923",
+   "locality": "Medina de Rioseco",
+   "municipality": "Medina de Rioseco"
+  },
+  {
+   "id": "24-000040",
+   "name": "Albergue de Sabero",
+   "pilgrim": false,
+   "beds": 52,
+   "phone": "686207899",
+   "locality": "Sabero",
+   "municipality": "Sabero"
+  },
+  {
+   "id": "42-000001",
+   "name": "Cañada Real",
+   "pilgrim": false,
+   "beds": 60,
+   "phone": "975373297",
+   "locality": "Abejar",
+   "municipality": "Abejar"
+  },
+  {
+   "id": "24-000041",
+   "name": "Albergue Villares de Orbigo",
+   "pilgrim": false,
+   "beds": 26,
+   "phone": "987132935",
+   "locality": "Villares de Orbigo",
+   "municipality": "Villares de Órbigo"
+  },
+  {
+   "id": "34-000011",
+   "name": "Don Camino",
+   "pilgrim": true,
+   "beds": 22,
+   "phone": "979888163",
+   "locality": "Villalcazar de Sirga",
+   "municipality": "Villalcázar de Sirga"
+  },
+  {
+   "id": "24-000042",
+   "name": "Portilla",
+   "pilgrim": false,
+   "beds": 18,
+   "phone": "987740473",
+   "locality": "Portilla de la Reina",
+   "municipality": "Boca de Huérgano"
+  },
+  {
+   "id": "24-000043",
+   "name": "Ubaldo Nieto de Alba",
+   "pilgrim": false,
+   "beds": 36,
+   "phone": "608888211",
+   "locality": "Carracedo del Monasterio",
+   "municipality": "Carracedelo"
+  },
+  {
+   "id": "34-000018",
+   "name": "Albergue Amanecer",
+   "pilgrim": true,
+   "phone": "695020389",
+   "locality": "Villarmentero de Campos",
+   "municipality": "Villarmentero de Campos"
+  },
+  {
+   "id": "42-000002",
+   "name": "Albergue de Yanguas",
+   "pilgrim": false,
+   "beds": 26,
+   "phone": "698259212",
+   "locality": "Yanguas",
+   "municipality": "Yanguas"
+  },
+  {
+   "id": "37-000009",
+   "name": "Revolutum Hostel",
+   "pilgrim": false,
+   "beds": 48,
+   "phone": "923217656",
+   "locality": "Salamanca",
+   "municipality": "Salamanca"
+  },
+  {
+   "id": "37-000010",
+   "name": "La Cabañuela",
+   "pilgrim": false,
+   "beds": 24,
+   "phone": "669891129",
+   "locality": "Monleras",
+   "municipality": "Monleras"
+  },
+  {
+   "id": "47-000008",
+   "name": "Bocigas Activo",
+   "pilgrim": false,
+   "beds": 110,
+   "phone": "983626061",
+   "locality": "Bocigas",
+   "municipality": "Bocigas"
+  },
+  {
+   "id": "34-000017",
+   "name": "Tierra de Campos",
+   "pilgrim": false,
+   "beds": 28,
+   "phone": "610 505 860",
+   "locality": "Fuentes de Nava",
+   "municipality": "Fuentes de Nava"
+  },
+  {
+   "id": "09-000038",
+   "name": "Molino de Butrera",
+   "pilgrim": false,
+   "beds": 44,
+   "phone": "947131168",
+   "locality": "Butrera",
+   "municipality": "Merindad de Sotoscueva"
+  },
+  {
+   "id": "05-000007",
+   "name": "Fuente Alberche",
+   "pilgrim": false,
+   "beds": 80,
+   "phone": "920296227",
+   "locality": "San Martin de la Vega del Alberche",
+   "municipality": "San Martín de la Vega del Alberche"
+  },
+  {
+   "id": "34-000019",
+   "name": "Hospital San Bruno",
+   "pilgrim": true,
+   "beds": 17,
+   "phone": "979061465",
+   "locality": "Moratinos",
+   "municipality": "Moratinos"
+  },
+  {
+   "id": "24-000048",
+   "name": "Albergue Verde",
+   "pilgrim": true,
+   "beds": 28,
+   "phone": "689927926",
+   "locality": "Hospital de Orbigo",
+   "municipality": "Hospital de Órbigo"
+  },
+  {
+   "id": "49-000022",
+   "name": "Albergue \"Las Eras\"",
+   "pilgrim": true,
+   "beds": 14,
+   "phone": "980640073",
+   "locality": "Barcial del Barco",
+   "municipality": "Barcial del Barco"
+  },
+  {
+   "id": "24-000049",
+   "name": "Cantabrico Sur",
+   "pilgrim": false,
+   "beds": 12,
+   "phone": "649840774",
+   "locality": "Caboalles de Arriba",
+   "municipality": "Villablino"
+  },
+  {
+   "id": "09-000039",
+   "name": "Vía Minera",
+   "pilgrim": true,
+   "beds": 22,
+   "phone": "652941647",
+   "locality": "Cardeñuela Riopico",
+   "municipality": "Cardeñuela Riopico"
+  },
+  {
+   "id": "37-000013",
+   "name": "La Concha",
+   "pilgrim": false,
+   "beds": 56,
+   "phone": "654312957",
+   "locality": "Ciudad Rodrigo",
+   "municipality": "Ciudad Rodrigo"
+  },
+  {
+   "id": "40-000010",
+   "name": "Albergue Sendas de Riaza",
+   "pilgrim": false,
+   "beds": 75,
+   "phone": "917861347",
+   "locality": "Valdevacas de Montejo",
+   "municipality": "Valdevacas de Montejo"
+  },
+  {
+   "id": "24-000050",
+   "name": "La Parada",
+   "pilgrim": true,
+   "beds": 40,
+   "phone": "987317880",
+   "locality": "Reliegos",
+   "municipality": "Santas Martas"
+  },
+  {
+   "id": "42-000003",
+   "name": "Albergue Covaleda",
+   "pilgrim": false,
+   "beds": 32,
+   "lat": 41.935795,
+   "lon": -2.884871,
+   "phone": "692977494",
+   "locality": "Covaleda",
+   "municipality": "Covaleda"
+  },
+  {
+   "id": "09-000040",
+   "name": "Albergue Municipal el Corro",
+   "pilgrim": false,
+   "beds": 40,
+   "lat": 42.41967,
+   "lon": -3.18831,
+   "phone": "636634459",
+   "locality": "Belorado",
+   "municipality": "Belorado"
+  },
+  {
+   "id": "09-000041",
+   "name": "Los Arranes",
+   "pilgrim": false,
+   "beds": 62,
+   "lat": 42.8863889,
+   "lon": -3.8836111,
+   "phone": "947461464",
+   "locality": "Villamediana de Lomas",
+   "municipality": "Alfoz de Bricia"
+  },
+  {
+   "id": "34-000021",
+   "name": "Jacques de Molay",
+   "pilgrim": true,
+   "beds": 46,
+   "phone": "657165011",
+   "locality": "Terradillos de los Templarios",
+   "municipality": "Lagartos"
+  },
+  {
+   "id": "09-000042",
+   "name": "Santa Fe - Juan de Garay",
+   "pilgrim": false,
+   "beds": 50,
+   "phone": "947-351597",
+   "locality": "Villalba de Losa",
+   "municipality": "Junta de Villalba de Losa"
+  },
+  {
+   "id": "09-000043",
+   "name": "Albergue Municipal Valle de Tobalina",
+   "pilgrim": false,
+   "beds": 48,
+   "lat": 42.7927778,
+   "lon": -3.2702778,
+   "phone": "641085008",
+   "locality": "Quintana Martin Galindez",
+   "municipality": "Valle de Tobalina"
+  },
+  {
+   "id": "24-000055",
+   "name": "Octavio Alvarez Carballo",
+   "pilgrim": false,
+   "beds": 50,
+   "phone": "638604483",
+   "locality": "Caboalles de Abajo",
+   "municipality": "Villablino"
+  },
+  {
+   "id": "24-000057",
+   "name": "San Pelayo",
+   "pilgrim": true,
+   "beds": 54,
+   "phone": "650918281",
+   "locality": "Villasabariego",
+   "municipality": "Villasabariego"
+  },
+  {
+   "id": "24-000060",
+   "name": "Venta de Eslonza",
+   "pilgrim": false,
+   "beds": 24,
+   "phone": "987740109",
+   "locality": "Villafrea de la Reina",
+   "municipality": "Boca de Huérgano"
+  },
+  {
+   "id": "24-000061",
+   "name": "Santa Ana",
+   "pilgrim": true,
+   "beds": 31,
+   "phone": "654111509",
+   "locality": "San Martin del Camino",
+   "municipality": "Santa Marina del Rey"
+  },
+  {
+   "id": "24-000062",
+   "name": "Nubra Vegaquemada",
+   "pilgrim": false,
+   "beds": 46,
+   "phone": "690786867",
+   "locality": "Vegaquemada",
+   "municipality": "Vegaquemada"
+  },
+  {
+   "id": "05-000010",
+   "name": "Hoyo de los Lobos",
+   "pilgrim": false,
+   "beds": 30,
+   "lat": 40.3995833,
+   "lon": -4.9804167,
+   "phone": "652801109",
+   "locality": "Hoyocasero",
+   "municipality": "Hoyocasero"
+  },
+  {
+   "id": "09-000044",
+   "name": "Complejo Residencial \"Miguel Delibes\"",
+   "pilgrim": false,
+   "beds": 83,
+   "phone": "947-150171",
+   "locality": "Sedano",
+   "municipality": "Valle de Sedano"
+  },
+  {
+   "id": "09-000045",
+   "name": "San Luis de Francia",
+   "pilgrim": true,
+   "beds": 52,
+   "phone": "947580566",
+   "locality": "Villamayor del Rio",
+   "municipality": "Fresneña"
+  },
+  {
+   "id": "09-000046",
+   "name": "San Antón",
+   "pilgrim": true,
+   "beds": 30,
+   "phone": "947582150",
+   "locality": "Villafranca Montes de Oca",
+   "municipality": "Villafranca Montes de Oca"
+  },
+  {
+   "id": "24-000064",
+   "name": "El Albergue de Balboa",
+   "pilgrim": false,
+   "beds": 21,
+   "phone": "696236821",
+   "locality": "Balboa",
+   "municipality": "Balboa"
+  },
+  {
+   "id": "24-000066",
+   "name": "Valle de Fenar",
+   "pilgrim": false,
+   "beds": 147,
+   "phone": "987591245",
+   "locality": "Robledo de Fenar",
+   "municipality": "Matallana de Torío"
+  },
+  {
+   "id": "37-000016",
+   "name": "El Arenal",
+   "pilgrim": false,
+   "beds": 32,
+   "phone": "689714911",
+   "locality": "Pelayos",
+   "municipality": "Pelayos"
+  },
+  {
+   "id": "24-000068",
+   "name": "Gil",
+   "pilgrim": false,
+   "beds": 12,
+   "phone": "987317804",
+   "locality": "Reliegos",
+   "municipality": "Santas Martas"
+  },
+  {
+   "id": "34-000023",
+   "name": "Albergue Peña Redonda",
+   "pilgrim": false,
+   "beds": 12,
+   "lat": 42.8283333,
+   "lon": -4.625,
+   "phone": "608557944",
+   "locality": "Villanueva de la Peña",
+   "municipality": "Castrejón de la Peña"
+  },
+  {
+   "id": "24-000069",
+   "name": "La Cantina de Teddy",
+   "pilgrim": true,
+   "beds": 9,
+   "lat": 42.472659,
+   "lon": -5.352746,
+   "phone": "987190627",
+   "locality": "Reliegos",
+   "municipality": "Santas Martas"
+  },
+  {
+   "id": "24-000070",
+   "name": "La Encina",
+   "pilgrim": false,
+   "beds": 22,
+   "phone": "987361087",
+   "locality": "Hospital de Orbigo",
+   "municipality": "Hospital de Órbigo"
+  },
+  {
+   "id": "09-000049",
+   "name": "La Esmeralda",
+   "pilgrim": false,
+   "beds": 8,
+   "phone": "947557446",
+   "locality": "Santa Cruz de la Salceda",
+   "municipality": "Santa Cruz de la Salceda"
+  },
+  {
+   "id": "24-000072",
+   "name": "Santa Lucia",
+   "pilgrim": false,
+   "beds": 28,
+   "phone": "987389105",
+   "locality": "Villavante",
+   "municipality": "Santa Marina del Rey"
+  },
+  {
+   "id": "37-000017",
+   "name": "Municipal de Vilvestre",
+   "pilgrim": false,
+   "beds": 20,
+   "phone": "923524627",
+   "locality": "Vilvestre",
+   "municipality": "Vilvestre"
+  },
+  {
+   "id": "24-000074",
+   "name": "La Escuela",
+   "pilgrim": true,
+   "beds": 46,
+   "phone": "987689700",
+   "locality": "Laguna (La)",
+   "municipality": "Vega de Valcarce"
+  },
+  {
+   "id": "37-000018",
+   "name": "Amelia",
+   "pilgrim": false,
+   "beds": 44,
+   "phone": "923710257",
+   "locality": "Salamanca",
+   "municipality": "Salamanca"
+  },
+  {
+   "id": "34-000024",
+   "name": "Meson Albergue Curavacas",
+   "pilgrim": false,
+   "beds": 24,
+   "phone": "979866223",
+   "locality": "Triollo",
+   "municipality": "Triollo"
+  },
+  {
+   "id": "09-000050",
+   "name": "Esperanza Martínez Rodríguez",
+   "pilgrim": true,
+   "beds": 15,
+   "phone": "679346220",
+   "locality": "Quintanavides",
+   "municipality": "Quintanavides"
+  },
+  {
+   "id": "09-000051",
+   "name": "Virgen de Pedrajas",
+   "pilgrim": false,
+   "beds": 105,
+   "lat": 42.665888,
+   "lon": -3.480219,
+   "phone": "947257707",
+   "locality": "Poza de la Sal",
+   "municipality": "Poza de la Sal"
+  },
+  {
+   "id": "40-000014",
+   "name": "Duermevela Hostel",
+   "pilgrim": false,
+   "beds": 19,
+   "phone": "921047004",
+   "locality": "Segovia",
+   "municipality": "Segovia"
+  },
+  {
+   "id": "42-000004",
+   "name": "El Castillo",
+   "pilgrim": false,
+   "beds": 80,
+   "phone": "975341747",
+   "locality": "Burgo de Osma (El)",
+   "municipality": "Burgo de Osma-ciudad de Osma"
+  },
+  {
+   "id": "09-000052",
+   "name": "Albergue Municipal de Olmos de Atapuerca",
+   "pilgrim": false,
+   "beds": 22,
+   "phone": "947430524",
+   "locality": "Olmos de Atapuerca",
+   "municipality": "Atapuerca"
+  },
+  {
+   "id": "34-000025",
+   "name": "Casa de Espiritualidad Nª Señora de Belen",
+   "pilgrim": true,
+   "beds": 93,
+   "phone": "979 880031",
+   "locality": "Carrion de los Condes",
+   "municipality": "Carrión de los Condes"
+  },
+  {
+   "id": "42-000005",
+   "name": "Albergue Tierras Altas",
+   "pilgrim": false,
+   "beds": 64,
+   "lat": 41.93395,
+   "lon": -2.178217,
+   "phone": "975390316",
+   "locality": "Fuentes de Magaña",
+   "municipality": "Fuentes de Magaña"
+  },
+  {
+   "id": "05-000012",
+   "name": "El Pilar de Gredos",
+   "pilgrim": false,
+   "beds": 49,
+   "lat": 40.267541,
+   "lon": -5.08948,
+   "phone": "651035328",
+   "locality": "Arenal (El)",
+   "municipality": "Arenal (El)"
+  },
+  {
+   "id": "24-000080",
+   "name": "Unamuno",
+   "pilgrim": true,
+   "beds": 86,
+   "lat": 42.600062,
+   "lon": -5.568793,
+   "phone": "654638302",
+   "locality": "Leon",
+   "municipality": "León"
+  },
+  {
+   "id": "24-000083",
+   "name": "Gabino",
+   "pilgrim": true,
+   "beds": 24,
+   "phone": "660912823",
+   "locality": "Ganso (El)",
+   "municipality": "Brazuelo"
+  },
+  {
+   "id": "24-000084",
+   "name": "Fuente del Oso",
+   "pilgrim": false,
+   "beds": 54,
+   "phone": "987741402",
+   "locality": "Aviados",
+   "municipality": "Valdepiélago"
+  },
+  {
+   "id": "40-000015",
+   "name": "Granja el Enebral",
+   "pilgrim": false,
+   "beds": 40,
+   "phone": "686129958",
+   "locality": "Rosuero",
+   "municipality": "Santo Tomé del Puerto"
+  },
+  {
+   "id": "34-000026",
+   "name": "Albergue Hogar del Peregrino",
+   "pilgrim": true,
+   "beds": 6,
+   "phone": "616629353",
+   "locality": "Itero de la Vega",
+   "municipality": "Itero de la Vega"
+  },
+  {
+   "id": "09-000053",
+   "name": "Cuatro Cantones",
+   "pilgrim": true,
+   "beds": 70,
+   "lat": 42.4212726,
+   "lon": -3.1906367,
+   "phone": "947580591",
+   "locality": "Belorado",
+   "municipality": "Belorado"
+  },
+  {
+   "id": "34-000027",
+   "name": "Albergue \"Juntos\"",
+   "pilgrim": true,
+   "beds": 12,
+   "phone": "682181175",
+   "locality": "Boadilla del Camino",
+   "municipality": "Boadilla del Camino"
+  },
+  {
+   "id": "05-000013",
+   "name": "Valle del Tietar",
+   "pilgrim": false,
+   "beds": 64,
+   "phone": "600954090",
+   "locality": "Piedralaves",
+   "municipality": "Piedralaves"
+  },
+  {
+   "id": "09-000056",
+   "name": "Albergue el Alfar de Rosalia",
+   "pilgrim": true,
+   "beds": 24,
+   "lat": 42.3389712,
+   "lon": -3.9242389,
+   "phone": "654263857",
+   "locality": "Hornillos del Camino",
+   "municipality": "Hornillos del Camino"
+  },
+  {
+   "id": "24-000089",
+   "name": "Francisco Giner de los Rios",
+   "pilgrim": false,
+   "beds": 100,
+   "phone": "647450910",
+   "locality": "Villablino",
+   "municipality": "Villablino"
+  },
+  {
+   "id": "09-000057",
+   "name": "La Estación",
+   "pilgrim": false,
+   "beds": 24,
+   "phone": "619041776",
+   "locality": "Brizuela",
+   "municipality": "Merindad de Valdeporres"
+  },
+  {
+   "id": "24-000090",
+   "name": "La Gallega",
+   "pilgrim": true,
+   "beds": 23,
+   "phone": "655580024",
+   "locality": "Cacabelos",
+   "municipality": "Cacabelos"
+  },
+  {
+   "id": "09-000058",
+   "name": "Albergue Melgar",
+   "pilgrim": false,
+   "beds": 74,
+   "phone": "947227318",
+   "locality": "Melgar de Fernamental",
+   "municipality": "Melgar de Fernamental"
+  },
+  {
+   "id": "24-000093",
+   "name": "Albergue la Cruz de Fierro",
+   "pilgrim": true,
+   "phone": "642499935",
+   "locality": "Foncebadon",
+   "municipality": "Santa Colomba de Somoza"
+  },
+  {
+   "id": "09-000059",
+   "name": "Albergue Municipal Pradoluengo",
+   "pilgrim": false,
+   "beds": 83,
+   "lat": 42.32664,
+   "lon": -3.20455,
+   "phone": "614736428",
+   "locality": "Pradoluengo",
+   "municipality": "Pradoluengo"
+  },
+  {
+   "id": "24-000095",
+   "name": "Alea",
+   "pilgrim": true,
+   "beds": 18,
+   "lat": 42.546721,
+   "lon": -6.582271,
+   "phone": "987404133",
+   "locality": "Ponferrada",
+   "municipality": "Ponferrada"
+  },
+  {
+   "id": "24-000096",
+   "name": "Camynos",
+   "pilgrim": true,
+   "beds": 10,
+   "phone": "609381412",
+   "locality": "Ambasmestas",
+   "municipality": "Vega de Valcarce"
+  },
+  {
+   "id": "24-000097",
+   "name": "Leo",
+   "pilgrim": true,
+   "beds": 24,
+   "phone": "658049244",
+   "locality": "Villafranca del Bierzo",
+   "municipality": "Villafranca del Bierzo"
+  },
+  {
+   "id": "37-000019",
+   "name": "Fundacion Tormes - Eb Ecoalbergue",
+   "pilgrim": false,
+   "beds": 48,
+   "phone": "923172336",
+   "locality": "Almenara de Tormes",
+   "municipality": "Almenara de Tormes"
+  },
+  {
+   "id": "24-000100",
+   "name": "Virgen de las Rivas",
+   "pilgrim": false,
+   "beds": 99,
+   "phone": "696914772",
+   "locality": "Corporales",
+   "municipality": "Truchas"
+  },
+  {
+   "id": "24-000102",
+   "name": "Camino Frances",
+   "pilgrim": true,
+   "beds": 16,
+   "phone": "987361014",
+   "locality": "Santibañez de Valdeiglesias",
+   "municipality": "Villares de Órbigo"
+  },
+  {
+   "id": "05-000014",
+   "name": "Casa de las Cruceras",
+   "pilgrim": false,
+   "beds": 60,
+   "phone": "638038380",
+   "locality": "Cruceras (Las)",
+   "municipality": "Barraco (El)"
+  },
+  {
+   "id": "09-000060",
+   "name": "Ultreia",
+   "pilgrim": true,
+   "beds": 34,
+   "phone": "947378640",
+   "locality": "Castrojeriz",
+   "municipality": "Castrojeriz"
+  },
+  {
+   "id": "40-000018",
+   "name": "La Casona",
+   "pilgrim": false,
+   "beds": 166,
+   "phone": "921171412",
+   "locality": "San Rafael",
+   "municipality": "Espinar (El)"
+  },
+  {
+   "id": "24-000104",
+   "name": "Santo Tomas de Canterbury",
+   "pilgrim": true,
+   "beds": 51,
+   "lat": 42.578512,
+   "lon": -5.550193,
+   "phone": "622210731",
+   "locality": "Leon",
+   "municipality": "León"
+  },
+  {
+   "id": "24-000105",
+   "name": "Zentric Hostel",
+   "pilgrim": false,
+   "beds": 20,
+   "lat": 42.597544,
+   "lon": -5.5719037,
+   "phone": "636946294",
+   "locality": "Leon",
+   "municipality": "León"
+  },
+  {
+   "id": "24-000106",
+   "name": "Naraya",
+   "pilgrim": false,
+   "beds": 24,
+   "phone": "987450357",
+   "locality": "Fuentes Nuevas",
+   "municipality": "Ponferrada"
+  },
+  {
+   "id": "24-000108",
+   "name": "Albergue Valporquero",
+   "pilgrim": false,
+   "beds": 56,
+   "lat": 42.887129,
+   "lon": -5.532274,
+   "phone": "987591009",
+   "locality": "Vegacervera",
+   "municipality": "Vegacervera"
+  },
+  {
+   "id": "09-000062",
+   "name": "Santa Fe",
+   "pilgrim": true,
+   "beds": 22,
+   "phone": "947560722",
+   "locality": "Cardeñuela Riopico",
+   "municipality": "Cardeñuela Riopico"
+  },
+  {
+   "id": "09-000063",
+   "name": "Albergue de Busto de Bureba",
+   "pilgrim": false,
+   "beds": 94,
+   "lat": 42.66,
+   "lon": -3.2630556,
+   "phone": "667533945",
+   "locality": "Busto de Bureba",
+   "municipality": "Busto de Bureba"
+  },
+  {
+   "id": "09-000064",
+   "name": "Albergue Puente Fitero",
+   "pilgrim": true,
+   "beds": 12,
+   "phone": "681675652",
+   "locality": "Itero del Castillo",
+   "municipality": "Itero del Castillo"
+  },
+  {
+   "id": "49-000031",
+   "name": "La Alameda",
+   "pilgrim": true,
+   "beds": 19,
+   "phone": "696321223",
+   "locality": "Villanueva de las Peras",
+   "municipality": "Villanueva de las Peras"
+  },
+  {
+   "id": "24-000110",
+   "name": "La Casa del Peregrino",
+   "pilgrim": false,
+   "beds": 95,
+   "phone": "987057793",
+   "locality": "Acebo",
+   "municipality": "Molinaseca"
+  },
+  {
+   "id": "09-000065",
+   "name": "Santibáñez de Zarzaguda",
+   "pilgrim": false,
+   "beds": 87,
+   "phone": "947-257707",
+   "locality": "Santibañez-zarzaguda",
+   "municipality": "Valle de Santibáñez"
+  },
+  {
+   "id": "24-000111",
+   "name": "La Posada del Druida",
+   "pilgrim": true,
+   "beds": 18,
+   "phone": "696820136",
+   "locality": "Foncebadon",
+   "municipality": "Santa Colomba de Somoza"
+  },
+  {
+   "id": "09-000066",
+   "name": "Albergue de San Juan de Ortega",
+   "pilgrim": true,
+   "beds": 60,
+   "lat": 42.37595,
+   "lon": -3.43726,
+   "phone": "947208440",
+   "locality": "San Juan de Ortega",
+   "municipality": "Barrios de Colina"
+  },
+  {
+   "id": "09-000068",
+   "name": "Descanso del Hacedor",
+   "pilgrim": false,
+   "beds": 10,
+   "lat": 42.70367,
+   "lon": -3.27597,
+   "phone": "947301404",
+   "locality": "Barcina de los Montes",
+   "municipality": "Oña"
+  },
+  {
+   "id": "24-000112",
+   "name": "Albergue Leon",
+   "pilgrim": false,
+   "beds": 62,
+   "lat": 42.596501,
+   "lon": -5.566202,
+   "phone": "649904044",
+   "locality": "Leon",
+   "municipality": "León"
+  },
+  {
+   "id": "24-000114",
+   "name": "Sigo Mi Camino",
+   "pilgrim": true,
+   "beds": 10,
+   "phone": "667277495",
+   "locality": "Ganso (El)",
+   "municipality": "Brazuelo"
+  },
+  {
+   "id": "09-000070",
+   "name": "Hornillos Meeting Point",
+   "pilgrim": true,
+   "beds": 32,
+   "phone": "600660994",
+   "locality": "Hornillos del Camino",
+   "municipality": "Hornillos del Camino"
+  },
+  {
+   "id": "42-000007",
+   "name": "Estacion de Navaleno",
+   "pilgrim": false,
+   "beds": 22,
+   "phone": "676340391",
+   "locality": "Navaleno",
+   "municipality": "Navaleno"
+  },
+  {
+   "id": "24-000115",
+   "name": "El Rebezo",
+   "pilgrim": false,
+   "beds": 24,
+   "phone": "645385192",
+   "locality": "Torrebarrio",
+   "municipality": "San Emiliano"
+  },
+  {
+   "id": "34-000033",
+   "name": "Goina",
+   "pilgrim": false,
+   "beds": 28,
+   "phone": "979605823",
+   "locality": "San Cebrian de Muda",
+   "municipality": "San Cebrián de Mudá"
+  },
+  {
+   "id": "09-000071",
+   "name": "Misioneros Espiritanos Castrillo de la Vega",
+   "pilgrim": false,
+   "beds": 98,
+   "lat": 41.658779,
+   "lon": -3.758331,
+   "phone": "947257707",
+   "locality": "Castrillo de la Vega",
+   "municipality": "Castrillo de la Vega"
+  },
+  {
+   "id": "09-000072",
+   "name": "La Estacion del Rio Lobos",
+   "pilgrim": false,
+   "beds": 22,
+   "lat": 41.8469444,
+   "lon": -3.1575,
+   "phone": "651956661",
+   "locality": "Hontoria del Pinar",
+   "municipality": "Hontoria del Pinar"
+  },
+  {
+   "id": "09-000073",
+   "name": "La Casa Grande",
+   "pilgrim": false,
+   "beds": 104,
+   "phone": "628993506",
+   "locality": "Quintana de Valdivielso",
+   "municipality": "Merindad de Valdivielso"
+  },
+  {
+   "id": "42-000008",
+   "name": "Abioncillo",
+   "pilgrim": false,
+   "beds": 72,
+   "lat": 41.7027778,
+   "lon": -2.8666667,
+   "phone": "975183260",
+   "locality": "Abioncillo de Calatañazor",
+   "municipality": "Calatañazor"
+  },
+  {
+   "id": "05-000016",
+   "name": "La Espuela",
+   "pilgrim": false,
+   "beds": 84,
+   "lat": 40.270923,
+   "lon": -4.667272,
+   "phone": "918671528",
+   "locality": "Adrada (La)",
+   "municipality": "Adrada (La)"
+  },
+  {
+   "id": "24-000118",
+   "name": "Leon Hostel",
+   "pilgrim": false,
+   "beds": 20,
+   "lat": 42.598679,
+   "lon": -5.568094,
+   "phone": "987079907",
+   "locality": "Leon",
+   "municipality": "León"
+  },
+  {
+   "id": "24-000119",
+   "name": "Albergue Alda Centro Leon",
+   "pilgrim": false,
+   "beds": 20,
+   "lat": 42.6003858,
+   "lon": -5.5728887,
+   "phone": "987225594",
+   "locality": "Leon",
+   "municipality": "León"
+  },
+  {
+   "id": "09-000076",
+   "name": "La Fábrica",
+   "pilgrim": false,
+   "beds": 33,
+   "lat": 42.344882,
+   "lon": -3.810231,
+   "phone": "620111939",
+   "locality": "Tardajos",
+   "municipality": "Tardajos"
+  },
+  {
+   "id": "34-000034",
+   "name": "Albergue Municipal de Peregrinos",
+   "pilgrim": true,
+   "beds": 49,
+   "lat": 42.267189,
+   "lon": -4.407184,
+   "phone": "979811089",
+   "locality": "Fromista",
+   "municipality": "Frómista"
+  },
+  {
+   "id": "09-000077",
+   "name": "Casa del Mayorazgo",
+   "pilgrim": false,
+   "beds": 44,
+   "lat": 42.1501039,
+   "lon": -3.17576,
+   "phone": "947385001",
+   "locality": "Barbadillo de Herreros",
+   "municipality": "Barbadillo de Herreros"
+  },
+  {
+   "id": "37-000020",
+   "name": "Albergue Municipal",
+   "pilgrim": false,
+   "beds": 12,
+   "phone": "923360001",
+   "locality": "Parada de Rubiales",
+   "municipality": "Parada de Rubiales"
+  },
+  {
+   "id": "09-000078",
+   "name": "De Sol A Sol",
+   "pilgrim": false,
+   "beds": 20,
+   "lat": 42.338827,
+   "lon": -3.9238213,
+   "phone": "649876091",
+   "locality": "Hornillos del Camino",
+   "municipality": "Hornillos del Camino"
+  },
+  {
+   "id": "24-000122",
+   "name": "Check In Leon",
+   "pilgrim": false,
+   "beds": 40,
+   "lat": 42.586886,
+   "lon": -5.5603275,
+   "phone": "987498793",
+   "locality": "Leon",
+   "municipality": "León"
+  },
+  {
+   "id": "40-000019",
+   "name": "Aula de Naturaleza Emilio Hurtado",
+   "pilgrim": false,
+   "beds": 188,
+   "phone": "921929731",
+   "locality": "Duruelo",
+   "municipality": "Duruelo"
+  },
+  {
+   "id": "34-000035",
+   "name": "Albergue Moratinos",
+   "pilgrim": true,
+   "beds": 9,
+   "phone": "665755208",
+   "locality": "Moratinos",
+   "municipality": "Moratinos"
+  },
+  {
+   "id": "42-000009",
+   "name": "La Casa del Curato",
+   "pilgrim": false,
+   "beds": 20,
+   "phone": "676326303",
+   "locality": "Arenillas",
+   "municipality": "Arenillas"
+  },
+  {
+   "id": "24-000124",
+   "name": "Albergue las Hadas",
+   "pilgrim": true,
+   "phone": "602028061",
+   "locality": "Reliegos",
+   "municipality": "Santas Martas"
+  },
+  {
+   "id": "34-000036",
+   "name": "Albergue Casa Antonio",
+   "pilgrim": false,
+   "beds": 20,
+   "phone": "979810193",
+   "locality": "Becerril de Campos",
+   "municipality": "Becerril de Campos"
+  },
+  {
+   "id": "09-000079",
+   "name": "Santa Brigida - Yepes",
+   "pilgrim": true,
+   "beds": 54,
+   "lat": 42.313,
+   "lon": -4.045,
+   "phone": "653243385",
+   "locality": "Hontanas",
+   "municipality": "Hontanas"
+  },
+  {
+   "id": "05-000017",
+   "name": "La Sandalia",
+   "pilgrim": false,
+   "beds": 20,
+   "phone": "692335418",
+   "locality": "Avila",
+   "municipality": "Ávila"
+  },
+  {
+   "id": "24-000125",
+   "name": "Albergue Guiana Hostel",
+   "pilgrim": false,
+   "beds": 102,
+   "lat": 42.542883,
+   "lon": -6.589667,
+   "phone": "987409327",
+   "locality": "Ponferrada",
+   "municipality": "Ponferrada"
+  },
+  {
+   "id": "24-000126",
+   "name": "Montaña Oriental de Leon",
+   "pilgrim": false,
+   "beds": 79,
+   "phone": "649802641",
+   "locality": "Cistierna",
+   "municipality": "Cistierna"
+  },
+  {
+   "id": "34-000038",
+   "name": "Albergue la Morena",
+   "pilgrim": true,
+   "beds": 51,
+   "phone": "979065052",
+   "locality": "Ledigos",
+   "municipality": "Ledigos"
+  },
+  {
+   "id": "37-000021",
+   "name": "Villa de Salvatierra",
+   "pilgrim": false,
+   "beds": 44,
+   "lat": 40.587971,
+   "lon": -5.598713,
+   "phone": "923150552",
+   "locality": "Salvatierra de Tormes",
+   "municipality": "Salvatierra de Tormes"
+  },
+  {
+   "id": "42-000010",
+   "name": "La Arboleda",
+   "pilgrim": false,
+   "beds": 18,
+   "phone": "655976024",
+   "locality": "Noviercas",
+   "municipality": "Noviercas"
+  },
+  {
+   "id": "34-000039",
+   "name": "El Albergue de Herrera",
+   "pilgrim": false,
+   "beds": 38,
+   "lat": 42.5922222,
+   "lon": -4.3311111,
+   "phone": "689368624",
+   "locality": "Herrera de Pisuerga",
+   "municipality": "Herrera de Pisuerga"
+  },
+  {
+   "id": "24-000128",
+   "name": "San Blas",
+   "pilgrim": false,
+   "beds": 17,
+   "phone": "675651241",
+   "locality": "Columbrianos",
+   "municipality": "Ponferrada"
+  },
+  {
+   "id": "24-000129",
+   "name": "No Pasa Nada Albergue Camino",
+   "pilgrim": false,
+   "phone": "602255359",
+   "locality": "Ambasmestas",
+   "municipality": "Vega de Valcarce"
+  },
+  {
+   "id": "09-000081",
+   "name": "Los Arancones",
+   "pilgrim": false,
+   "beds": 16,
+   "lat": 42.4126,
+   "lon": -3.2423,
+   "phone": "947581485",
+   "locality": "Tosantos",
+   "municipality": "Tosantos"
+  },
+  {
+   "id": "24-000130",
+   "name": "La Medina",
+   "pilgrim": true,
+   "beds": 18,
+   "phone": "667348551",
+   "locality": "Camponaraya",
+   "municipality": "Camponaraya"
+  },
+  {
+   "id": "40-000021",
+   "name": "La Fabrica de Pan",
+   "pilgrim": false,
+   "beds": 38,
+   "lat": 41.2,
+   "lon": -4.452,
+   "phone": "687967430",
+   "locality": "Coca",
+   "municipality": "Coca"
+  },
+  {
+   "id": "40-000022",
+   "name": "Finca el Pinar",
+   "pilgrim": false,
+   "beds": 60,
+   "phone": "920321004",
+   "locality": "Codorniz",
+   "municipality": "Codorniz"
+  },
+  {
+   "id": "09-000082",
+   "name": "La Casa de Beli",
+   "pilgrim": false,
+   "beds": 50,
+   "phone": "947451234",
+   "locality": "Tardajos",
+   "municipality": "Tardajos"
+  },
+  {
+   "id": "24-000133",
+   "name": "Albergue San Miguel",
+   "pilgrim": true,
+   "beds": 30,
+   "phone": "987388285",
+   "locality": "Hospital de Orbigo",
+   "municipality": "Hospital de Órbigo"
+  },
+  {
+   "id": "24-000134",
+   "name": "El Paso",
+   "pilgrim": false,
+   "beds": 28,
+   "phone": "628104309",
+   "locality": "Vega de Valcarce",
+   "municipality": "Vega de Valcarce"
+  },
+  {
+   "id": "24-000135",
+   "name": "La Madriguera Hostel",
+   "pilgrim": false,
+   "beds": 14,
+   "lat": 42.5985344,
+   "lon": -5.5626881,
+   "phone": "987037886",
+   "locality": "Leon",
+   "municipality": "León"
+  },
+  {
+   "id": "09-000084",
+   "name": "Rosalia",
+   "pilgrim": true,
+   "beds": 32,
+   "lat": 42.2883328,
+   "lon": -4.141787,
+   "phone": "947373714",
+   "locality": "Castrojeriz",
+   "municipality": "Castrojeriz"
+  },
+  {
+   "id": "24-000136",
+   "name": "Albergue la Casa del Camino",
+   "pilgrim": true,
+   "beds": 20,
+   "phone": "987303455",
+   "locality": "Valverde de la Virgen",
+   "municipality": "Valverde de la Virgen"
+  },
+  {
+   "id": "42-000011",
+   "name": "El Cañon",
+   "pilgrim": false,
+   "beds": 18,
+   "phone": "639660670",
+   "locality": "Santa Maria de las Hoyas",
+   "municipality": "Santa María de las Hoyas"
+  },
+  {
+   "id": "24-000137",
+   "name": "Albergue la Parada",
+   "pilgrim": false,
+   "beds": 28,
+   "phone": "690819233",
+   "locality": "Maraña",
+   "municipality": "Maraña"
+  },
+  {
+   "id": "24-000138",
+   "name": "Albergue Santa Clara",
+   "pilgrim": true,
+   "beds": 16,
+   "phone": "987784314",
+   "locality": "Bercianos del Real Camino",
+   "municipality": "Bercianos del Real Camino"
+  },
+  {
+   "id": "24-000139",
+   "name": "Vive Tu Camino",
+   "pilgrim": true,
+   "beds": 18,
+   "phone": "610293986",
+   "locality": "Reliegos",
+   "municipality": "Santas Martas"
+  },
+  {
+   "id": "24-000140",
+   "name": "Pico Mediano",
+   "pilgrim": false,
+   "beds": 56,
+   "phone": "676814015",
+   "locality": "Almanza",
+   "municipality": "Almanza"
+  },
+  {
+   "id": "24-000141",
+   "name": "Casa Lixa",
+   "pilgrim": false,
+   "beds": 40,
+   "phone": "607834880",
+   "locality": "Herrerias (Las)",
+   "municipality": "Vega de Valcarce"
+  },
+  {
+   "id": "24-000145",
+   "name": "Compostela",
+   "pilgrim": true,
+   "beds": 32,
+   "phone": "616066091",
+   "locality": "Molinaseca",
+   "municipality": "Molinaseca"
+  },
+  {
+   "id": "24-000146",
+   "name": "El Castillo",
+   "pilgrim": true,
+   "beds": 16,
+   "phone": "634173593",
+   "locality": "Villafranca del Bierzo",
+   "municipality": "Villafranca del Bierzo"
+  },
+  {
+   "id": "09-000085",
+   "name": "Albergue Municipal de Hinojar de Cervera",
+   "pilgrim": false,
+   "beds": 20,
+   "lat": 41.947463,
+   "lon": -3.452499,
+   "phone": "947390070",
+   "locality": "Hinojar de Cervera",
+   "municipality": "Santo Domingo de Silos"
+  },
+  {
+   "id": "24-000148",
+   "name": "San Francisco de Asis",
+   "pilgrim": true,
+   "beds": 70,
+   "lat": 42.593562,
+   "lon": -5.569838,
+   "phone": "987215060",
+   "locality": "Leon",
+   "municipality": "León"
+  },
+  {
+   "id": "09-000087",
+   "name": "Albergue Orion",
+   "pilgrim": true,
+   "beds": 29,
+   "phone": "649481609",
+   "locality": "Castrojeriz",
+   "municipality": "Castrojeriz"
+  },
+  {
+   "id": "24-000149",
+   "name": "Covent Garden Hostel",
+   "pilgrim": false,
+   "beds": 18,
+   "lat": 42.598131,
+   "lon": -5.570084,
+   "phone": "987236412",
+   "locality": "Leon",
+   "municipality": "León"
+  },
+  {
+   "id": "47-000014",
+   "name": "Liber",
+   "pilgrim": false,
+   "beds": 24,
+   "lat": 41.599003,
+   "lon": -4.126257,
+   "phone": "983880519",
+   "locality": "Peñafiel",
+   "municipality": "Peñafiel"
+  },
+  {
+   "id": "24-000150",
+   "name": "El Sueve",
+   "pilgrim": false,
+   "beds": 9,
+   "phone": "987784139",
+   "locality": "Bercianos del Real Camino",
+   "municipality": "Bercianos del Real Camino"
+  },
+  {
+   "id": "37-000023",
+   "name": "Albergue Mutatio Elena",
+   "pilgrim": true,
+   "beds": 10,
+   "phone": "923344024",
+   "locality": "San Pedro de Rozados",
+   "municipality": "San Pedro de Rozados"
+  },
+  {
+   "id": "09-000089",
+   "name": "La Casona de Pancorbo",
+   "pilgrim": false,
+   "beds": 59,
+   "lat": 42.63438,
+   "lon": -3.11106,
+   "phone": "947354014",
+   "locality": "Pancorbo",
+   "municipality": "Pancorbo"
+  },
+  {
+   "id": "05-000019",
+   "name": "Ecotono",
+   "pilgrim": false,
+   "beds": 14,
+   "phone": "913598185",
+   "locality": "Peguerinos",
+   "municipality": "Peguerinos"
+  },
+  {
+   "id": "24-000151",
+   "name": "La Torre",
+   "pilgrim": false,
+   "beds": 27,
+   "phone": "987205896",
+   "locality": "Arcahueja",
+   "municipality": "Valdefresno"
+  },
+  {
+   "id": "34-000041",
+   "name": "La Finca",
+   "pilgrim": true,
+   "beds": 146,
+   "lat": 42.267935,
+   "lon": -4.4406,
+   "phone": "600444739",
+   "locality": "Poblacion de Campos",
+   "municipality": "Población de Campos"
+  },
+  {
+   "id": "47-000015",
+   "name": "Albergue Municipal de Cogeces del Monte",
+   "pilgrim": false,
+   "beds": 35,
+   "phone": "983699220",
+   "locality": "Cogeces del Monte",
+   "municipality": "Cogeces del Monte"
+  },
+  {
+   "id": "09-000090",
+   "name": "Casa Bernabé Pérez Ortiz",
+   "pilgrim": false,
+   "beds": 70,
+   "phone": "947424027",
+   "locality": "Pineda de la Sierra",
+   "municipality": "Pineda de la Sierra"
+  },
+  {
+   "id": "09-000091",
+   "name": "Valle del Sol",
+   "pilgrim": false,
+   "beds": 69,
+   "lat": 42.195485,
+   "lon": -3.304068,
+   "phone": "947560539",
+   "locality": "Pineda de la Sierra",
+   "municipality": "Pineda de la Sierra"
+  },
+  {
+   "id": "24-000152",
+   "name": "La Piedra",
+   "pilgrim": true,
+   "beds": 20,
+   "phone": "987540260",
+   "locality": "Villafranca del Bierzo",
+   "municipality": "Villafranca del Bierzo"
+  },
+  {
+   "id": "37-000024",
+   "name": "El Vagón Albergue",
+   "pilgrim": false,
+   "beds": 40,
+   "lat": 40.384555,
+   "lon": -5.780156,
+   "phone": "613549378",
+   "locality": "Bejar",
+   "municipality": "Béjar"
+  },
+  {
+   "id": "05-000020",
+   "name": "Albergue Municipal de Navarrevisca",
+   "pilgrim": false,
+   "beds": 6,
+   "lat": 40.3577983,
+   "lon": -4.8640708,
+   "phone": "920289001",
+   "locality": "Navarrevisca",
+   "municipality": "Navarrevisca"
+  },
+  {
+   "id": "47-000016",
+   "name": "Albergue de Serrada",
+   "pilgrim": false,
+   "beds": 48,
+   "phone": "983559997",
+   "locality": "Serrada",
+   "municipality": "Serrada"
+  },
+  {
+   "id": "24-000153",
+   "name": "Globetrotter Urban Hostel",
+   "pilgrim": false,
+   "beds": 46,
+   "lat": 42.598515,
+   "lon": -5.567441,
+   "phone": "659873763",
+   "locality": "Leon",
+   "municipality": "León"
+  },
+  {
+   "id": "47-000017",
+   "name": "Centro San Viator",
+   "pilgrim": false,
+   "beds": 126,
+   "phone": "983230430",
+   "locality": "Valladolid",
+   "municipality": "Valladolid"
+  },
+  {
+   "id": "47-000018",
+   "name": "The Book Factory Albergue Urbano",
+   "pilgrim": false,
+   "beds": 50,
+   "phone": "983181102",
+   "locality": "Valladolid",
+   "municipality": "Valladolid"
+  },
+  {
+   "id": "24-000155",
+   "name": "Lamas",
+   "pilgrim": false,
+   "beds": 10,
+   "phone": "987036744",
+   "locality": "Pradela",
+   "municipality": "Trabadelo"
+  },
+  {
+   "id": "24-000156",
+   "name": "Albergue de Prioro",
+   "pilgrim": false,
+   "beds": 26,
+   "phone": "987694938",
+   "locality": "Prioro",
+   "municipality": "Prioro"
+  },
+  {
+   "id": "09-000092",
+   "name": "El Salto",
+   "pilgrim": false,
+   "beds": 24,
+   "lat": 42.4147089,
+   "lon": -3.200785,
+   "phone": "947614324",
+   "locality": "Belorado",
+   "municipality": "Belorado"
+  },
+  {
+   "id": "40-000025",
+   "name": "Albergue Fresno de Cantespino",
+   "pilgrim": false,
+   "beds": 23,
+   "phone": "653752307",
+   "locality": "Fresno de Cantespino",
+   "municipality": "Fresno de Cantespino"
+  },
+  {
+   "id": "24-000157",
+   "name": "La Yedra",
+   "pilgrim": true,
+   "beds": 324,
+   "phone": "636586872",
+   "locality": "Villafranca del Bierzo",
+   "municipality": "Villafranca del Bierzo"
+  },
+  {
+   "id": "24-000159",
+   "name": "Rua 35",
+   "pilgrim": false,
+   "beds": 13,
+   "lat": 42.596404,
+   "lon": -5.569769,
+   "phone": "618620392",
+   "locality": "Leon",
+   "municipality": "León"
+  },
+  {
+   "id": "34-000043",
+   "name": "Ribera del Pisuerga",
+   "pilgrim": false,
+   "beds": 16,
+   "phone": "648788091",
+   "locality": "Cervera de Pisuerga",
+   "municipality": "Cervera de Pisuerga"
+  },
+  {
+   "id": "09-000096",
+   "name": "Essentia",
+   "pilgrim": true,
+   "beds": 10,
+   "lat": 42.4385769,
+   "lon": -3.0640369,
+   "phone": "606046298",
+   "locality": "Redecilla del Camino",
+   "municipality": "Redecilla del Camino"
+  },
+  {
+   "id": "37-000025",
+   "name": "Peñanegra B-612",
+   "pilgrim": false,
+   "beds": 60,
+   "phone": "609132367",
+   "locality": "Bejar",
+   "municipality": "Béjar"
+  },
+  {
+   "id": "09-000097",
+   "name": "A Cien Leguas",
+   "pilgrim": false,
+   "beds": 30,
+   "lat": 42.289169,
+   "lon": -4.134205,
+   "phone": "947562305",
+   "locality": "Castrojeriz",
+   "municipality": "Castrojeriz"
+  },
+  {
+   "id": "24-000160",
+   "name": "Albergue el Encanto",
+   "pilgrim": true,
+   "beds": 24,
+   "phone": "987388126",
+   "locality": "Villares de Orbigo",
+   "municipality": "Villares de Órbigo"
+  },
+  {
+   "id": "05-000021",
+   "name": "El Corralon",
+   "pilgrim": false,
+   "beds": 44,
+   "phone": "918678563",
+   "locality": "Casavieja",
+   "municipality": "Casavieja"
+  },
+  {
+   "id": "09-000098",
+   "name": "Castro Valnera",
+   "pilgrim": false,
+   "beds": 14,
+   "lat": 43.165763,
+   "lon": -3.634523,
+   "phone": "947154273",
+   "locality": "Espinosa de los Monteros",
+   "municipality": "Espinosa de los Monteros"
+  },
+  {
+   "id": "24-000162",
+   "name": "La Antigua Escuela de Pobladura de las Regueras",
+   "pilgrim": false,
+   "beds": 85,
+   "phone": "987192100",
+   "locality": "Pobladura de las Regueras",
+   "municipality": "Igüeña"
+  },
+  {
+   "id": "24-000163",
+   "name": "La Perala",
+   "pilgrim": true,
+   "beds": 56,
+   "phone": "685817699",
+   "locality": "Bercianos del Real Camino",
+   "municipality": "Bercianos del Real Camino"
+  },
+  {
+   "id": "42-000012",
+   "name": "Retortillo",
+   "pilgrim": false,
+   "beds": 20,
+   "phone": "699867933",
+   "locality": "Retortillo de Soria",
+   "municipality": "Retortillo de Soria"
+  },
+  {
+   "id": "24-000164",
+   "name": "El Pajar de Oncina",
+   "pilgrim": true,
+   "beds": 8,
+   "phone": "677567309",
+   "locality": "Oncina de la Valdoncina",
+   "municipality": "Valverde de la Virgen"
+  },
+  {
+   "id": "24-000165",
+   "name": "Bnb Puente de Orbigo",
+   "pilgrim": false,
+   "beds": 9,
+   "phone": "987374289",
+   "locality": "Puente de Orbigo",
+   "municipality": "Hospital de Órbigo"
+  },
+  {
+   "id": "24-000166",
+   "name": "El Convento de Foncebadon I",
+   "pilgrim": true,
+   "beds": 24,
+   "phone": "987053934",
+   "locality": "Foncebadon",
+   "municipality": "Santa Colomba de Somoza"
+  },
+  {
+   "id": "34-000045",
+   "name": "Albergue Luz de Frómista",
+   "pilgrim": false,
+   "beds": 33,
+   "lat": 42.268393,
+   "lon": -4.40473,
+   "phone": "678214939",
+   "locality": "Fromista",
+   "municipality": "Frómista"
+  },
+  {
+   "id": "09-000099",
+   "name": "La Parada",
+   "pilgrim": false,
+   "beds": 14,
+   "lat": 42.3597389,
+   "lon": -3.5591089,
+   "phone": "653812559",
+   "locality": "Cardeñuela Riopico",
+   "municipality": "Cardeñuela Riopico"
+  },
+  {
+   "id": "09-000100",
+   "name": "Albergue Turístico Hostel Punto B",
+   "pilgrim": false,
+   "beds": 25,
+   "lat": 42.4210222,
+   "lon": -3.1925564,
+   "phone": "947581620",
+   "locality": "Belorado",
+   "municipality": "Belorado"
+  },
+  {
+   "id": "47-000021",
+   "name": "El Trasto",
+   "pilgrim": false,
+   "beds": 114,
+   "phone": "915000850",
+   "locality": "Hornillos de Eresma",
+   "municipality": "Hornillos de Eresma"
+  },
+  {
+   "id": "47-000022",
+   "name": "Naturcampa",
+   "pilgrim": false,
+   "beds": 164,
+   "phone": "915000850",
+   "locality": "Matapozuelos",
+   "municipality": "Matapozuelos"
+  },
+  {
+   "id": "24-000167",
+   "name": "El Cordal de Laciana",
+   "pilgrim": false,
+   "beds": 50,
+   "phone": "987687881",
+   "locality": "Caboalles de Abajo",
+   "municipality": "Villablino"
+  },
+  {
+   "id": "09-000101",
+   "name": "Camino de Santovenia",
+   "pilgrim": false,
+   "beds": 24,
+   "phone": "650778146",
+   "locality": "Santovenia de Oca",
+   "municipality": "Arlanzón"
+  },
+  {
+   "id": "24-000168",
+   "name": "Albergue Venecia",
+   "pilgrim": false,
+   "beds": 14,
+   "phone": "629206074",
+   "locality": "Villafranca del Bierzo",
+   "municipality": "Villafranca del Bierzo"
+  },
+  {
+   "id": "24-000169",
+   "name": "El Catoute",
+   "pilgrim": false,
+   "beds": 30,
+   "phone": "987519507",
+   "locality": "Igueña",
+   "municipality": "Igüeña"
+  },
+  {
+   "id": "37-000026",
+   "name": "La Casa del Molinero",
+   "pilgrim": false,
+   "beds": 13,
+   "phone": "689008562",
+   "locality": "Calzada de Valdunciel",
+   "municipality": "Calzada de Valdunciel"
+  },
+  {
+   "id": "24-000170",
+   "name": "Dormero Albergue Casa de los Hidalgos",
+   "pilgrim": false,
+   "beds": 22,
+   "phone": "683598364",
+   "locality": "Hospital de Orbigo",
+   "municipality": "Hospital de Órbigo"
+  },
+  {
+   "id": "24-000171",
+   "name": "Valle Do Seo",
+   "pilgrim": false,
+   "beds": 20,
+   "phone": "987566428",
+   "locality": "San Fiz Do Seo",
+   "municipality": "Trabadelo"
+  },
+  {
+   "id": "47-000023",
+   "name": "Albergue Municipal de Viloria",
+   "pilgrim": false,
+   "beds": 20,
+   "phone": "983697706",
+   "locality": "Viloria",
+   "municipality": "Viloria"
+  },
+  {
+   "id": "09-000102",
+   "name": "El Descanso de San Juan",
+   "pilgrim": true,
+   "beds": 7,
+   "phone": "671825168",
+   "locality": "San Juan de Ortega",
+   "municipality": "Barrios de Colina"
+  },
+  {
+   "id": "24-000172",
+   "name": "Manuel Fuentes",
+   "pilgrim": false,
+   "beds": 16,
+   "phone": "987420806",
+   "locality": "Villavieja",
+   "municipality": "Priaranza del Bierzo"
+  },
+  {
+   "id": "24-000173",
+   "name": "Albergue el Caminante",
+   "pilgrim": true,
+   "beds": 39,
+   "phone": "987691098",
+   "locality": "Santa Catalina de Somoza",
+   "municipality": "Astorga"
+  },
+  {
+   "id": "24-000174",
+   "name": "La Senda",
+   "pilgrim": false,
+   "beds": 8,
+   "phone": "664291654",
+   "locality": "Medulas (Las)",
+   "municipality": "Carucedo"
+  },
+  {
+   "id": "42-000013",
+   "name": "Albergue Corral de la Peña",
+   "pilgrim": false,
+   "beds": 14,
+   "phone": "661176851",
+   "locality": "Bretun",
+   "municipality": "Villar del Río"
+  },
+  {
+   "id": "42-000014",
+   "name": "El Cid",
+   "pilgrim": true,
+   "beds": 8,
+   "phone": "975183473",
+   "locality": "Gormaz",
+   "municipality": "Gormaz"
+  },
+  {
+   "id": "09-000103",
+   "name": "Casa de las Escuelas del Ave Maria",
+   "pilgrim": false,
+   "beds": 58,
+   "phone": "696728859",
+   "locality": "Sargentes de la Lora",
+   "municipality": "Sargentes de la Lora"
+  },
+  {
+   "id": "42-000015",
+   "name": "La Estacion",
+   "pilgrim": false,
+   "beds": 15,
+   "lat": 41.190506,
+   "lon": -2.5095,
+   "phone": "975326183",
+   "locality": "Miño de Medinaceli",
+   "municipality": "Miño de Medinaceli"
+  },
+  {
+   "id": "24-000175",
+   "name": "Señor Oso",
+   "pilgrim": true,
+   "beds": 16,
+   "phone": "661761970",
+   "locality": "Molinaseca",
+   "municipality": "Molinaseca"
+  },
+  {
+   "id": "09-000104",
+   "name": "Hostel Catedral Burgos",
+   "pilgrim": false,
+   "beds": 136,
+   "phone": "647977329",
+   "locality": "Burgos",
+   "municipality": "Burgos"
+  },
+  {
+   "id": "09-000105",
+   "name": "Albergue de Espinosa",
+   "pilgrim": true,
+   "beds": 22,
+   "phone": "649034661",
+   "locality": "Espinosa del Camino",
+   "municipality": "Espinosa del Camino"
+  },
+  {
+   "id": "09-000106",
+   "name": "La Plazuela Verde",
+   "pilgrim": true,
+   "beds": 10,
+   "lat": 42.377296,
+   "lon": -3.50706,
+   "phone": "654301152",
+   "locality": "Atapuerca",
+   "municipality": "Atapuerca"
+  },
+  {
+   "id": "09-000107",
+   "name": "Albergue de Cilleruelo de Bezana",
+   "pilgrim": false,
+   "beds": 43,
+   "phone": "654024745",
+   "locality": "Cilleruelo de Bezana",
+   "municipality": "Valle de Valdebezana"
+  },
+  {
+   "id": "47-000024",
+   "name": "Hosting Duero",
+   "pilgrim": false,
+   "beds": 9,
+   "phone": "696435693",
+   "locality": "Pesquera de Duero",
+   "municipality": "Pesquera de Duero"
+  },
+  {
+   "id": "24-000180",
+   "name": "Nama Hostel",
+   "pilgrim": false,
+   "beds": 8,
+   "lat": 42.5968876,
+   "lon": -5.5998428,
+   "phone": "637642276",
+   "locality": "Leon",
+   "municipality": "León"
+  },
+  {
+   "id": "40-000028",
+   "name": "E.r.a.las Abesanas",
+   "pilgrim": false,
+   "beds": 12,
+   "phone": "654025831",
+   "locality": "Peñarrubias de Piron",
+   "municipality": "Escobar de Polendos"
+  },
+  {
+   "id": "09-000108",
+   "name": "Albergue Fuente Sidres",
+   "pilgrim": true,
+   "beds": 16,
+   "phone": "670668535",
+   "locality": "Castellanos de Castro",
+   "municipality": "Castellanos de Castro"
+  },
+  {
+   "id": "47-000025",
+   "name": "Las Rosas",
+   "pilgrim": false,
+   "beds": 12,
+   "phone": "607372798",
+   "locality": "Pollos",
+   "municipality": "Pollos"
+  },
+  {
+   "id": "24-000186",
+   "name": "L'abilleiru",
+   "pilgrim": false,
+   "beds": 14,
+   "phone": "615269057",
+   "locality": "Santibañez de Valdeiglesias",
+   "municipality": "Villares de Órbigo"
+  },
+  {
+   "id": "42-000016",
+   "name": "El Nogal",
+   "pilgrim": false,
+   "beds": 152,
+   "phone": "616418872",
+   "locality": "Valdeavellano de Tera",
+   "municipality": "Valdeavellano de Tera"
+  },
+  {
+   "id": "34-000049",
+   "name": "Albergue Perazancas",
+   "pilgrim": false,
+   "beds": 8,
+   "lat": 42.78497,
+   "lon": -4.421961,
+   "phone": "979890022",
+   "locality": "Perazancas de Ojeda",
+   "municipality": "Cervera de Pisuerga"
+  },
+  {
+   "id": "49-000038",
+   "name": "El Muelo",
+   "pilgrim": false,
+   "beds": 4,
+   "phone": "980656647",
+   "locality": "Otero de Bodas",
+   "municipality": "Otero de Bodas"
+  },
+  {
+   "id": "24-000187",
+   "name": "Casa Chelo",
+   "pilgrim": true,
+   "beds": 10,
+   "phone": "693328571",
+   "locality": "Foncebadon",
+   "municipality": "Santa Colomba de Somoza"
+  },
+  {
+   "id": "24-000188",
+   "name": "La Xana del Torio",
+   "pilgrim": false,
+   "beds": 16,
+   "lat": 42.790792,
+   "lon": -5.506905,
+   "phone": "652910311",
+   "locality": "Pedrun de Torio",
+   "municipality": "Garrafe de Torío"
+  },
+  {
+   "id": "49-000039",
+   "name": "El Roble",
+   "pilgrim": false,
+   "beds": 14,
+   "phone": "980590300",
+   "locality": "Tabara",
+   "municipality": "Tábara"
+  },
+  {
+   "id": "40-000029",
+   "name": "El Vivero",
+   "pilgrim": false,
+   "beds": 4,
+   "phone": "921127658",
+   "locality": "Muñoveros",
+   "municipality": "Muñoveros"
+  },
+  {
+   "id": "24-000192",
+   "name": "La Senda",
+   "pilgrim": true,
+   "beds": 24,
+   "lat": 42.4811111,
+   "lon": -6.2808333,
+   "phone": "620542247",
+   "locality": "Rabanal del Camino",
+   "municipality": "Santa Colomba de Somoza"
+  },
+  {
+   "id": "40-000030",
+   "name": "Albergue la Turruntera",
+   "pilgrim": false,
+   "beds": 34,
+   "phone": "606108278",
+   "locality": "Puebla de Pedraza",
+   "municipality": "Puebla de Pedraza"
+  },
+  {
+   "id": "09-000109",
+   "name": "Albergue la Rinconada",
+   "pilgrim": true,
+   "beds": 22,
+   "phone": "651931332",
+   "locality": "Castrojeriz",
+   "municipality": "Castrojeriz"
+  },
+  {
+   "id": "42-000017",
+   "name": "Albergue San Roque",
+   "pilgrim": false,
+   "beds": 10,
+   "phone": "689791474",
+   "locality": "Beraton",
+   "municipality": "Beratón"
+  },
+  {
+   "id": "24-000193",
+   "name": "Palacio Real Hostel",
+   "pilgrim": false,
+   "beds": 132,
+   "lat": 42.595647,
+   "lon": -5.569721,
+   "phone": "887880015",
+   "locality": "Leon",
+   "municipality": "León"
+  },
+  {
+   "id": "34-000053",
+   "name": "Albergue los Canarios",
+   "pilgrim": false,
+   "beds": 9,
+   "phone": "659976894",
+   "locality": "Calzadilla de la Cueza",
+   "municipality": "Cervatos de la Cueza"
+  },
+  {
+   "id": "24-000194",
+   "name": "Só Por Hoje",
+   "pilgrim": true,
+   "beds": 8,
+   "phone": "690749853",
+   "locality": "Astorga",
+   "municipality": "Astorga"
+  },
+  {
+   "id": "24-000196",
+   "name": "Albergue Municipal Castro Domun",
+   "pilgrim": false,
+   "beds": 15,
+   "phone": "987670010",
+   "locality": "Castrillo de Cabrera",
+   "municipality": "Castrillo de Cabrera"
+  },
+  {
+   "id": "40-000031",
+   "name": "La Magdalena",
+   "pilgrim": false,
+   "beds": 50,
+   "phone": "722529567",
+   "locality": "Cuellar",
+   "municipality": "Cuéllar"
+  },
+  {
+   "id": "05-000022",
+   "name": "Albergue de Categoría Superior Casa Aurora",
+   "pilgrim": false,
+   "beds": 11,
+   "phone": "685121282",
+   "locality": "Sanchidrian",
+   "municipality": "Sanchidrián"
+  },
+  {
+   "id": "24-000202",
+   "name": "Santa Marina",
+   "pilgrim": true,
+   "beds": 49,
+   "phone": "615302390",
+   "locality": "Molinaseca",
+   "municipality": "Molinaseca"
+  },
+  {
+   "id": "24-000205",
+   "name": "Palacio de Jabalquinto By Quartier",
+   "pilgrim": false,
+   "beds": 88,
+   "lat": 42.5964142,
+   "lon": -5.567581,
+   "phone": "620428758",
+   "locality": "Leon",
+   "municipality": "León"
+  },
+  {
+   "id": "34-000055",
+   "name": "El Caseron de Fuentes Carrionas",
+   "pilgrim": false,
+   "beds": 32,
+   "lat": 42.920496,
+   "lon": -4.763399,
+   "phone": "979184864",
+   "locality": "Cardaño de Abajo",
+   "municipality": "Velilla del Río Carrión"
+  },
+  {
+   "id": "47-000026",
+   "name": "Monasterio la Santa Espina",
+   "pilgrim": false,
+   "beds": 168,
+   "phone": "915429669",
+   "locality": "Castromonte",
+   "municipality": "Castromonte"
+  },
+  {
+   "id": "24-000206",
+   "name": "El Templarin",
+   "pilgrim": false,
+   "beds": 24,
+   "phone": "693508575",
+   "locality": "Ponferrada",
+   "municipality": "Ponferrada"
+  },
+  {
+   "id": "09-000110",
+   "name": "Espacio Interior",
+   "pilgrim": false,
+   "beds": 7,
+   "lat": 42.2885087,
+   "lon": -4.1386361,
+   "phone": "623955375",
+   "locality": "Castrojeriz",
+   "municipality": "Castrojeriz"
+  },
+  {
+   "id": "09-000111",
+   "name": "Albergue Villamayor",
+   "pilgrim": true,
+   "beds": 15,
+   "lat": 42.4281806,
+   "lon": -3.1358672,
+   "phone": "611333775",
+   "locality": "Villamayor del Rio",
+   "municipality": "Fresneña"
+  },
+  {
+   "id": "40-000032",
+   "name": "La Labranza",
+   "pilgrim": false,
+   "beds": 37,
+   "phone": "921556919",
+   "locality": "Grajera",
+   "municipality": "Grajera"
+  },
+  {
+   "id": "34-000056",
+   "name": "Albergue Jacobeo Julian Campo y Jose Santino Manza",
+   "pilgrim": false,
+   "beds": 20,
+   "lat": 42.254724,
+   "lon": -4.954724,
+   "phone": "675803795",
+   "locality": "Villada",
+   "municipality": "Villada"
+  },
+  {
+   "id": "24-000208",
+   "name": "Picos de Europa",
+   "pilgrim": false,
+   "beds": 12,
+   "phone": "987740993",
+   "locality": "Posada de Valdeon",
+   "municipality": "Posada de Valdeón"
+  },
+  {
+   "id": "42-000019",
+   "name": "Miradomos - Open Orbi",
+   "pilgrim": false,
+   "beds": 18,
+   "phone": "666073730",
+   "locality": "Lodares de Osma",
+   "municipality": "Burgo de Osma-ciudad de Osma"
+  },
+  {
+   "id": "24-000209",
+   "name": "El Campano",
+   "pilgrim": false,
+   "beds": 20,
+   "phone": "662481257",
+   "locality": "Villafranca del Bierzo",
+   "municipality": "Villafranca del Bierzo"
+  },
+  {
+   "id": "47-000027",
+   "name": "La Cija",
+   "pilgrim": false,
+   "beds": 13,
+   "phone": "687680359",
+   "locality": "Olmedo",
+   "municipality": "Olmedo"
+  },
+  {
+   "id": "09-000113",
+   "name": "Hostel Mola Burgos",
+   "pilgrim": false,
+   "beds": 116,
+   "lat": 42.338286,
+   "lon": -3.701221,
+   "phone": "634020380",
+   "locality": "Burgos",
+   "municipality": "Burgos"
+  },
+  {
+   "id": "47-000028",
+   "name": "Mirador de Campos",
+   "pilgrim": false,
+   "beds": 42,
+   "phone": "686916843",
+   "locality": "Tordehumos",
+   "municipality": "Tordehumos"
+  },
+  {
+   "id": "37-000029",
+   "name": "Albergue Alameda Amable",
+   "pilgrim": false,
+   "beds": 18,
+   "phone": "620069351",
+   "locality": "Zarza de Pumareda (La)",
+   "municipality": "Zarza de Pumareda (La)"
+  },
+  {
+   "id": "24-000213",
+   "name": "Hostel Alea",
+   "pilgrim": false,
+   "beds": 9,
+   "lat": 42.599855,
+   "lon": -5.567187,
+   "phone": "644818551",
+   "locality": "Leon",
+   "municipality": "León"
+  },
+  {
+   "id": "09-000114",
+   "name": "La Cuadra de Luisito",
+   "pilgrim": true,
+   "beds": 22,
+   "phone": "675161846",
+   "locality": "San Juan de Ortega",
+   "municipality": "Barrios de Colina"
+  },
+  {
+   "id": "37-000030",
+   "name": "Fmcmp Morasverdes",
+   "pilgrim": false,
+   "beds": 76,
+   "lat": 40.6025,
+   "lon": -6.2786111,
+   "phone": "915764737",
+   "locality": "Morasverdes",
+   "municipality": "Morasverdes"
+  },
+  {
+   "id": "47-000029",
+   "name": "Albergue Turístico Casa Elisa",
+   "pilgrim": false,
+   "beds": 8,
+   "lat": 41.7347222,
+   "lon": -5.3266667,
+   "phone": "983078782",
+   "locality": "San Pedro de Latarce",
+   "municipality": "San Pedro de Latarce"
+  },
+  {
+   "id": "09-000116",
+   "name": "La Casa del Abuelo Ii",
+   "pilgrim": false,
+   "beds": 20,
+   "lat": 42.3380556,
+   "lon": -3.9247222,
+   "phone": "661869618",
+   "locality": "Hornillos del Camino",
+   "municipality": "Hornillos del Camino"
+  },
+  {
+   "id": "09-000117",
+   "name": "La Casona de Revenga",
+   "pilgrim": false,
+   "beds": 60,
+   "lat": 41.9575,
+   "lon": -3.014278,
+   "phone": "699277067",
+   "locality": "Quintanar de la Sierra",
+   "municipality": "Quintanar de la Sierra"
+  },
+  {
+   "id": "05-000023",
+   "name": "El Bosque de la Herrezuela",
+   "pilgrim": false,
+   "beds": 80,
+   "lat": 40.182017,
+   "lon": -5.132112,
+   "phone": "622710786",
+   "locality": "Guisando",
+   "municipality": "Guisando"
+  },
+  {
+   "id": "34-000057",
+   "name": "Albergue Puente Fitero",
+   "pilgrim": true,
+   "beds": 19,
+   "phone": "658073707",
+   "locality": "Itero de la Vega",
+   "municipality": "Itero de la Vega"
+  },
+  {
+   "id": "34-000058",
+   "name": "Kyomu Resort Hostel",
+   "pilgrim": false,
+   "beds": 68,
+   "phone": "653803403",
+   "locality": "Velilla del Rio Carrion",
+   "municipality": "Velilla del Río Carrión"
+  },
+  {
+   "id": "34-000059",
+   "name": "Albergue Municipal Milenario Cruce de Caminos",
+   "pilgrim": false,
+   "beds": 8,
+   "lat": 42.4080556,
+   "lon": -4.3622222,
+   "phone": "979817001",
+   "locality": "Osorno",
+   "municipality": "Osorno la Mayor"
+  },
+  {
+   "id": "09-000118",
+   "name": "Albergue de Peregrinos San Roque",
+   "pilgrim": true,
+   "beds": 12,
+   "phone": "670742677",
+   "locality": "Villambistia",
+   "municipality": "Villambistia"
+  },
+  {
+   "id": "34-000060",
+   "name": "Albergue Municipal Peregrinos Poblacion de Campos",
+   "pilgrim": true,
+   "lat": 42.2688889,
+   "lon": -4.4444444,
+   "phone": "613821136",
+   "locality": "Poblacion de Campos",
+   "municipality": "Población de Campos"
+  },
+  {
+   "id": "34-000061",
+   "name": "Albergue de Peregrinos Municipal Orden de Malta",
+   "pilgrim": true,
+   "beds": 32,
+   "lat": 42.3161111,
+   "lon": -4.5425,
+   "phone": "979888041",
+   "locality": "Villalcazar de Sirga",
+   "municipality": "Villalcázar de Sirga"
+  },
+  {
+   "id": "05-000024",
+   "name": "Finca Hojaranzo",
+   "pilgrim": false,
+   "beds": 92,
+   "lat": 40.16,
+   "lon": -5.1952778,
+   "phone": "609293100",
+   "locality": "Candeleda",
+   "municipality": "Candeleda"
+  },
+  {
+   "id": "37-000031",
+   "name": "Albergue Municipal de Peñarandilla",
+   "pilgrim": false,
+   "beds": 10,
+   "lat": 40.8827222,
+   "lon": -5.393,
+   "phone": "923371035",
+   "locality": "Peñarandilla",
+   "municipality": "Peñarandilla"
+  },
+  {
+   "id": "09-000119",
+   "name": "Hostel Trovadores",
+   "pilgrim": false,
+   "beds": 34,
+   "phone": "947462030",
+   "locality": "Burgos",
+   "municipality": "Burgos"
+  },
+  {
+   "id": "05-000025",
+   "name": "San Anton",
+   "pilgrim": false,
+   "beds": 109,
+   "phone": "613113350",
+   "locality": "Villanueva del Campillo",
+   "municipality": "Villanueva del Campillo"
+  },
+  {
+   "id": "40-000033",
+   "name": "Las Navias. Albergue Inclusivo",
+   "pilgrim": false,
+   "beds": 35,
+   "lat": 41.2467111,
+   "lon": -3.4497972,
+   "phone": "614 011 183",
+   "locality": "Riofrio de Riaza",
+   "municipality": "Riofrío de Riaza"
+  },
+  {
+   "id": "34-000062",
+   "name": "Kyomu Resort Albergue",
+   "pilgrim": false,
+   "beds": 112,
+   "phone": "603286527",
+   "locality": "Velilla del Rio Carrion",
+   "municipality": "Velilla del Río Carrión"
+  },
+  {
+   "id": "34-000063",
+   "name": "Albergue Rural de Retiros de Bienestar",
+   "pilgrim": false,
+   "beds": 39,
+   "phone": "676886957",
+   "locality": "Salcedillo",
+   "municipality": "Brañosera"
+  },
+  {
+   "id": "47-000030",
+   "name": "Canolivera",
+   "pilgrim": false,
+   "beds": 16,
+   "phone": "658461722",
+   "locality": "San Miguel del Arroyo",
+   "municipality": "San Miguel del Arroyo"
+  },
+  {
+   "id": "37-000032",
+   "name": "Albergue Pico Cervero - Reina Quilama",
+   "pilgrim": false,
+   "beds": 32,
+   "lat": 40.6075,
+   "lon": -6.0083333,
+   "phone": "605353666",
+   "locality": "Navarredonda de la Rinconada",
+   "municipality": "Navarredonda de la Rinconada"
+  },
+  {
+   "id": "24-000217",
+   "name": "Bercianos 1900",
+   "pilgrim": false,
+   "beds": 20,
+   "phone": "623573582",
+   "locality": "Bercianos del Real Camino",
+   "municipality": "Bercianos del Real Camino"
+  },
+  {
+   "id": "24-000218",
+   "name": "Franciscanos Conventuales Ntra Sra. de los Ángeles",
+   "pilgrim": true,
+   "beds": 60,
+   "phone": "616313882",
+   "locality": "Astorga",
+   "municipality": "Astorga"
+  },
+  {
+   "id": "09-000120",
+   "name": "El Santo",
+   "pilgrim": false,
+   "beds": 10,
+   "lat": 42.3412409,
+   "lon": -3.7316217,
+   "phone": "639810820",
+   "locality": "Burgos",
+   "municipality": "Burgos"
+  },
+  {
+   "id": "09-000121",
+   "name": "Albergue Spinaz de Can Camino del Cid",
+   "pilgrim": false,
+   "beds": 34,
+   "lat": 41.7858333,
+   "lon": -3.3391667,
+   "phone": "670990686",
+   "locality": "Huerta de Rey",
+   "municipality": "Huerta de Rey"
+  },
+  {
+   "id": "09-000122",
+   "name": "Albergue Santa Maria la Real de Villarcayo",
+   "pilgrim": false,
+   "beds": 60,
+   "lat": 42.935005,
+   "lon": -3.568293,
+   "phone": "681682680",
+   "locality": "Villarcayo",
+   "municipality": "Villarcayo de Merindad de Castilla la Vieja"
+  },
+  {
+   "id": "47-000032",
+   "name": "Albergue Municipal de Bahabon de Valcorba",
+   "pilgrim": false,
+   "beds": 10,
+   "lat": 41.4803139,
+   "lon": -4.278,
+   "phone": "983697706",
+   "locality": "Bahabon",
+   "municipality": "Bahabón"
+  },
+  {
+   "id": "24-000219",
+   "name": "La Santa Siesta",
+   "pilgrim": true,
+   "beds": 32,
+   "phone": "987354572",
+   "locality": "Villadangos del Paramo",
+   "municipality": "Villadangos del Páramo"
+  },
+  {
+   "id": "37-000033",
+   "name": "Albergue Wabi Sabi",
+   "pilgrim": false,
+   "beds": 20,
+   "phone": "633836344",
+   "locality": "Huerta",
+   "municipality": "Huerta"
+  },
+  {
+   "id": "09-000123",
+   "name": "Aulas de la Naturaleza Quintanarlanza",
+   "pilgrim": false,
+   "beds": 64,
+   "lat": 41.9581349,
+   "lon": -3.014423,
+   "phone": "654170894",
+   "locality": "Quintanar de la Sierra",
+   "municipality": "Quintanar de la Sierra"
+  },
+  {
+   "id": "34-000064",
+   "name": "Albergue el Chiringuito del Camino",
+   "pilgrim": false,
+   "beds": 12,
+   "lat": 42.267644,
+   "lon": -4.404777,
+   "phone": "629925417",
+   "locality": "Fromista",
+   "municipality": "Frómista"
+  },
+  {
+   "id": "34-000065",
+   "name": "Antiguas Casas de los Maestros",
+   "pilgrim": false,
+   "beds": 28,
+   "lat": 42.15418,
+   "lon": -4.6918,
+   "phone": "692916382",
+   "locality": "Paredes de Nava",
+   "municipality": "Paredes de Nava"
+  },
+  {
+   "id": "34-000066",
+   "name": "Albergue Camino Real",
+   "pilgrim": true,
+   "beds": 32,
+   "phone": "600845108",
+   "locality": "Calzadilla de la Cueza",
+   "municipality": "Cervatos de la Cueza"
+  },
+  {
+   "id": "24-000221",
+   "name": "Le Velo",
+   "pilgrim": false,
+   "beds": 14,
+   "phone": "609728470",
+   "locality": "Virgen del Camino (La)",
+   "municipality": "Valverde de la Virgen"
+  },
+  {
+   "id": "05-000027",
+   "name": "Cruz del Gallo",
+   "pilgrim": false,
+   "beds": 50,
+   "phone": "675968930",
+   "locality": "Navalperal de Tormes",
+   "municipality": "Navalperal de Tormes"
+  },
+  {
+   "id": "24-000222",
+   "name": "Albergue de Boñar Camino Olvidado",
+   "pilgrim": true,
+   "beds": 16,
+   "lat": 42.8675278,
+   "lon": -5.3197778,
+   "phone": "664413952",
+   "locality": "Boñar",
+   "municipality": "Boñar"
+  },
+  {
+   "id": "42-000020",
+   "name": "Albergue Manuela Inn",
+   "pilgrim": false,
+   "beds": 20,
+   "phone": "602601080",
+   "locality": "Burgo de Osma (El)",
+   "municipality": "Burgo de Osma-ciudad de Osma"
+  },
+  {
+   "id": "24-000223",
+   "name": "Ítaca Albergue Urbano",
+   "pilgrim": false,
+   "beds": 4,
+   "phone": "679954756",
+   "locality": "Ponferrada",
+   "municipality": "Ponferrada"
+  },
+  {
+   "id": "24-000224",
+   "name": "My Rooms Hostel las Salas",
+   "pilgrim": false,
+   "beds": 36,
+   "phone": "660780472",
+   "locality": "Salas (Las)",
+   "municipality": "Crémenes"
+  },
+  {
+   "id": "24-000226",
+   "name": "Albergue Camino y Leyenda",
+   "pilgrim": true,
+   "beds": 18,
+   "lat": 42.65,
+   "lon": -6.8830556,
+   "phone": "680210292",
+   "locality": "Trabadelo",
+   "municipality": "Trabadelo"
+  },
+  {
+   "id": "24-000227",
+   "name": "Albergue de Peranzanes",
+   "pilgrim": false,
+   "phone": "646802303",
+   "locality": "Peranzanes",
+   "municipality": "Peranzanes"
+  },
+  {
+   "id": "24-000228",
+   "name": "Albergue la Pinguina",
+   "pilgrim": true,
+   "beds": 12,
+   "phone": "663143344",
+   "locality": "Mansilla de las Mulas",
+   "municipality": "Mansilla de las Mulas"
+  },
+  {
+   "id": "24-000229",
+   "name": "Rincón de Laciana",
+   "pilgrim": false,
+   "beds": 24,
+   "phone": "626080556",
+   "locality": "Caboalles de Abajo",
+   "municipality": "Villablino"
+  },
+  {
+   "id": "24-000230",
+   "name": "Paso Künig",
+   "pilgrim": true,
+   "beds": 10,
+   "phone": "987377086",
+   "locality": "Santa Marina del Rey",
+   "municipality": "Santa Marina del Rey"
+  },
+  {
+   "id": "24-000231",
+   "name": "Albergue Peregrinos Sueros de Cepeda",
+   "pilgrim": true,
+   "beds": 4,
+   "phone": "622213867",
+   "locality": "Sueros de Cepeda",
+   "municipality": "Villamejil"
+  },
+  {
+   "id": "34-000068",
+   "name": "Albergue Municipal de Calzadilla de la Cueza",
+   "pilgrim": true,
+   "beds": 32,
+   "phone": "686099813",
+   "locality": "Calzadilla de la Cueza",
+   "municipality": "Cervatos de la Cueza"
+  },
+  {
+   "id": "24-000232",
+   "name": "Edén del Acebo",
+   "pilgrim": true,
+   "beds": 6,
+   "phone": "629948108",
+   "locality": "Acebo",
+   "municipality": "Molinaseca"
+  },
+  {
+   "id": "09-000124",
+   "name": "Green Metropol Hostel",
+   "pilgrim": false,
+   "beds": 54,
+   "lat": 42.841541,
+   "lon": -3.1583813,
+   "phone": "605040361",
+   "locality": "San Zadornil",
+   "municipality": "Jurisdicción de San Zadornil"
+  },
+  {
+   "id": "24-000233",
+   "name": "Albergue Municipal de Grajal de Campos",
+   "pilgrim": true,
+   "beds": 18,
+   "lat": 42.3211667,
+   "lon": -5.0436111,
+   "phone": "628510242",
+   "locality": "Grajal de Campos",
+   "municipality": "Grajal de Campos"
+  },
+  {
+   "id": "37-000034",
+   "name": "Camino Hub Salamanca",
+   "pilgrim": false,
+   "beds": 80,
+   "phone": "614765500",
+   "locality": "Salamanca",
+   "municipality": "Salamanca"
+  },
+  {
+   "id": "24-000234",
+   "name": "Casa Miguel y Sally",
+   "pilgrim": false,
+   "beds": 52,
+   "phone": "616460673",
+   "locality": "Villanueva de las Manzanas",
+   "municipality": "Villanueva de las Manzanas"
+  },
+  {
+   "id": "05-000029",
+   "name": "Albergue Mar de la Moraña",
+   "pilgrim": false,
+   "beds": 48,
+   "phone": "920143141",
+   "locality": "Oso (El)",
+   "municipality": "Oso (El)"
+  }
+ ]
+}
