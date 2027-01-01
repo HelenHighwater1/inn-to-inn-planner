@@ -453,10 +453,15 @@ export function ItineraryTable() {
           <a href="/privacy.html" target="_blank">
             Privacy
           </a>
-          {/* CC BY-SA 4.0 credit for the albergue register's data */}
+          {/* the registers' licences (CC BY-SA 4.0, CC BY 4.0) ask for credit where their data is shown */}
           {activeTrek().xuntaAlbergues && (
             <a href="https://abertos.xunta.gal/" target="_blank" rel="noopener">
               Albergues: Xunta de Galicia
+            </a>
+          )}
+          {activeTrek().rnalHostels && (
+            <a href="https://dadosabertos.turismodeportugal.pt/" target="_blank" rel="noopener">
+              Hostels: Turismo de Portugal
             </a>
           )}
         </footer>

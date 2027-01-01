@@ -213,24 +213,30 @@ for (const e of raw.elements) {
   }
   pois.push(poi);
 }
-// Galicia's official albergue register (fetch-xunta-albergues.mjs): it marks the
-// OSM lodging it matches as an albergue with its beds, and adds the albergues OSM lacks
-if (TREK.xuntaAlbergues) {
-  const { albergues } = JSON.parse(readFileSync(join(ROOT, 'data', 'raw', 'xunta-albergues.json'), 'utf8'));
-  const metres = (a, b) => Math.hypot(...toXY(a.lat, a.lon, a.lat).map((v, i) => v - toXY(b.lat, b.lon, a.lat)[i]));
-  const GENERIC = new Set(['albergue', 'peregrinos', 'turistico', 'hostel', 'san', 'santa', 'santo', 'de', 'do', 'da', 'del', 'la', 'el', 'o', 'a', 'y', 'e']);
-  const words = s => (s ?? '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(w => w && !GENERIC.has(w));
-  // how alike two names are: distinctive words in common, also when one spells "Km 0" as "Km0"
-  const likeness = (x, y) => {
-    const xw = words(x), yw = words(y);
-    const shared = xw.filter(w => yw.includes(w)).length;
-    return shared || (xw.length && yw.length && (xw.join('').includes(yw.join('')) || yw.join('').includes(xw.join(''))) ? 1 : 0);
-  };
-  // OSM lodging a register entry can describe: not a hotel (Monte do Gozo has both), and each OSM place once
+// Official lodging registers: each entry marks the OSM lodging it matches with
+// the register's facts (an albergue with its beds), and entries OSM lacks are added
+const metres = (a, b) => Math.hypot(...toXY(a.lat, a.lon, a.lat).map((v, i) => v - toXY(b.lat, b.lon, a.lat)[i]));
+const GENERIC = new Set(['albergue', 'peregrinos', 'turistico', 'hostel', 'san', 'santa', 'santo', 'de', 'do', 'da', 'del', 'la', 'el', 'o', 'a', 'y', 'e']);
+const words = s => (s ?? '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(w => w && !GENERIC.has(w));
+// how alike two names are: distinctive words in common, also when one spells "Km 0" as "Km0"
+const likeness = (x, y) => {
+  const xw = words(x), yw = words(y);
+  const shared = xw.filter(w => yw.includes(w)).length;
+  return shared || (xw.length && yw.length && (xw.join('').includes(yw.join('')) || yw.join('').includes(xw.join(''))) ? 1 : 0);
+};
+// phone numbers as their last 9 digits; OSM may list several, separated by ";"
+const phones = s => new Set((s ?? '').split(/[;,]/).map(n => n.replace(/\D/g, '').slice(-9)).filter(n => n.length === 9));
+const taken = new Set(); // each OSM place takes one register entry
+
+/**
+ * Merge one register's entries ({ id, name, lat, lon, phone? }) into the POIs.
+ * `official(entry, osm)` gives the fields the register sets; `nameM(entry)` how
+ * far apart a same-named OSM place may be; `add(entry)` whether an entry OSM
+ * lacks is added.
+ */
+function mergeRegister(label, entries, { idPrefix, official, nameM = () => 150, add = () => true, accepts = () => true }) {
+  // OSM lodging an entry can describe: not a hotel (Monte do Gozo has both)
   const lodging = pois.filter(p => p.kind === 'accommodation' && !/\bhotel\b/i.test(p.name ?? ''));
-  const taken = new Set();
-  // phone numbers as their last 9 digits; OSM may list several, separated by ";"
-  const phones = s => new Set((s ?? '').split(/[;,]/).map(n => n.replace(/\D/g, '').slice(-9)).filter(n => n.length === 9));
   // the same place: one sharing its phone within 1 km (the two sources' pins can sit
   // hundreds of metres apart), else the nearby candidate whose name is most alike,
   // else a nameless one right next to it
@@ -238,33 +244,33 @@ if (TREK.xuntaAlbergues) {
     const tel = phones(a.phone);
     const byPhone = lodging.find(p => !taken.has(p.id) && metres(p, a) <= 1000 && [...phones(p.phone)].some(n => tel.has(n)));
     if (byPhone) return byPhone;
-    const near = lodging.filter(p => !taken.has(p.id) && metres(p, a) <= 150);
+    const near = lodging.filter(p => !taken.has(p.id) && metres(p, a) <= nameM(a) && accepts(p, a));
     const byName = near.map(p => [p, likeness(p.name, a.name)]).filter(([, n]) => n > 0);
     if (byName.length) return byName.sort(([p, n], [q, m]) => m - n || metres(p, a) - metres(q, a))[0][0];
     return near.find(p => metres(p, a) <= 40 && !words(p.name).length);
   };
   let matched = 0, added = 0;
-  for (const a of albergues) {
-    const id = `xunta-${a.id}`;
+  for (const a of entries) {
+    const id = `${idPrefix}-${a.id}`;
     fetched.add(id);
     if (overrides.exclude[id]) continue;
     const hit = nearestOnTrail(a.lat, a.lon);
     if (hit.distM > maxDistM('accommodation') && !overrides.keep[id]) continue;
-    const official = { subtype: 'albergue', ...(a.beds ? { beds: a.beds } : {}), ...(a.public ? { publicAlbergue: true } : {}) };
     const osm = sameAs(a);
     if (osm) {
-      Object.assign(osm, official);
+      Object.assign(osm, official(a, osm));
       osm.phone ??= a.phone;
       taken.add(osm.id);
       matched++;
       continue;
     }
+    if (!add(a)) continue;
     const alt = altPositions(hit, maxDistM('accommodation'));
     pois.push({
       id,
       name: a.name,
       kind: 'accommodation',
-      ...official,
+      ...official(a),
       lat: a.lat,
       lon: a.lon,
       seg: hit.seg,
@@ -275,7 +281,44 @@ if (TREK.xuntaAlbergues) {
     });
     added++;
   }
-  console.log(`xunta albergues: ${matched} matched OSM lodging, ${added} added`);
+  console.log(`${label}: ${matched} matched OSM lodging, ${added} added`);
+}
+
+// Galicia's official albergue register (fetch-xunta-albergues.mjs)
+if (TREK.xuntaAlbergues) {
+  const { albergues } = JSON.parse(readFileSync(join(ROOT, 'data', 'raw', 'xunta-albergues.json'), 'utf8'));
+  mergeRegister('xunta albergues', albergues, {
+    idPrefix: 'xunta',
+    official: a => ({ subtype: 'albergue', ...(a.beds ? { beds: a.beds } : {}), ...(a.public ? { publicAlbergue: true } : {}) }),
+  });
+}
+// Portugal's register of local lodging, its hostels (fetch-rnal-hostels.mjs). Many
+// of its positions are only a street or postcode's, flagged unreliable: those
+// match a same-named OSM place up to 400 m away and are not added on their own
+if (TREK.rnalHostels) {
+  // words that say what a place is or where, not which one it is
+  const PLACE_WORDS = new Set('house guest guesthouse guesthouses porto oporto suites suite lodge rooms room casa residencial inn al b bb bed breakfast city centre center downtown apartments hospedes hospedaria'.split(' '));
+  const distinct = name => words(name).filter(w => !PLACE_WORDS.has(w) && w.length > 1);
+  const { hostels } = JSON.parse(readFileSync(join(ROOT, 'data', 'raw', 'rnal-hostels.json'), 'utf8'));
+  const pilgrim = name => /\b(albergue|peregrin)/i.test(name ?? '');
+  mergeRegister('rnal hostels', hostels, {
+    idPrefix: 'rnal',
+    official: (a, osm) => ({
+      subtype: osm?.subtype === 'albergue' || pilgrim(a.name) || pilgrim(osm?.name) ? 'albergue' : 'hostel',
+      ...(a.beds ? { beds: a.beds } : {}),
+    }),
+    nameM: a => (a.reliable ? 150 : 400),
+    add: a => a.reliable,
+    // the register names businesses loosely ("Porto Sé House"), so a match needs a word
+    // that names this place, all of them for a loosely placed entry, and never relabels a hotel
+    accepts: (osm, a) => {
+      if (osm.subtype === 'hotel') return false;
+      const town = new Set(words(a.municipality));
+      const mine = distinct(a.name).filter(w => !town.has(w)), theirs = distinct(osm.name).filter(w => !town.has(w));
+      const shared = mine.filter(w => theirs.includes(w)).length;
+      return shared > 0 && (a.reliable || shared === Math.min(mine.length, theirs.length));
+    },
+  });
 }
 
 // added by hand: POIs missing from OSM or beyond the distance catchment
@@ -408,7 +451,13 @@ async function ogImage(site) {
 const OG_CACHE = join(ROOT, 'data', 'raw', 'og-cache.json');
 const ogCache = existsSync(OG_CACHE) ? JSON.parse(readFileSync(OG_CACHE, 'utf8')) : {};
 
+// Google Maps pages (some OSM `website` tags point at one) have a Static Maps og:image that
+// embeds Google's API key; never scrape them, and never keep an image URL carrying a key
+const GOOGLE_MAPS = /^https?:\/\/([^/]*\.)?(goo\.gl|maps\.google\.[a-z.]+|google\.[a-z.]+\/maps)(\/|$|\?)/i;
+const safeImage = url => (url && !/AIza|[?&](amp;)?key=|staticmap/i.test(url) ? url : null);
+
 async function enrichImages(list) {
+  for (const [site, url] of Object.entries(ogCache)) if (url && !safeImage(url)) ogCache[site] = null;
   let done = 0;
   const CONCURRENCY = 6;
   for (let i = 0; i < list.length; i += CONCURRENCY) {
@@ -418,13 +467,19 @@ async function enrichImages(list) {
         if (!p.imageUrl && p.commons) p.imageUrl = commonsFile(p.commons);
         if (!p.imageUrl && p.wikipedia) p.imageUrl = await wikipediaThumb(p.wikipedia);
         if (!p.imageUrl && p.wdImage) p.imageUrl = p.wdImage;
-        if (!p.imageUrl && p.website && !/(facebook|instagram)\.com/.test(p.website)) {
+        const scrape =
+          p.website &&
+          !/(facebook|instagram)\.com/.test(p.website) &&
+          !GOOGLE_MAPS.test(p.website);
+        if (!p.imageUrl && scrape) {
           if (p.website in ogCache) p.imageUrl = ogCache[p.website];
           else {
-            p.imageUrl = await ogImage(p.website);
+            p.imageUrl = safeImage(await ogImage(p.website));
             ogCache[p.website] = p.imageUrl;
           }
         }
+        p.imageUrl = safeImage(p.imageUrl);
+        if (!p.imageUrl) delete p.imageUrl;
         done++;
       }),
     );

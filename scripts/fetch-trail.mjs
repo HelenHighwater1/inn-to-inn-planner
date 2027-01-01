@@ -12,7 +12,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildNetwork, mainLineWayIds, nearestComponent } from './osm-route.mjs';
+import { assembleWays, buildNetwork, mainLineWayIds, nearestComponent } from './osm-route.mjs';
 import { attachElevation, haversineKm } from './elevation.mjs';
 import { trekArg } from './treks.config.mjs';
 
@@ -22,14 +22,15 @@ const TREK = trekArg(process.argv);
 const OUT = join(ROOT, TREK.networkOut);
 const VARIANTS = TREK.variants ?? [];
 // every relation the network is built from; each is fetched with its children
-const ROOTS = [...new Set([...TREK.routes.map(r => r.relation), ...VARIANTS.map(v => v.relation)])];
+const ROOTS = [...new Set([...TREK.routes.filter(r => r.relation).map(r => r.relation), ...VARIANTS.map(v => v.relation)])];
 const OVERPASS_MIRRORS = [
   'https://overpass-api.de/api/interpreter',
   'https://overpass.kumi.systems/api/interpreter',
   'https://overpass.private.coffee/api/interpreter',
 ];
 const UA = 'InnToInnPlanner/0.1 (personal hiking planner)';
-// max distance the assembler may bridge between disconnected way components
+// max distance the assembler may bridge between disconnected way components,
+// such as a ferry crossing
 const MAX_HOP_KM = 2;
 
 const refetch = process.argv.includes('--refetch');
@@ -91,78 +92,6 @@ function mainLineWays(rel, waysData, relId, exclude, role, start) {
   return { elements: kept };
 }
 
-// Walk the endpoint graph of member ways. The ways are unordered in the relation
-// and ideally form one simple path, but a route can span several components
-// (e.g. a short mapping gap) — on a dead end we hop to the nearest unused
-// terminal and keep going toward the goal.
-function assemble(waysData, start) {
-  const ways = waysData.elements.filter(e => e.type === 'way');
-  const wayById = new Map(ways.map(w => [w.id, w]));
-  const adj = new Map(); // endpoint nodeRef -> [{wayId, otherEnd}]
-  const addAdj = (k, v) => { if (!adj.has(k)) adj.set(k, []); adj.get(k).push(v); };
-  for (const w of ways) {
-    const s = w.nodes[0], e = w.nodes[w.nodes.length - 1];
-    addAdj(s, { wayId: w.id, otherEnd: e });
-    addAdj(e, { wayId: w.id, otherEnd: s });
-  }
-  const terminals = [...adj.entries()].filter(([, v]) => v.length === 1).map(([k]) => k);
-  if (terminals.length !== 2) {
-    console.warn(`expected 2 terminals, found ${terminals.length} — graph may have branches/gaps`);
-  }
-  // start at the terminal nearest the trek's configured trailhead; the far
-  // trailhead is the terminal farthest from it
-  const nodePos = new Map();
-  for (const w of ways) {
-    nodePos.set(w.nodes[0], w.geometry[0]);
-    nodePos.set(w.nodes[w.nodes.length - 1], w.geometry[w.geometry.length - 1]);
-  }
-  terminals.sort(
-    (a, b) => dist(nodePos.get(a), start) - dist(nodePos.get(b), start),
-  );
-  let at = terminals[0];
-  const goal = terminals[terminals.length - 1];
-  const used = new Set();
-  const chain = [];
-  while (at !== goal) {
-    const next = (adj.get(at) ?? []).find(x => !used.has(x.wayId));
-    if (!next) {
-      // dead end — pick up the nearest terminal of an unused component, but only
-      // if it is close: a far hop means the relation has an unrelated component,
-      // and bridging it would draw a fictitious walking segment
-      const cand = terminals.filter(t => adj.get(t)?.some(x => !used.has(x.wayId)));
-      if (!cand.length) { console.warn(`dead end before goal at node ${at}`); break; }
-      cand.sort(
-        (a, b) => dist(nodePos.get(a), nodePos.get(at)) - dist(nodePos.get(b), nodePos.get(at)),
-      );
-      const jump = dist(nodePos.get(at), nodePos.get(cand[0]));
-      if (jump > MAX_HOP_KM)
-        throw new Error(`dead end at node ${at}; nearest unused terminal is ${jump.toFixed(1)}km away — refusing to bridge`);
-      console.warn(`graph gap: hopping ${(jump * 1000).toFixed(0)}m to next component`);
-      at = cand[0];
-      continue;
-    }
-    const w = wayById.get(next.wayId);
-    const reversed = w.nodes[0] !== at;
-    chain.push({ id: w.id, reversed });
-    used.add(w.id);
-    at = next.otherEnd;
-  }
-  const unused = ways.filter(w => !used.has(w.id));
-  if (unused.length) console.warn(`unused ways: ${unused.length}`);
-  console.log(`assembled ${chain.length}/${ways.length} ways`);
-
-  const pts = [];
-  for (const { id, reversed } of chain) {
-    const geom = wayById.get(id).geometry;
-    const seq = reversed ? [...geom].reverse() : geom;
-    for (const p of seq) {
-      const last = pts[pts.length - 1];
-      if (!last || last.lat !== p.lat || last.lon !== p.lon) pts.push({ lat: p.lat, lon: p.lon });
-    }
-  }
-  return pts;
-}
-
 const dist = haversineKm;
 
 // densify so no segment exceeds maxStepKm
@@ -191,8 +120,14 @@ function smooth(pts, window = 5) {
 
 const { rel, ways } = await loadRaw();
 
-function polyline(label, relId, exclude, start, role) {
-  const pts = assemble(mainLineWays(rel, ways, relId, exclude, role, start), start);
+// `trimStart`: the relation runs on before the route's start (the Portugués
+// Central relation begins south of Porto), so the line begins at its point nearest it
+function polyline(label, relId, exclude, start, role, trimStart) {
+  const { pts, hops } = assembleWays(mainLineWays(rel, ways, relId, exclude, role, start).elements, start, {
+    maxHopKm: MAX_HOP_KM,
+    midway: trimStart,
+  });
+  for (const m of hops) console.warn(`${label}: bridged a ${m} m gap between pieces of the relation`);
   const km = pts.slice(1).reduce((s, p, i) => s + dist(pts[i], p), 0);
   const maxJump = Math.max(...pts.slice(1).map((p, i) => dist(pts[i], p)));
   console.log(`${label}: ${pts.length} pts, ${km.toFixed(1)} km, max gap ${(maxJump * 1000).toFixed(0)} m`);
@@ -200,12 +135,17 @@ function polyline(label, relId, exclude, start, role) {
   return pts;
 }
 
-const routes = TREK.routes.map(r => ({
-  id: r.id,
-  name: r.name,
-  continueOn: r.continueOn,
-  pts: polyline(`route ${r.id}`, r.relation, r.excludeRelations, r.start, r.role),
-}));
+// a route with `startOn` is a later start on another route's line (osm-route.mjs buildNetwork)
+const routes = TREK.routes.map(r =>
+  r.startOn
+    ? { id: r.id, name: r.name, startOn: r.startOn, start: r.start }
+    : {
+        id: r.id,
+        name: r.name,
+        continueOn: r.continueOn,
+        pts: polyline(`route ${r.id}`, r.relation, r.excludeRelations, r.start, r.role, r.trimStart),
+      },
+);
 const variants = VARIANTS.map(v => {
   const route = v.route ?? TREK.routes[0].id;
   const start = TREK.routes.find(r => r.id === route)?.start;

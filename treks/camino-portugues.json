@@ -1,0 +1,81 @@
+{
+  "id": "camino-portugues",
+  "name": "Camino Portugués",
+  "region": "Camino de Santiago",
+  "tagline": "From Porto, inland or by the sea",
+  "emblem": "rooster",
+  "accent": "#2F5D8A",
+  "country": ["PT", "ES"],
+  "language": "gl",
+  "units": "imperial",
+  "from": "Porto",
+  "to": "Santiago de Compostela",
+  "direction": { "forward": "To Santiago", "reverse": "From Santiago" },
+  "reversible": false,
+  "defaultStops": [
+    "Porto",
+    "São Pedro de Rates",
+    "Barcelos",
+    "Ponte de Lima",
+    "Rubiães",
+    "Tui",
+    "O Porriño",
+    "Redondela",
+    "Pontevedra",
+    "Caldas de Reis",
+    "Padrón",
+    "Santiago de Compostela"
+  ],
+  "routes": [
+    {
+      "id": "porto",
+      "name": "Central from Porto",
+      "relation": 12786090,
+      "start": { "lat": 41.1428, "lon": -8.6113 },
+      "trimStart": true
+    },
+    {
+      "id": "tui",
+      "name": "Central from Tui",
+      "startOn": "porto",
+      "start": { "lat": 42.0472, "lon": -8.6445 },
+      "from": "Tui",
+      "defaultStops": ["Tui", "O Porriño", "Redondela", "Pontevedra", "Caldas de Reis", "Padrón", "Santiago de Compostela"]
+    },
+    {
+      "id": "coastal",
+      "name": "Coastal from Porto",
+      "relation": 21994264,
+      "start": { "lat": 41.1428, "lon": -8.6113 },
+      "continueOn": "porto",
+      "defaultStops": [
+        "Porto",
+        "Vila do Conde",
+        "Esposende",
+        "Viana do Castelo",
+        "Caminha",
+        "A Guarda",
+        "Oia",
+        "Baiona",
+        "Vigo",
+        "Redondela",
+        "Pontevedra",
+        "Caldas de Reis",
+        "Padrón",
+        "Santiago de Compostela"
+      ]
+    }
+  ],
+  "lodging": ["hotel", "guest_house", "hostel", "bed_and_breakfast", "camp_site"],
+  "xuntaAlbergues": true,
+  "rnalHostels": true,
+  "primaryLodging": {
+    "label": "Albergues",
+    "subtypes": ["albergue", "hostel"],
+    "hint": "Pilgrim hostels, usually dorm beds at low prices. Many require a pilgrim credential.",
+    "otherHint": "Hotels, hostales, B&Bs and guest houses, open to anyone."
+  },
+  "placeTypes": ["city", "town", "village"],
+  "poiMaxDistM": { "food": 500 },
+  "poiKinds": ["accommodation", "food", "town"]
+}
