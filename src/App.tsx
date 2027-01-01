@@ -8,6 +8,7 @@ import {
 } from 'react';
 import { TrailMap } from './components/TrailMap';
 import { ItineraryTable, PrintSheet } from './components/ItineraryTable';
+import { useBottomSheet } from './components/BottomSheet';
 import { usePlanner } from './store';
 import {
   emblemUrl,
@@ -299,6 +300,9 @@ export default function App() {
   const route = usePlanner(s => s.route);
   const meta = TREKS[trek];
   const ends = routeEnds(meta, route);
+  const mainRef = useRef<HTMLElement>(null);
+  const asideRef = useRef<HTMLElement>(null);
+  const sheet = useBottomSheet(mainRef, asideRef);
 
   useEffect(() => {
     document.title = `${meta.name} — Inn-to-Inn Planner`;
@@ -401,9 +405,10 @@ export default function App() {
           </button>
         </div>
       </header>
-      <main>
+      <main ref={mainRef} data-sheet={sheet.snap}>
         <TrailMap key={`${trek}:${route}`} />
-        <aside aria-label="Itinerary">
+        <aside aria-label="Itinerary" ref={asideRef}>
+          {sheet.handle}
           <ItineraryTable />
           <PrintSheet />
         </aside>
