@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import { usePlanner } from '../store';
 import { climbTier } from '../lib/colors';
-import { deriveDays } from '../lib/itinerary';
+import { deriveDays, type DayRow, type Segment } from '../lib/itinerary';
 import { PrintMap } from './PrintMap';
 import { ElevationProfile } from './ElevationProfile';
 import {
@@ -18,6 +18,20 @@ import {
 } from '../lib/trail';
 import { variantDeltaKm } from '../lib/network';
 import { TREKS } from '../lib/treks';
+
+/** The day highlights the cards and the print sheet show: the longest walk and the most climbing. */
+function dayTags(days: DayRow[]): (seg: Segment) => string[] {
+  const walks = days.flatMap(d => (d.type === 'walk' ? [d.seg] : []));
+  const maxKm = Math.max(0, ...walks.map(s => s.distKm));
+  const maxGain = Math.max(0, ...walks.map(s => s.gainM));
+  return seg => {
+    if (!walks.includes(seg)) return [];
+    const tags: string[] = [];
+    if (seg.distKm === maxKm) tags.push('Longest');
+    if (seg.gainM === maxGain) tags.push('Most climbing');
+    return tags;
+  };
+}
 
 const ICONS = {
   route: (
@@ -119,9 +133,7 @@ export function ItineraryTable() {
   // each day ends with a night (walk/cab days at seg.to; a rest day adds another at the same stop)
   const nights = days.length;
 
-  const walkSegs = days.flatMap(d => (d.type === 'walk' ? [d.seg] : []));
-  const maxKm = Math.max(0, ...walkSegs.map(s => s.distKm));
-  const maxGain = Math.max(0, ...walkSegs.map(s => s.gainM));
+  const tagsFor = dayTags(days);
 
   const distVal = (km: number) => (imperial ? (km * 0.621371).toFixed(1) : km.toFixed(1));
   const distUnit = imperial ? 'mi' : 'km';
@@ -326,9 +338,7 @@ export function ItineraryTable() {
           const lodge = seg.to.lodgingId ? POIS.find(p => p.id === seg.to.lodgingId) : null;
           const lunchPoi = isCab ? null : lunch.find(p => p.id === lunchPick[seg.key]);
 
-          const tags: string[] = [];
-          if (!isCab && seg.distKm === maxKm) tags.push('Longest');
-          if (!isCab && seg.gainM === maxGain) tags.push('Most climbing');
+          const tags = tagsFor(seg);
 
           return (
             <div key={seg.key} className={`day-card${sel ? ' selected' : ''}${isCab ? ' cab' : ''}`}>
@@ -489,13 +499,34 @@ export function PrintSheet() {
   const poi = (id?: string) => (id ? (POIS.find(p => p.id === id) ?? null) : null);
   const exLabels = (key: string) =>
     (extras[key] ?? []).map(e => poi(e.poiId)?.name ?? e.text).filter((x): x is string => !!x);
-  const stay = (p: Poi | null) =>
-    p
-      ? `Staying: ${p.name ?? 'lodging'}` +
-        (p.detour ? ` — ${fmtKm(p.detour.distM / 1000, imperial)} walk each way off trail` : '') +
-        (p.phone ? ` · ${p.phone}` : '') +
-        (p.website ? ` — ${p.website}` : '')
-      : null;
+  const tagsFor = dayTags(days);
+  // a picked place's name and how to reach it, else a line to write one in by hand
+  const lodging = (p: Poi | null) => (
+    <p className="ps-field">
+      <span className="ps-label">Lodging</span>
+      {p ? (
+        <span>
+          {p.name ?? p.subtype.replaceAll('_', ' ')}
+          {p.detour ? ` · ${fmtKm(p.detour.distM / 1000, imperial)} walk each way off trail` : ''}
+          {p.phone ? ` · ${p.phone}` : ''}
+          {p.website ? ` · ${p.website}` : ''}
+        </span>
+      ) : (
+        <span className="ps-blank" aria-label="Not chosen yet" />
+      )}
+    </p>
+  );
+  const notes = (key: string) => {
+    const ex = exLabels(key);
+    return (
+      ex.length > 0 && (
+        <p className="ps-field">
+          <span className="ps-label">Also</span>
+          <span>{ex.join(' · ')}</span>
+        </p>
+      )
+    );
+  };
 
   return (
     <div className="print-sheet">
@@ -511,21 +542,14 @@ export function PrintSheet() {
       {days.map((d, i) => {
         if (d.type === 'rest') {
           const rk = `rest:${d.stop.id}:${d.num}`;
-          const ex = exLabels(rk);
           return (
             <section key={rk}>
               <h2>
                 Day {i + 1} — Rest day at {d.stop.name}
                 {d.of > 1 ? ` (${d.num} of ${d.of})` : ''}
               </h2>
-              {stay(poi(d.stop.lodgingId)) && <p>{stay(poi(d.stop.lodgingId))}</p>}
-              {ex.length > 0 && (
-                <ul>
-                  {ex.map((x, j) => (
-                    <li key={j}>{x}</li>
-                  ))}
-                </ul>
-              )}
+              {notes(rk)}
+              {lodging(poi(d.stop.lodgingId))}
             </section>
           );
         }
@@ -533,33 +557,35 @@ export function PrintSheet() {
         const isCab = d.type === 'cab';
         const lunch = isCab ? [] : lunchPois(seg.from.trailIdx, seg.to.trailIdx);
         const lunchPoi = lunch.find(p => p.id === lunchPick[seg.key]);
-        const ex = exLabels(seg.key);
         return (
           <section key={seg.key}>
             <h2>
               Day {i + 1} — {seg.from.name} → {seg.to.name}
+              {tagsFor(seg).map(t => (
+                <span key={t} className="ps-tag">
+                  {t}
+                </span>
+              ))}
             </h2>
-            <p>
+            <p className="ps-stats">
               {isCab
                 ? `By taxi ≈${fmtKm(seg.cabKm, imperial)}`
                 : `${fmtKm(seg.distKm, imperial)} walking · ${fmtM(seg.gainM, imperial)} climbing · ${fmtM(seg.lossM, imperial)} descent`}
             </p>
-            {lunchPoi ? (
-              <p>
-                Lunch: {lunchPoi.name ?? lunchPoi.subtype.replaceAll('_', ' ')}
-                {lunchPoi.website ? ` — ${lunchPoi.website}` : ''}
+            {!isCab && (
+              <p className="ps-field">
+                <span className="ps-label">Lunch</span>
+                <span>
+                  {lunchPoi
+                    ? (lunchPoi.name ?? lunchPoi.subtype.replaceAll('_', ' '))
+                    : lunch.length > 0
+                      ? `${lunch.length} lunch stop${lunch.length > 1 ? 's' : ''}`
+                      : 'Pack a lunch'}
+                </span>
               </p>
-            ) : (
-              lunch.length > 0 && <p>Lunch options: {lunch.map(p => p.name).filter(Boolean).join(', ')}</p>
             )}
-            {ex.length > 0 && (
-              <ul>
-                {ex.map((x, j) => (
-                  <li key={j}>{x}</li>
-                ))}
-              </ul>
-            )}
-            {stay(poi(seg.to.lodgingId)) && <p>{stay(poi(seg.to.lodgingId))}</p>}
+            {notes(seg.key)}
+            {lodging(poi(seg.to.lodgingId))}
           </section>
         );
       })}

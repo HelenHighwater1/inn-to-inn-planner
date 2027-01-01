@@ -1453,6 +1453,23 @@ aside {
     border: 0;
   }
 
+  /* a printed page is narrower than 768px, so undo the phone bottom sheet's look */
+  body,
+  .app {
+    background: #fff;
+  }
+
+  .app aside {
+    background: none;
+    border-top: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .app aside::before {
+    display: none;
+  }
+
   .print-sheet {
     display: block;
     padding: 16px;
@@ -1474,22 +1491,60 @@ aside {
     margin: 0 0 14px;
   }
 
+  .print-sheet section {
+    break-inside: avoid;
+  }
+
   .print-sheet h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
     font-family: var(--serif);
     font-size: 15.5px;
-    margin: 14px 0 2px;
+    margin: 12px 0 2px;
     border-bottom: 1px solid #ccc;
     padding-bottom: 2px;
   }
 
-  .print-sheet p,
-  .print-sheet ul {
-    font-size: 12.5px;
-    margin: 3px 0;
+  /* the app's day highlights, as outlined pills that survive black-and-white printing */
+  .print-sheet .ps-tag {
+    padding: 0 7px;
+    border: 1px solid #999;
+    border-radius: 999px;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.6;
   }
 
-  .print-sheet ul {
-    padding-left: 18px;
+  .print-sheet .ps-stats {
+    color: #444;
+  }
+
+  .print-sheet .ps-field {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .print-sheet .ps-label {
+    flex: none;
+    width: 56px;
+    font-weight: 600;
+  }
+
+  /* a line to write the night's lodging on by hand */
+  .print-sheet .ps-blank {
+    flex: 1;
+    max-width: 360px;
+    height: 16px;
+    border-bottom: 1px solid #888;
+  }
+
+  .print-sheet p {
+    font-size: 12.5px;
+    margin: 3px 0;
   }
 
   .print-map-render {
@@ -1501,16 +1556,20 @@ aside {
     break-inside: avoid;
   }
 
+  /* short enough that a week's plan and its map fit on one sheet */
   .ps-map img {
     display: block;
-    width: 100%;
-    height: auto;
+    width: auto;
+    max-width: 100%;
+    max-height: 3in;
+    margin: 0 auto;
     border: 1px solid #ccc;
     border-radius: 4px;
   }
 
   .ps-map figcaption {
-    margin-top: 3px;
+    margin: 3px auto 0;
+    max-width: calc(3in * 1.6);
     font-size: 9px;
     color: #666;
     text-align: right;
