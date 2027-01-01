@@ -515,6 +515,13 @@ aside {
   background: var(--moss-tint);
 }
 
+/* a mouse can hover a chip for its hint, so the info button is only for touch */
+@media (hover: hover) and (pointer: fine) {
+  .chip-info {
+    display: none;
+  }
+}
+
 .chip-tip {
   position: absolute;
   top: 74px;
@@ -629,6 +636,28 @@ aside {
   box-shadow: var(--shadow-float);
   cursor: pointer;
   z-index: 2;
+}
+
+/* Terms, Privacy, and data credits, after the last day card */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 12px;
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: 10.5px;
+  cursor: default;
+}
+
+.site-footer a {
+  color: #8a8e82;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--muted);
+  text-decoration: underline;
 }
 
 /* maplibre chrome */
