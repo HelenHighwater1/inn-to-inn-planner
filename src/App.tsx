@@ -6,6 +6,7 @@ import {
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
+import { Analytics, track, type BeforeSend } from '@vercel/analytics/react';
 import { TrailMap } from './components/TrailMap';
 import { ItineraryTable, PrintSheet } from './components/ItineraryTable';
 import { useBottomSheet } from './components/BottomSheet';
@@ -111,9 +112,11 @@ function TrekPicker() {
   const pickRoute = (t: TrekConfig, routeId: string) => {
     setOpen(false);
     if (t.id === trek) {
+      track('Route picked', { trek: t.id, route: routeId });
       if (pendingTrek) void setTrek(trek); // re-picking the open trek cancels a trek still downloading
       return setRoute(routeId);
     }
+    track('Route picked', { trek: t.id, route: routeId });
     setPicked({ trek: t.id, route: routeId });
     // switching treks opens its last-used route; then move to the picked one.
     // With the data already here both happen in this click, so the page switches once.
@@ -290,6 +293,9 @@ function BrandLogo() {
   );
 }
 
+/** Analytics get the page address without the plan a share link carries (#i=…) or any query. */
+const dropPlanFromUrl: BeforeSend = e => ({ ...e, url: e.url.replace(/[?#].*$/, '') });
+
 export default function App() {
   const imperial = usePlanner(s => s.imperial);
   const setImperial = usePlanner(s => s.setImperial);
@@ -307,6 +313,16 @@ export default function App() {
   useEffect(() => {
     document.title = `${meta.name} — Inn-to-Inn Planner`;
   }, [meta.name]);
+
+  // usage analytics carry only trek and route IDs (the <Analytics> below, a child,
+  // sets up tracking before these effects run; without it, track() does nothing)
+  useEffect(() => track('Trek opened', { trek }), [trek]);
+  useEffect(() => {
+    // the print button and the browser's own Print both fire this
+    const onPrint = () => track('Itinerary printed', { trek, route });
+    window.addEventListener('beforeprint', onPrint);
+    return () => window.removeEventListener('beforeprint', onPrint);
+  }, [trek, route]);
 
   return (
     <div className="app" style={{ '--trek-accent': meta.accent } as CSSProperties}>
@@ -413,6 +429,8 @@ export default function App() {
           <PrintSheet />
         </aside>
       </main>
+      {/* not in local dev */}
+      {import.meta.env.PROD && <Analytics beforeSend={dropPlanFromUrl} />}
     </div>
   );
 }
