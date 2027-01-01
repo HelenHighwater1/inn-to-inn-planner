@@ -515,8 +515,9 @@ aside {
   background: var(--moss-tint);
 }
 
-/* a mouse can hover a chip for its hint, so the info button is only for touch */
-@media (hover: hover) and (pointer: fine) {
+/* a mouse can hover a chip for its hint, so the info button is only for touch
+   (including touchscreen laptops, whose primary pointer may be a mouse) */
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
   .chip-info {
     display: none;
   }
@@ -651,12 +652,12 @@ aside {
 }
 
 .site-footer a {
-  color: #8a8e82;
+  color: var(--muted);
   text-decoration: none;
 }
 
 .site-footer a:hover {
-  color: var(--muted);
+  color: var(--ink);
   text-decoration: underline;
 }
 
