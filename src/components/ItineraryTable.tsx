@@ -459,6 +459,11 @@ export function ItineraryTable() {
               Albergues: Xunta de Galicia
             </a>
           )}
+          {activeTrek().cylAlbergues && (
+            <a href="https://datosabiertos.jcyl.es/" target="_blank" rel="noopener">
+              Albergues: Junta de Castilla y León
+            </a>
+          )}
           {activeTrek().rnalHostels && (
             <a href="https://dadosabertos.turismodeportugal.pt/" target="_blank" rel="noopener">
               Hostels: Turismo de Portugal

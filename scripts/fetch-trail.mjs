@@ -23,6 +23,8 @@ const OUT = join(ROOT, TREK.networkOut);
 const VARIANTS = TREK.variants ?? [];
 // every relation the network is built from; each is fetched with its children
 const ROOTS = [...new Set([...TREK.routes.filter(r => r.relation).map(r => r.relation), ...VARIANTS.map(v => v.relation)])];
+// ways a variant needs that OSM maps only in some other relation
+const EXTRA_WAYS = VARIANTS.flatMap(v => v.ways ?? []);
 const OVERPASS_MIRRORS = [
   'https://overpass-api.de/api/interpreter',
   'https://overpass.kumi.systems/api/interpreter',
@@ -70,7 +72,8 @@ async function loadRaw() {
   // then the ways of all of them; mainLineWays() picks the main line
   const tree = `relation(id:${ROOTS.join(',')});complete{(._;rel(r););}`;
   const rel = await overpass(`[out:json][timeout:90];${tree}out body;`);
-  const ways = await overpass(`[out:json][timeout:180];${tree}way(r);out geom;`);
+  const extra = EXTRA_WAYS.length ? `way(id:${EXTRA_WAYS.join(',')});` : '';
+  const ways = await overpass(`[out:json][timeout:180];(${tree}way(r);${extra});out geom;`);
   writeFileSync(relPath, JSON.stringify(rel));
   writeFileSync(waysPath, JSON.stringify(ways));
   return { rel, ways };
@@ -79,15 +82,20 @@ async function loadRaw() {
 // keep only main-line ways (see osm-route.mjs); a way missing from the cached
 // ways means the two cache files are out of step or the config changed
 // `role` builds the line from ways with that member role instead (see the
-// route config), keeping only the stretch nearest the route's start
-function mainLineWays(rel, waysData, relId, exclude, role, start) {
-  const ids = mainLineWayIds(rel.elements, relId, exclude, role);
+// route config), keeping only the stretch nearest the route's start; `near`
+// keeps only the stretch nearest that point (a variant among many alternatives);
+// `ways` adds ways the relation lacks and `excludeWays` drops ways it has, such as
+// a roadside alternative the shortest walk would otherwise take
+function mainLineWays(rel, waysData, relId, exclude, role, start, near, extraWays = [], excludeWays = []) {
+  const ids = [...mainLineWayIds(rel.elements, relId, exclude, role), ...extraWays];
   const byId = new Map(waysData.elements.filter(e => e.type === 'way').map(w => [w.id, w]));
   const missing = ids.filter(id => !byId.has(id));
   if (missing.length)
     console.warn(`main-line ways missing from ${TREK.rawWays}: ${missing.join(', ')} — rerun with --refetch`);
   let kept = ids.filter(id => byId.has(id)).map(id => byId.get(id));
-  if (role) kept = nearestComponent(kept, start);
+  if (role || near) kept = nearestComponent(kept, near ?? start);
+  // after the stretch is chosen, so a dropped way's junction still links it
+  kept = kept.filter(w => !excludeWays.includes(w.id));
   console.log(`relation ${relId}${role ? ` (${role})` : ''}: ${kept.length} of ${byId.size} fetched ways`);
   return { elements: kept };
 }
@@ -122,8 +130,9 @@ const { rel, ways } = await loadRaw();
 
 // `trimStart`: the relation runs on before the route's start (the Portugués
 // Central relation begins south of Porto), so the line begins at its point nearest it
-function polyline(label, relId, exclude, start, role, trimStart) {
-  const { pts, hops } = assembleWays(mainLineWays(rel, ways, relId, exclude, role, start).elements, start, {
+function polyline(label, relId, exclude, start, role, trimStart, near, extraWays, excludeWays) {
+  const lineWays = mainLineWays(rel, ways, relId, exclude, role, start, near, extraWays, excludeWays);
+  const { pts, hops } = assembleWays(lineWays.elements, start, {
     maxHopKm: MAX_HOP_KM,
     midway: trimStart,
   });
@@ -149,7 +158,12 @@ const routes = TREK.routes.map(r =>
 const variants = VARIANTS.map(v => {
   const route = v.route ?? TREK.routes[0].id;
   const start = TREK.routes.find(r => r.id === route)?.start;
-  return { id: v.id, name: v.name, route, pts: polyline(`variant ${v.id}`, v.relation, v.excludeRelations, start, v.role) };
+  return {
+    id: v.id,
+    name: v.name,
+    route,
+    pts: polyline(`variant ${v.id}`, v.relation, v.excludeRelations, start, v.role, false, v.near, v.ways, v.excludeWays),
+  };
 });
 const net = buildNetwork(routes, variants);
 

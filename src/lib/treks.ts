@@ -40,6 +40,9 @@ export interface TrekConfig {
     relation: number;
     excludeRelations?: number[];
     role?: string;
+    near?: { lat: number; lon: number }; // only the relation's stretch nearest this point
+    ways?: number[]; // OSM ways it needs that are mapped only in another relation
+    excludeWays?: number[]; // relation ways to leave out, such as a roadside alternative
   }[];
   lodging: string[]; // tourism=* values that count as lodging; ones named "Albergue …" get subtype albergue
   placeTypes?: string[]; // place=* values shown as towns (default: city, town, village, hamlet)
@@ -47,6 +50,7 @@ export interface TrekConfig {
   poiKinds: Poi['kind'][]; // which POI layers the trail has
   xuntaAlbergues?: boolean; // fetch-pois merges Galicia's official albergue register
   rnalHostels?: boolean; // fetch-pois merges the hostels in Portugal's register of local lodging
+  cylAlbergues?: boolean; // fetch-pois merges Castilla y León's register of tourist albergues
   // lodging split into a primary filter (these subtypes, under this label) and "Other lodging";
   // the hints explain each filter in a tooltip on its map chip
   primaryLodging?: { label: string; subtypes: string[]; hint?: string; otherHint?: string };

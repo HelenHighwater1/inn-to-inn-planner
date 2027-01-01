@@ -1,5 +1,5 @@
 // Builds a trek's pois.json: accommodation, food, and towns near the trail.
-// Fetches a trail-bounding-box Overpass query (cached in data/raw/), then keeps
+// Fetches an Overpass query of a corridor around the trail (cached in data/raw/), then keeps
 // only POIs within their kind's distance (poi-rules.mjs) of any segment of the trek's network, recording
 // each POI's nearest point as a segment id plus a fractional index on it.
 //
@@ -20,7 +20,6 @@ const NETWORK = JSON.parse(readFileSync(join(ROOT, TREK.networkOut), 'utf8'));
 const SEGMENTS = NETWORK.segments;
 // segment order for sorting: routes' paths first, then variants
 const SEG_ORDER = [...new Set([...NETWORK.routes, ...NETWORK.variants].flatMap(r => r.path))];
-const ALL_POINTS = Object.values(SEGMENTS).flat();
 const OUT = join(ROOT, TREK.poisOut);
 const { lodging: LODGING, kinds: KINDS, places: PLACES, nameOf, classify, maxDistM } = poiRules(TREK);
 const UA = 'InnToInnPlanner/0.1 (personal hiking planner)';
@@ -33,19 +32,25 @@ const OVERPASS_MIRRORS = [
 const refetch = process.argv.includes('--refetch');
 mkdirSync(join(ROOT, 'data', 'raw'), { recursive: true });
 
-const lats = ALL_POINTS.map(p => p.lat), lons = ALL_POINTS.map(p => p.lon);
-const pad = 0.04; // ~4km
-const bbox = `${Math.min(...lats) - pad},${Math.min(...lons) - pad},${Math.max(...lats) + pad},${Math.max(...lons) + pad}`;
+// the query covers a corridor 4 km either side of the trail: a bounding box of a
+// long trail such as the Camino Francés would take in most of northern Spain.
+// Each segment is a line of points about 1 km apart (Overpass `around` a line)
+const CORRIDOR_M = 4000;
+const corridors = Object.values(SEGMENTS).map(pts => {
+  const line = pts.filter((p, i) => i === 0 || i === pts.length - 1 || Math.floor(p.cumDistKm) > Math.floor(pts[i - 1].cumDistKm));
+  return `(around:${CORRIDOR_M},${line.map(p => `${p.lat},${p.lon}`).join(',')})`;
+});
 // The query uses the same tag lists as poiRules' classifier, and its regexes
 // are anchored: unanchored, `pub` matched `public_bookcase`.
 const anyOf = values => `^(${values.join('|')})$`;
-const QUERY = `[out:json][timeout:120];(
-  nwr["tourism"~"${anyOf(LODGING)}"](${bbox});
-  nwr["amenity"~"${anyOf(FOOD)}"](${bbox});
-${KINDS.has('distillery') ? `  nwr["craft"="distillery"](${bbox});
-  nwr["man_made"="distillery"](${bbox});
-  nwr["distillery"](${bbox});
-` : ''}  nwr["place"~"${anyOf(PLACES)}"](${bbox});
+const FILTERS = [
+  `["tourism"~"${anyOf(LODGING)}"]`,
+  `["amenity"~"${anyOf(FOOD)}"]`,
+  ...(KINDS.has('distillery') ? ['["craft"="distillery"]', '["man_made"="distillery"]', '["distillery"]'] : []),
+  `["place"~"${anyOf(PLACES)}"]`,
+];
+const QUERY = `[out:json][timeout:300];(
+${FILTERS.flatMap(f => corridors.map(c => `  nwr${f}${c};`)).join('\n')}
 );out center tags;`;
 
 async function loadRaw() {
@@ -234,7 +239,7 @@ const taken = new Set(); // each OSM place takes one register entry
  * far apart a same-named OSM place may be; `add(entry)` whether an entry OSM
  * lacks is added.
  */
-function mergeRegister(label, entries, { idPrefix, official, nameM = () => 150, add = () => true, accepts = () => true }) {
+function mergeRegister(label, entries, { idPrefix, official, nameM = () => 150, phoneM = () => 1000, add = () => true, accepts = () => true }) {
   // OSM lodging an entry can describe: not a hotel (Monte do Gozo has both)
   const lodging = pois.filter(p => p.kind === 'accommodation' && !/\bhotel\b/i.test(p.name ?? ''));
   // the same place: one sharing its phone within 1 km (the two sources' pins can sit
@@ -242,7 +247,7 @@ function mergeRegister(label, entries, { idPrefix, official, nameM = () => 150, 
   // else a nameless one right next to it
   const sameAs = a => {
     const tel = phones(a.phone);
-    const byPhone = lodging.find(p => !taken.has(p.id) && metres(p, a) <= 1000 && [...phones(p.phone)].some(n => tel.has(n)));
+    const byPhone = lodging.find(p => !taken.has(p.id) && metres(p, a) <= phoneM(a) && [...phones(p.phone)].some(n => tel.has(n)));
     if (byPhone) return byPhone;
     const near = lodging.filter(p => !taken.has(p.id) && metres(p, a) <= nameM(a) && accepts(p, a));
     const byName = near.map(p => [p, likeness(p.name, a.name)]).filter(([, n]) => n > 0);
@@ -292,6 +297,45 @@ if (TREK.xuntaAlbergues) {
     official: a => ({ subtype: 'albergue', ...(a.beds ? { beds: a.beds } : {}), ...(a.public ? { publicAlbergue: true } : {}) }),
   });
 }
+// Castilla y León's register of tourist albergues (fetch-cyl-albergues.mjs). Two
+// thirds of its entries have no coordinates: those sit at their locality's town,
+// match by phone within 3 km or by a strict name match within 1.5 km, and are not
+// added on their own
+if (TREK.cylAlbergues) {
+  const { albergues } = JSON.parse(readFileSync(join(ROOT, 'data', 'raw', 'cyl-albergues.json'), 'utf8'));
+  const key = s => words(s).join(' ');
+  const towns = new Map(pois.filter(p => p.kind === 'town').map(p => [key(p.name), p]));
+  const placed = albergues.flatMap(a => {
+    if (a.lat) return [{ ...a, reliable: true }];
+    const town = towns.get(key(a.locality)) ?? towns.get(key(a.municipality));
+    return town ? [{ ...a, lat: town.lat, lon: town.lon, reliable: false }] : [];
+  });
+  const PLACE_WORDS = new Set('municipal parroquial privado turistico turistica casa camino peregrino hostal'.split(' '));
+  mergeRegister('cyl albergues', placed, {
+    idPrefix: 'cyl',
+    // every entry is an albergue turístico in law, but only some are pilgrim-only: the
+    // rest show as hostels unless their name says albergue; a matched campsite stays one
+    official: (a, osm) => ({
+      ...(osm?.subtype === 'camp_site'
+        ? {}
+        : { subtype: a.pilgrim || /albergue/i.test(osm?.name ?? a.name) ? 'albergue' : 'hostel' }),
+      ...(a.beds ? { beds: a.beds } : {}),
+    }),
+    nameM: a => (a.reliable ? 150 : 1500),
+    phoneM: a => (a.reliable ? 1000 : 3000),
+    add: a => a.reliable,
+    // a town-placed entry needs every distinctive word of the shorter name, not just "Municipal"
+    accepts: (osm, a) => {
+      if (a.reliable) return true;
+      const town = new Set([...words(a.locality), ...words(a.municipality)]);
+      const distinct = n => words(n).filter(w => !PLACE_WORDS.has(w) && !town.has(w) && w.length > 1);
+      const mine = distinct(a.name), theirs = distinct(osm.name);
+      const shared = mine.filter(w => theirs.includes(w)).length;
+      return shared > 0 && shared === Math.min(mine.length, theirs.length);
+    },
+  });
+}
+
 // Portugal's register of local lodging, its hostels (fetch-rnal-hostels.mjs). Many
 // of its positions are only a street or postcode's, flagged unreliable: those
 // match a same-named OSM place up to 400 m away and are not added on their own
