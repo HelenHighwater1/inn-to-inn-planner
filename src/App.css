@@ -1467,7 +1467,8 @@ aside {
     box-shadow: none;
   }
 
-  .app aside::before {
+  .app aside::before,
+  .app .sheet-handle {
     display: none;
   }
 

@@ -118,15 +118,16 @@ export function useBottomSheet(mainRef: RefObject<HTMLElement | null>, asideRef:
     const onTouchMove = (e: TouchEvent) => {
       if (listPull === null) return;
       const y = e.touches[0].clientY;
-      if (!drag) {
-        if (y < listPull || (cards()?.scrollTop ?? 0) > 0) {
-          listPull = null; // scrolling the list up: leave it to the browser
-          return;
-        }
-        begin(listPull);
+      if (!drag?.active && (y < listPull || (cards()?.scrollTop ?? 0) > 0)) {
+        drag = null; // scrolling the list up: leave it to the browser
+        listPull = null;
+        return;
       }
-      e.preventDefault(); // the list is at its top and pulled down: move the sheet instead
+      if (!drag) begin(listPull);
       move(y);
+      // the list is at its top and pulled down past the slop: move the sheet instead
+      // (a smaller movement stays a tap)
+      if (drag?.active) e.preventDefault();
     };
     const onTouchEnd = () => {
       if (listPull !== null) end();
@@ -153,11 +154,16 @@ export function useBottomSheet(mainRef: RefObject<HTMLElement | null>, asideRef:
     };
   }, [mainRef, asideRef]);
 
-  // showing a stop on the map needs room for it: lower a sheet that covers most of the map
+  // showing a stop on the map needs room for it: lower a sheet that covers most of the map,
+  // and keep the stop in view rather than bringing the selected day back
+  const showingStop = useRef(false);
   useEffect(
     () =>
       usePlanner.subscribe((s, prev) => {
-        if (s.focusStop !== prev.focusStop && snapRef.current === FULL && isPhone()) setSnap(HALF);
+        if (s.focusStop !== prev.focusStop && snapRef.current === FULL && isPhone()) {
+          showingStop.current = true;
+          setSnap(HALF);
+        }
       }),
     [],
   );
@@ -165,8 +171,9 @@ export function useBottomSheet(mainRef: RefObject<HTMLElement | null>, asideRef:
   // once the map has its new size, bring the selected day back into view
   const first = useRef(true);
   useEffect(() => {
-    if (first.current) {
+    if (first.current || showingStop.current) {
       first.current = false;
+      showingStop.current = false;
       return;
     }
     const t = setTimeout(

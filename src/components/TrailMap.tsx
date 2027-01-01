@@ -414,8 +414,10 @@ export function TrailMap() {
       clearTimeout(resizing);
       resizing = setTimeout(() => {
         resizing = undefined;
-        // a selected day is brought back into view by the sheet instead
-        if (!window.matchMedia('(max-width: 560px)').matches || usePlanner.getState().selected) return;
+        // a selected day is brought back into view by the sheet instead, and an ease
+        // or pan that is still running (zooming to a stop) is already headed somewhere new
+        if (!window.matchMedia('(max-width: 560px)').matches || usePlanner.getState().selected || map.isMoving())
+          return;
         refitting = true;
         map.fitBounds(view, { animate: false });
         refitting = false;
@@ -659,6 +661,7 @@ export function TrailMap() {
     });
 
     return () => {
+      clearTimeout(resizing);
       markers.forEach(m => m.remove());
       markers.clear();
       map.remove();
