@@ -400,6 +400,30 @@ export function TrailMap() {
     });
     mapRef.current = map;
 
+    // on phones the itinerary sheet resizes the map; once it settles, show the same
+    // area the walker was looking at, so a strip of map still shows the whole view
+    // (the view is the one the map last moved to itself, not a resize or this refit,
+    // so moving the sheet back and forth never drifts the zoom)
+    let view = map.getBounds();
+    let resizing: ReturnType<typeof setTimeout> | undefined;
+    let refitting = false;
+    map.on('moveend', () => {
+      if (!resizing && !refitting) view = map.getBounds();
+    });
+    map.on('resize', () => {
+      clearTimeout(resizing);
+      resizing = setTimeout(() => {
+        resizing = undefined;
+        // a selected day is brought back into view by the sheet instead, and an ease
+        // or pan that is still running (zooming to a stop) is already headed somewhere new
+        if (!window.matchMedia('(max-width: 560px)').matches || usePlanner.getState().selected || map.isMoving())
+          return;
+        refitting = true;
+        map.fitBounds(view, { animate: false });
+        refitting = false;
+      }, 150);
+    });
+
     map.on('load', () => {
       map.addSource('trail', { type: 'geojson', data: trailLine() });
       map.addSource('variants', { type: 'geojson', data: inactiveVariantFeatures() });
@@ -637,6 +661,7 @@ export function TrailMap() {
     });
 
     return () => {
+      clearTimeout(resizing);
       markers.forEach(m => m.remove());
       markers.clear();
       map.remove();
@@ -840,6 +865,8 @@ export function TrailMap() {
     const coords = trailSlice(seg.from.trailIdx, seg.to.trailIdx);
     const lons = coords.map(c => c[0]);
     const lats = coords.map(c => c[1]);
+    // a short map (the phone sheet pulled up) can't spare 80px on each side
+    const { clientWidth: w, clientHeight: h } = map.getContainer();
     map.fitBounds(
       [
         Math.min(...lons),
@@ -847,7 +874,7 @@ export function TrailMap() {
         Math.max(...lons),
         Math.max(...lats),
       ] as LngLatBoundsLike,
-      { padding: 80, duration: 900 },
+      { padding: Math.min(80, w / 5, h / 5), duration: 900 },
     );
   }, [focusSeg, ready]);
 

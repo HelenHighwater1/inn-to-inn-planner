@@ -1467,7 +1467,8 @@ aside {
     box-shadow: none;
   }
 
-  .app aside::before {
+  .app aside::before,
+  .app .sheet-handle {
     display: none;
   }
 
@@ -1574,6 +1575,16 @@ aside {
     font-size: 9px;
     color: #666;
     text-align: right;
+  }
+}
+
+.sheet-handle {
+  display: none;
+}
+
+@media (max-width: 560px) and (prefers-reduced-motion: no-preference) {
+  main:not(.sheet-dragging) .map-wrap {
+    transition: height 0.25s ease-out;
   }
 }
 
@@ -1748,6 +1759,68 @@ aside {
 /* phones: the full title would wrap below the header and under the map chips,
    so the trek picker, which names the trail, stands alone on one line */
 @media (max-width: 560px) {
+  /* the itinerary is a bottom sheet: main's data-sheet sets the map's share,
+     and a drag sets it directly through --sheet-map */
+  main[data-sheet='0'] .map-wrap {
+    height: 80%;
+  }
+
+  main[data-sheet='1'] .map-wrap {
+    height: 50%;
+  }
+
+  main[data-sheet='2'] .map-wrap {
+    height: 22%;
+  }
+
+  main.sheet-dragging .map-wrap {
+    height: var(--sheet-map);
+  }
+
+  /* a strip of map has no room for the layer chips; the fit button stays */
+  main[data-sheet='2'] .map-chips {
+    display: none;
+  }
+
+  aside::before {
+    display: none;
+  }
+
+  .sheet-handle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    height: 30px;
+    margin-bottom: -10px;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .sheet-handle:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: -4px;
+    border-radius: 22px 22px 8px 8px;
+  }
+
+  .sheet-grabber {
+    width: 42px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--line-btn);
+  }
+
+  /* the header drags the sheet; the variant chips inside it still scroll sideways */
+  .side-head {
+    padding-top: 10px;
+    touch-action: pan-x;
+    user-select: none;
+  }
+
+  .day-cards {
+    overscroll-behavior-y: contain;
+  }
+
   header {
     gap: 8px;
     padding: 0 12px;
