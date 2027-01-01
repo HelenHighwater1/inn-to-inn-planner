@@ -4,7 +4,7 @@
 // "rnalHostels": true, as it does Galicia's register (fetch-xunta-albergues.mjs).
 //
 // Licence: CC BY 4.0, Turismo de Portugal (dadosabertos.turismodeportugal.pt,
-// "Estabelecimentos de Alojamento Local"). The app credits it on the map.
+// "Estabelecimentos de Alojamento Local"). The app credits it in the footer under the itinerary.
 //
 //   node scripts/fetch-rnal-hostels.mjs
 

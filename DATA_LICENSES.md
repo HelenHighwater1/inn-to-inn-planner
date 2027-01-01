@@ -1,6 +1,6 @@
 # Data licences
 
-The trail and place data in `src/data/` and `data/` comes from open datasets that require credit. The app shows these credits in the map's attribution bar.
+The trail and place data in `src/data/` and `data/` comes from open datasets that require credit. The app shows these credits in the map's attribution bar and the footer under the itinerary.
 
 ## OpenStreetMap (all trails)
 

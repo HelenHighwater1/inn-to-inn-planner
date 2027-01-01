@@ -394,20 +394,9 @@ export function TrailMap() {
       // open on the active trek's trail, wherever in the world it is
       bounds: trailBounds(),
       fitBoundsOptions: { padding: 60 },
-      attributionControl: {
-        compact: false,
-        customAttribution: [
-          // the registers' licences (CC BY-SA 4.0, CC BY 4.0) ask for credit where their data is shown
-          ...(activeTrek().xuntaAlbergues
-            ? ['<a href="https://abertos.xunta.gal/" target="_blank" rel="noopener">Albergues: Xunta de Galicia</a>']
-            : []),
-          ...(activeTrek().rnalHostels
-            ? ['<a href="https://dadosabertos.turismodeportugal.pt/" target="_blank" rel="noopener">Hostels: Turismo de Portugal</a>']
-            : []),
-          '<a href="/terms.html" target="_blank">Terms</a>',
-          '<a href="/privacy.html" target="_blank">Privacy</a>',
-        ],
-      },
+      // the basemap's required credit stays here; Terms, Privacy, and data credits
+      // are in the footer after the itinerary
+      attributionControl: { compact: false },
     });
     mapRef.current = map;
 
