@@ -168,10 +168,11 @@ describe('selection and focus', () => {
 
   it('openStop also shows a chosen hotel that sits under "Other lodging" on the Camino', () => {
     S().setTrek('camino-ingles');
+    expect(S().showPois.otherLodging).toBe(true); // both lodging filters start on
     const stop = S().stops[1];
     const hotel = POIS.find(p => p.kind === 'accommodation' && p.subtype === 'hotel')!;
     S().setLodging(stop.id, hotel.id);
-    expect(S().showPois.otherLodging).toBe(false); // off by default: albergues lead
+    usePlanner.setState({ showPois: { ...S().showPois, otherLodging: false } }); // the user turned it off
     S().openStop(stop.id);
     expect(S().showPois).toMatchObject({ accommodation: true, otherLodging: true });
   });

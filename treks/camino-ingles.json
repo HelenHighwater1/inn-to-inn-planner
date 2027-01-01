@@ -33,7 +33,12 @@
   ],
   "lodging": ["hotel", "guest_house", "hostel", "bed_and_breakfast", "camp_site"],
   "xuntaAlbergues": true,
-  "primaryLodging": { "label": "Albergues", "subtypes": ["albergue", "hostel"] },
+  "primaryLodging": {
+    "label": "Albergues",
+    "subtypes": ["albergue", "hostel"],
+    "hint": "Pilgrim hostels, usually dorm beds at low prices. Many require a pilgrim credential.",
+    "otherHint": "Hotels, hostales, B&Bs and guest houses, open to anyone."
+  },
   "placeTypes": ["city", "town", "village"],
   "poiMaxDistM": { "food": 500 },
   "poiKinds": ["accommodation", "food", "town"]

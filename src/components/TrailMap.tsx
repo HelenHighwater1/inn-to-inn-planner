@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import {
   GeoJSONSource,
   Map as MLMap,
@@ -136,7 +136,7 @@ function lunchLeg(poiId: string) {
 }
 
 // map layer toggles, shown only for the POI kinds the trek's config lists
-const POI_CHIPS: { layer: PoiLayer; label: string; swatch: string }[] = [
+const POI_CHIPS: { layer: PoiLayer; label: string; swatch: string; hint?: string }[] = [
   { layer: 'town', label: 'Towns', swatch: 'swatch-town' },
   { layer: 'accommodation', label: 'Lodging', swatch: 'swatch-lodging' },
   { layer: 'food', label: 'Food', swatch: 'swatch-food' },
@@ -149,8 +149,13 @@ function poiChips() {
   return POI_CHIPS.filter(c => trek.poiKinds.includes(c.layer as Poi['kind'])).flatMap(c =>
     c.layer === 'accommodation' && trek.primaryLodging
       ? [
-          { ...c, label: trek.primaryLodging.label },
-          { layer: 'otherLodging' as const, label: 'Other lodging', swatch: 'swatch-lodging-other' },
+          { ...c, label: trek.primaryLodging.label, hint: trek.primaryLodging.hint },
+          {
+            layer: 'otherLodging' as const,
+            label: 'Other lodging',
+            swatch: 'swatch-lodging-other',
+            hint: trek.primaryLodging.otherHint,
+          },
         ]
       : [c],
   );
@@ -162,6 +167,9 @@ export function TrailMap() {
   const markersRef = useRef<Map<string, Marker>>(new Map());
   const popupRef = useRef<Popup | null>(null);
   const [ready, setReady] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  // a chip's hint: shown on mouse hover or keyboard focus, or pinned by tapping its info button
+  const [tip, setTip] = useState<{ layer: PoiLayer; left: number; pinned: boolean } | null>(null);
   const stops = usePlanner(s => s.stops);
   const restAt = usePlanner(s => s.restAt);
   const skipped = usePlanner(s => s.skipped);
@@ -867,27 +875,86 @@ export function TrailMap() {
   }, [focusStop, ready]);
 
   const chip = (on: boolean) => `map-chip${on ? ' on' : ''}`;
+  const showTip = (layer: PoiLayer, el: HTMLElement, pinned = false) => {
+    const wrap = wrapRef.current!.getBoundingClientRect();
+    const left = Math.max(12, Math.min(el.getBoundingClientRect().left - wrap.left, wrap.width - 272));
+    setTip({ layer, left, pinned });
+  };
+  const hideTip = (layer: PoiLayer) => setTip(t => (t && t.layer === layer && !t.pinned ? null : t));
+
+  // a pinned hint closes on a tap elsewhere or Escape
+  useEffect(() => {
+    if (!tip?.pinned) return;
+    const close = (e: Event) => {
+      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !(e.target as Element).closest?.('.chip-info'))
+        setTip(null);
+    };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, [tip?.pinned]);
   const fitTrail = (duration = 700) =>
     mapRef.current?.fitBounds(trailBounds(), { padding: 50, duration });
 
   return (
-    <div className="map-wrap">
+    <div className="map-wrap" ref={wrapRef}>
       <div ref={ref} className="map" />
 
       <div className="map-chips" role="group" aria-label="Show on map">
         <span className="map-chips-label">Show</span>
         {poiChips().map(c => (
-          <button
-            key={c.layer}
-            className={chip(showPois[c.layer])}
-            aria-pressed={showPois[c.layer]}
-            onClick={() => togglePoi(c.layer)}
-          >
-            <span className={`swatch ${c.swatch}`} />
-            {c.label}
-          </button>
+          <Fragment key={c.layer}>
+            <button
+              className={chip(showPois[c.layer])}
+              aria-pressed={showPois[c.layer]}
+              aria-describedby={c.hint ? `chip-tip-${c.layer}` : undefined}
+              onClick={() => togglePoi(c.layer)}
+              onPointerEnter={e => c.hint && e.pointerType === 'mouse' && showTip(c.layer, e.currentTarget)}
+              onPointerLeave={() => hideTip(c.layer)}
+              onFocus={e => c.hint && e.currentTarget.matches(':focus-visible') && showTip(c.layer, e.currentTarget)}
+              onBlur={() => hideTip(c.layer)}
+            >
+              <span className={`swatch ${c.swatch}`} />
+              {c.label}
+            </button>
+            {c.hint && (
+              <button
+                className="chip-info"
+                aria-label={`About ${c.label}`}
+                aria-describedby={`chip-tip-${c.layer}`}
+                aria-expanded={tip?.layer === c.layer && tip.pinned}
+                onClick={e =>
+                  tip?.layer === c.layer && tip.pinned ? setTip(null) : showTip(c.layer, e.currentTarget, true)
+                }
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5" />
+                  <path d="M12 11v5.5" />
+                  <path d="M12 7.5h.01" strokeWidth="2.6" />
+                </svg>
+              </button>
+            )}
+          </Fragment>
         ))}
       </div>
+      {/* hints sit outside the chip bar, which scrolls sideways on phones and would clip them */}
+      {poiChips()
+        .filter(c => c.hint)
+        .map(c => (
+          <span
+            key={c.layer}
+            id={`chip-tip-${c.layer}`}
+            role="tooltip"
+            className="chip-tip"
+            hidden={tip?.layer !== c.layer}
+            style={{ left: tip?.layer === c.layer ? tip.left : undefined }}
+          >
+            {c.hint}
+          </span>
+        ))}
 
       <div className="map-zoom" role="group" aria-label="Map controls">
         <button aria-label="Zoom in" onClick={() => mapRef.current?.zoomIn()}>

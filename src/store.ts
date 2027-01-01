@@ -369,7 +369,7 @@ export const usePlanner = create<PlannerState>((set, get) => ({
   selected: null,
   focusSeg: null,
   focusStop: null,
-  showPois: { accommodation: true, otherLodging: false, food: true, town: false, distillery: false },
+  showPois: { accommodation: true, otherLodging: true, food: true, town: false, distillery: false },
   hoverPois: null,
   hoverTrail: null,
   pendingTrek: null,
