@@ -171,7 +171,7 @@ export function PrintMap() {
         Math.max(...lons),
         Math.max(...lats),
       ];
-      map.fitBounds(bounds, { padding: 56, animate: false });
+      map.fitBounds(bounds, { padding: 32, animate: false });
     }
 
     const capture = () => {

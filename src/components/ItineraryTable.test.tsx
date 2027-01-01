@@ -5,6 +5,7 @@ import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vites
 import { ItineraryTable, PrintSheet } from './ItineraryTable';
 import { usePlanner } from '../store';
 import { registerTrek, type Trek } from '../lib/treks';
+import { lunchPois, POIS } from '../lib/trail';
 
 // PrintMap instantiates real MapLibre (WebGL) — out of scope for jsdom tests
 vi.mock('./PrintMap', () => ({ PrintMap: () => null }));
@@ -254,6 +255,31 @@ describe('PrintSheet', () => {
     expect(screen.getByText('Speyside Way — inn-to-inn itinerary')).toBeInTheDocument();
     expect(container.querySelectorAll('section')).toHaveLength(6);
     expect(screen.getByText(/Buckie → Newtonmore \(Sea to hills\)/)).toBeInTheDocument();
+  });
+
+  it('prints a lunch count and a blank lodging line until the user picks, then their names', () => {
+    const [a, b] = S().stops;
+    const key = `${a.id}>${b.id}`;
+    const lunch = lunchPois(a.trailIdx, b.trailIdx);
+    expect(lunch.length).toBeGreaterThan(1);
+    const { container, rerender } = render(<PrintSheet />);
+    const day1 = () => container.querySelectorAll('section')[0];
+    expect(day1()).toHaveTextContent(`${lunch.length} lunch stops`);
+    for (const p of lunch) if (p.name) expect(day1()).not.toHaveTextContent(p.name);
+    expect(day1().querySelector('.ps-blank')).not.toBeNull();
+    expect(screen.getByText('Longest')).toBeInTheDocument();
+    expect(screen.getByText('Most climbing')).toBeInTheDocument();
+
+    const hotel = POIS.find(p => p.kind === 'accommodation' && p.name)!;
+    act(() => {
+      S().setLunch(key, lunch[1].id);
+      S().setLodging(b.id, hotel.id);
+    });
+    rerender(<PrintSheet />);
+    expect(day1()).toHaveTextContent(lunch[1].name!);
+    expect(day1()).not.toHaveTextContent('lunch stops');
+    expect(day1()).toHaveTextContent(hotel.name!);
+    expect(day1().querySelector('.ps-blank')).toBeNull();
   });
 
   it('labels skipped segments as taxi days in print too', () => {
