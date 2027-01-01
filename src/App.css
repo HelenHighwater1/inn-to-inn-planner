@@ -1423,12 +1423,13 @@ aside {
   display: none;
 }
 
+/* drawn at about its printed size (3in tall) so its labels print at their normal size */
 .print-map-render {
   position: fixed;
   top: 0;
   left: -10000px;
-  width: 960px;
-  height: 600px;
+  width: 480px;
+  height: 300px;
   pointer-events: none;
 }
 
