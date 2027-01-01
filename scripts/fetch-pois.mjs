@@ -32,10 +32,12 @@ const OVERPASS_MIRRORS = [
 const refetch = process.argv.includes('--refetch');
 mkdirSync(join(ROOT, 'data', 'raw'), { recursive: true });
 
-// the query covers a corridor 4 km either side of the trail: a bounding box of a
-// long trail such as the Camino Francés would take in most of northern Spain.
-// Each segment is a line of points about 1 km apart (Overpass `around` a line)
-const CORRIDOR_M = 4000;
+// the query covers a corridor either side of the trail: a bounding box of a long
+// trail such as the Camino Francés would take in most of northern Spain. Each
+// segment is a line of points about 1 km apart (Overpass `around` a line), which
+// strays at most 500 m from the trail, so the corridor adds 1 km to the farthest
+// any kind of POI may be, such as 5 km for Speyside's distilleries
+const CORRIDOR_M = Math.max(...[...KINDS].map(maxDistM)) + 1000;
 const corridors = Object.values(SEGMENTS).map(pts => {
   const line = pts.filter((p, i) => i === 0 || i === pts.length - 1 || Math.floor(p.cumDistKm) > Math.floor(pts[i - 1].cumDistKm));
   return `(around:${CORRIDOR_M},${line.map(p => `${p.lat},${p.lon}`).join(',')})`;
